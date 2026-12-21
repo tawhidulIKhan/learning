@@ -8,17 +8,18 @@ const byId = Object.fromEntries(DS.demos.map((d) => [d.id, d]));
 /* দুইটা বই: উপরের ড্রপডাউন দিয়ে বদলায়। একটা খোলা থাকলে অন্যটার কিছুই দেখা যায় না। */
 const BOOKS = {
   dsa: { name: 'DS & Algo', parts: DS.parts, chapters: DS.chapters, quizCh: 30, quizId: 'pattern', quizTxt: 'প্রশ্ন শুনে প্যাটার্ন চেনার খেলা', hint: 'খোঁজো: stack, tree, twoSum…',
-    h1: 'মুখস্থ নয়, চোখে দেখে বোঝো', p: 'প্রতিটা ফাংশনের কোড একপাশে, তার কাজ আরেকপাশে। ▶ চাপো, কোন লাইন চলছে আর কী বদলাচ্ছে দুটোই একসাথে দেখো। নিজের সংখ্যা বসিয়েও চালানো যায়। সাথে প্রতিটা টপিকের 🌍 বাস্তব উদাহরণ: সত্যিকারের অ্যাপে এই কৌশল দিয়ে কী বানানো হয়।', hero: ['quick-sort', { a: [6, 3, 8, 1, 7, 2, 5, 4] }] },
+    h1: 'মুখস্থ নয়, চোখে দেখে বোঝো', p: 'কোডিংয়ের কঠিন জিনিসগুলো এখানে গল্প আর ছবিতে। ▶ চাপো, দেখো কোডের কোন লাইন চলছে আর ছবিতে কী বদলাচ্ছে। তারপর 🎮 “তুমি চালাও” মোডে নিজেই পরের ধাপ ধরো, 🐞 লুকানো বাগ খোঁজো, 🏁 দুই ফাংশনের দৌড় লাগাও। নিচে দাগ দেওয়া নতুন শব্দে ট্যাপ করলেই সহজ মানে দেখবে।', hero: ['quick-sort', { a: [6, 3, 8, 1, 7, 2, 5, 4] }] },
   fe: { name: 'Frontend & JavaScript', parts: DS.partsFe, chapters: DS.chaptersFe, quizCh: 23, quizId: 'fe-quiz', quizTxt: 'কোড দেখে আউটপুট বলার খেলা', hint: 'খোঁজো: closure, flexbox, useEffect…',
-    h1: 'ব্রাউজারের ভেতরে কী চলে, দেখে নাও', p: 'closure এর ব্যাগ, event loop এর লাইন, React এর রেন্ডার, CSS এর বাক্স: সব চোখের সামনে নড়বে। ▶ চাপো, আর অপশন বদলে দেখো কী বদলায়।', hero: ['fe-event-loop', {}] },
+    h1: 'ব্রাউজারের ভেতরে কী চলে, দেখে নাও', p: 'ওয়েবসাইটের পর্দার আড়ালে কী চলে, সব চোখের সামনে নড়বে: closure এর ব্যাগ, event loop এর লাইন, React এর রেন্ডার, CSS এর বাক্স। ▶ চাপো, অপশন বদলাও, আর দেখো কী বদলায়। অচেনা শব্দে ট্যাপ করলেই সহজ মানে।', hero: ['fe-event-loop', {}] },
   sql: { name: 'SQL ডাটাবেস', parts: DS.partsSql, chapters: DS.chaptersSql, quizCh: 42, quizId: 'sql-quiz', quizTxt: 'Query দেখে উত্তর বলার খেলা', hint: 'খোঁজো: join, index, null…',
-    h1: 'Query চালাও, টেবিল নড়তে দেখো', p: 'FROM, JOIN, WHERE, GROUP BY: প্রতিটা ধাপে কোন row থাকলো, কোনটা বাদ গেলো, চোখের সামনে। Query বদলে নিজেরটাও চালাতে পারো, কিছু ইনস্টল করতে হবে না।', hero: ['sql-group-by', null] },
+    h1: 'Query চালাও, টেবিল নড়তে দেখো', p: 'ডাটাবেস মানে অনেকগুলো ছক (টেবিল)। প্রশ্ন (query) করলে কোন সারি থাকে আর কোনটা বাদ যায়, ধাপে ধাপে চোখের সামনে দেখো। নিজের প্রশ্ন লিখেও চালাতে পারো, কিছুই ইনস্টল করতে হবে না।', hero: ['sql-group-by', null] },
 };
 for (const [k, b] of Object.entries(BOOKS)) b.demos = b.parts.flatMap(([, x, y]) => DS.demos.filter((d) => (d.book || 'dsa') === k && d.ch >= x && d.ch <= y).sort((p, q) => p.ch - q.ch));
 let bk = BOOKS[store.get('book')] ? store.get('book') : 'dsa';
 const B = () => BOOKS[bk], doneIn = () => B().demos.filter((d) => done.has(d.id)).length;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cleanup = () => {};
+const G = (html) => typeof Extras !== 'undefined' ? Extras.gloss(html) : html; G.ext = typeof Extras !== 'undefined'; // নতুন শব্দে ট্যাপ করলে সহজ মানে
 
 /* ---------- কোড রঙ করা ---------- */
 const KW = /^(function|const|let|var|return|for|while|if|else|of|in|new|class|constructor|get|true|false|null|break|continue|this|typeof|undefined|async|await|import|export|from|try|catch|finally|throw|extends|static|super|yield|delete|instanceof|type|interface|default|switch|case|as)$/;
@@ -88,18 +89,64 @@ function toc(cur) {
     }
     if (sec) h += `<h4>${pn}</h4>${sec}`;
   }
-  $('#toc').innerHTML = h || '<p style="padding:8px">কিছু পাওয়া গেলো না। অন্য শব্দ দিয়ে খোঁজো।</p>';
+  $('#toc').innerHTML = `<a class="home-l" href="#/">🏠 হোম: কীভাবে পড়বে, সব টপিক</a>` + (h || '<p style="padding:8px;color:var(--soft)">কিছু পাওয়া গেলো না। অন্য শব্দ দিয়ে খোঁজো।</p>');
   $('#prog').textContent = `বুঝেছি ${bn(doneIn())} / ${bn(B().demos.length)}`;
 }
 
-/* ---------- হোম ---------- */
-function home() {
-  const last = byId[store.get('last-' + bk)], first = B().demos[0], go = last || first;
-  main.innerHTML = `<section class="hero"><div><h1>${B().h1}</h1><p>${B().p}</p>
-  <a class="btn pri" href="#/${go.id}">${last ? 'যেখানে ছিলে: ' + esc(last.t) : 'প্রথমটা দিয়ে শুরু করো'}</a></div><div class="stage"><svg role="img" aria-label="${esc(byId[B().hero[0]].t)}"></svg></div></section>
-  ${B().parts.map(([pn, a, b]) => `<h2 class="part">${pn}</h2><div class="chs">${B().chapters.filter(([n]) => n >= a && n <= b).map(([n, name]) => { const ds = B().demos.filter((d) => d.ch === n); return `<section class="card chc"><h3>${bn(n)}. ${name}${ds.length ? `<small>${bn(ds.filter((d) => done.has(d.id)).length)} / ${bn(ds.length)}</small>` : ''}</h3><ul>${n === B().quizCh ? `<li><a href="#/${B().quizId}">${B().quizTxt}</a></li>` : ds.map((d) => `<li><a href="#/${d.id}" class="${done.has(d.id) ? 'done' : ''}">${esc(d.t)}</a></li>`).join('')}</ul></section>`; }).join('')}</div>`).join('')}`;
-  const st = new Stage($('.hero svg')), steps = build(byId[B().hero[0]], B().hero[1] || byId[B().hero[0]].in); st.size(steps); let i = 0; st.go(steps[0].prims, 0);
-  if (!calm) { const t = setInterval(() => { i = (i + 1) % steps.length; st.go(steps[i].prims, 420); }, 750); cleanup = () => clearInterval(t); }
+/* ---------- হোম: পরিচিতি, কীভাবে পড়বে, কী করা যায়, সব টপিক ---------- */
+const SUBJ = {
+  dsa: ['🧠', 'সমস্যা সমাধানের কৌশল: array, hash map, sorting, tree, graph, DP। প্রোগ্রামিং আর ইন্টারভিউয়ের মূল ভিত্তি।'],
+  fe: ['🎨', 'ওয়েবসাইট কীভাবে কাজ করে: HTML, CSS, JavaScript এর ভেতরের রহস্য, আর React।'],
+  sql: ['🗄️', 'ডেটা জমা রাখা আর খুঁজে বের করা: টেবিল, query, JOIN, index।'],
+};
+const STEPS = [
+  ['গল্পটা পড়ো', 'প্রতিটা টপিক শুরু হয় ছোট একটা গল্প দিয়ে। আগে বোঝো সমস্যাটা কী।'],
+  ['▶ চালিয়ে দেখো', 'ধাপে ধাপে দেখো কোডের কোন লাইন চলছে আর ছবিতে কী বদলাচ্ছে। আটকে গেলে ◀ দিয়ে পিছিয়ে যাও।'],
+  ['মূল কথা মনে রাখো', '“💡 মনে রাখো” বাক্সে পুরো টপিকের আসল বুদ্ধিটা এক-দুই লাইনে লেখা।'],
+  ['নিজে করে দেখো', '🎮 তুমি চালাও খেলো, বা নিজের সংখ্যা বসিয়ে চালাও। নিজে করলেই সবচেয়ে ভালো মনে থাকে।'],
+  ['দাগ দাও, সামনে যাও', 'বুঝে গেলে “বুঝেছি” চাপো, তারপর পরের টপিক। চ্যাপ্টারের বৃত্ত ভরতে থাকবে।'],
+];
+const FEATS = [
+  ['▶', 'চলন্ত ছবি আর কোড', 'কোডের প্রতিটা লাইন চলার সাথে সাথে ছবিতে কী বদলায়, পাশাপাশি দেখো।', 'প্রতিটা টপিকে'],
+  ['🎮', 'তুমি চালাও', 'পরের ধাপে ছবির কোন ঘরটা বদলাবে, আন্দাজ করে ট্যাপ করো। ঠিক হলে ⭐ পাবে।', 'টপিকের নিচে, “নিজে করে দেখো” তে'],
+  ['✋', 'নিজের ইনপুট', 'বার টেনে, গ্রাফ এঁকে বা নিজের সংখ্যা লিখে চালাও। দেখো ফাংশনটা কী করে।', 'টপিকের নিচে, “নিজে করে দেখো” তে'],
+  ['📈', 'কত দ্রুত?', 'ফাংশনটা ছোট থেকে বড় ইনপুটে চালিয়ে ধাপ গুনে গ্রাফ আঁকে। Big-O চোখের সামনে।', 'DS & Algo এর টপিকে'],
+  ['🏁', 'দৌড়', 'একই ইনপুটে দুইটা ফাংশন পাশাপাশি চলে। কে কম ধাপে শেষ করে?', 'Sorting, Two Sum, Search এ জমে'],
+  ['🐞', 'বাগ খোঁজো', 'কোডে একটা ভুল লুকানো। অ্যানিমেশন দেখে ভুল লাইনটা ধরো।', '🐞 চিহ্ন দেওয়া টপিকে'],
+  ['🌍', 'বাস্তবে', 'এই কৌশল দিয়ে আসল অ্যাপে কী বানানো হয়, চালিয়ে দেখো।', 'DS & Algo টপিকের উপরের ট্যাবে'],
+  ['🧩', 'কুইজ খেলা', 'প্রশ্ন দেখে কৌশল চেনা, বা কোড দেখে উত্তর বলা।', 'প্রতিটা বিষয়ের শেষ চ্যাপ্টারে'],
+  ['📖', 'শব্দের মানে', 'নিচে দাগ দেওয়া ইংরেজি শব্দে ট্যাপ করলে সহজ বাংলায় মানে দেখাবে।', 'গল্প আর ধাপের লেখায়'],
+  ['🎬', 'ভিডিও বানাও', 'যেকোনো অ্যানিমেশনকে Shorts বা Reels এর মতো খাড়া ভিডিও বানিয়ে নামাও।', 'টপিকের নিচে, “নিজে করে দেখো” তে'],
+  ['⚙︎', 'শব্দ আর লাইন গোনা', 'প্রতি ধাপে ছোট্ট সুর, আর কোন লাইন কতবার চললো তার রঙ।', 'প্লেয়ারের ⚙︎ বোতামে'],
+  ['🔥', 'স্ট্রিক আর পয়েন্ট', 'প্রতিদিন একটু করে শিখলে স্ট্রিক বাড়ে, খেলায় জিতলে ⭐ পয়েন্ট।', 'এই পাতার উপরে'],
+];
+const ring = (f, label) => { const C = 2 * Math.PI * 15; return `<svg class="ring" viewBox="0 0 38 38" aria-hidden="true"><circle class="bg" cx="19" cy="19" r="15"/><circle class="fg" cx="19" cy="19" r="15" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}"/><text x="19" y="19">${label}</text></svg>`; };
+function landing(scrollAll) {
+  const last = byId[store.get('last-' + bk)], first = B().demos[0], go = last || first, X = typeof Extras !== 'undefined' ? Extras : null;
+  const total = Object.values(BOOKS).reduce((a, b) => a + b.demos.filter((d) => done.has(d.id)).length, 0), xp = X ? X.XP.get() : 0, streak = X ? X.XP.streak() : 0, daily = X && X.daily();
+  const lastCh = last?.ch, b = B();
+  main.innerHTML = `<div class="page land">
+  <section class="hero2"><div><h1>কোডিং মুখস্থ না করে, চোখে দেখে বোঝো</h1>
+    <p class="lead">প্রতিটা টপিকে একটা ছোট গল্প, একটা চলন্ত ছবি আর আসল কোড। ▶ চাপলেই দেখবে কোডের কোন লাইন চলছে আর ছবিতে কী বদলাচ্ছে। একদম নতুনরাও শুরু করতে পারো, কিছু ইনস্টল করতে হয় না।</p>
+    <div class="cta"><a class="btn pri" href="#/${go.id}">${last ? 'যেখানে ছিলে, সেখান থেকে শুরু' : 'প্রথম টপিক দিয়ে শুরু করো'}</a>${daily && !daily.done ? `<a class="btn" href="#/${daily.pick.id}/drive">🎯 আজকের চ্যালেঞ্জ</a>` : '<button class="btn" data-to="how">কীভাবে পড়বে?</button>'}</div>
+    ${total || xp ? `<p class="stats"><span><b>${bn(streak)}</b>দিনের স্ট্রিক 🔥</span><span><b>${bn(xp)}</b>পয়েন্ট ⭐</span><span><b>${bn(total)}</b>টা টপিক বুঝেছি ✓</span></p>` : ''}</div>
+    <div class="stage"><svg role="img" aria-label="Quick Sort এর অ্যানিমেশন"></svg></div></section>
+  <section class="blk"><h2>কী শিখবে</h2><p class="sub">তিনটা বিষয়। যেকোনোটা দিয়ে শুরু করা যায়, তবে নতুন হলে DS & Algo এর প্রথম চ্যাপ্টারগুলো দিয়ে শুরু করাই সবচেয়ে সহজ।</p>
+    <div class="subjects">${Object.entries(BOOKS).map(([k, o]) => { const dn = o.demos.filter((d) => done.has(d.id)).length; return `<a class="subj" href="#/${k}"><span class="ic">${SUBJ[k][0]}</span><h3>${o.name}</h3><p>${SUBJ[k][1]}</p><small>${bn(o.chapters.length - 1)}টা চ্যাপ্টার, ${bn(o.demos.length)}টা টপিক${dn ? `, ${bn(dn)}টা শেষ` : ''}</small><span class="bar"><i style="width:${(100 * dn / o.demos.length).toFixed(1)}%"></i></span><span class="go">টপিকগুলো দেখো</span></a>`; }).join('')}</div></section>
+  <section class="blk" id="how"><h2>কীভাবে পড়বে</h2><p class="sub">প্রতিটা টপিক এই পাঁচ ধাপে পড়ো। দিনে ২–৩টা টপিকই যথেষ্ট, তাড়াহুড়ার দরকার নেই।</p>
+    <ol class="steps">${STEPS.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
+    <p class="keys">কিবোর্ড: <kbd>Space</kbd> চালাও বা থামাও, <kbd>←</kbd> <kbd>→</kbd> এক ধাপ পেছনে বা সামনে।</p></section>
+  <section class="blk"><h2>এখানে কী কী করা যায়</h2><p class="sub">শুধু দেখা না, খেলা আর পরীক্ষাও। কোনটা কোথায় পাবে, নিচে লেখা আছে।</p>
+    <div class="feats">${FEATS.map(([ic, h, p, w]) => `<div class="feat"><span class="ic" aria-hidden="true">${ic}</span><h3>${h}</h3><p>${p}</p><small>${w}</small></div>`).join('')}</div></section>
+  <section class="blk" id="all"><div class="blkh"><div><h2>সব টপিক</h2><p class="sub" style="margin-bottom:0">চ্যাপ্টারের ক্রমে সাজানো। সবুজ বৃত্ত যত ভরবে, তত বেশি শেষ করেছ।</p></div>
+    <nav class="seg2" role="tablist" aria-label="বিষয়">${Object.entries(BOOKS).map(([k, o]) => `<button role="tab" data-bk="${k}" aria-selected="${k === bk}">${o.name}</button>`).join('')}</nav></div>
+    ${b.parts.map(([pn, x, y]) => `<h3 class="part">${pn}</h3><div class="chs">${b.chapters.filter(([n]) => n >= x && n <= y).map(([n, name]) => { const ds = b.demos.filter((d) => d.ch === n), dn = ds.filter((d) => done.has(d.id)).length, quizCh = n === b.quizCh;
+      return `<section class="chc${n === lastCh ? ' here' : ''}"><div class="chh">${ring(quizCh ? 0 : dn / Math.max(1, ds.length), bn(n))}<h3>${name}<small>${quizCh ? 'শেষের খেলা' : `${bn(dn)} / ${bn(ds.length)} শেষ`}${n === lastCh ? ', এখানে আছো' : ''}</small></h3></div><ul>${quizCh ? `<li><a href="#/${b.quizId}">${b.quizTxt}</a></li>` : ds.map((d) => `<li><a href="#/${d.id}" class="${done.has(d.id) ? 'done' : ''}">${esc(d.t)}</a></li>`).join('')}</ul></section>`; }).join('')}</div>`).join('')}</section></div>`;
+  main.querySelectorAll('[data-to]').forEach((x) => x.onclick = () => $('#' + x.dataset.to).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }));
+  main.querySelectorAll('[data-bk]').forEach((x) => x.onclick = () => { location.hash = '#/' + x.dataset.bk; });
+  const hd = byId['quick-sort'], st = new Stage($('.hero2 svg')), steps = build(hd, { a: [6, 3, 8, 1, 7, 2, 5, 4] }); st.size(steps); let i = 0; st.go(steps[0].prims, 0);
+  if (!calm) { const t = setInterval(() => { i = (i + 1) % steps.length; st.go(steps[i].prims, 420); }, 800); cleanup = () => clearInterval(t); }
+  if (scrollAll) requestAnimationFrame(() => $('#all').scrollIntoView());
 }
 
 /* ---------- প্লেয়ার ---------- */
@@ -113,66 +160,78 @@ const NEED = {
 /* শুধু অপশন থাকলে ছবির উপরেই বোতাম */
 const optBar = (d) => `<form class="inp opt">${Object.entries(d.opts).map(([k, os]) => os.length > 4 ? `<label class="os"><span>${k}</span><select name="${k}">${os.map((o) => `<option ${o === d.in[k] ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>` : `<fieldset><legend>${k}</legend>${os.map((o) => `<label class="seg"><input type="radio" name="${k}" value="${esc(o)}" ${o === d.in[k] ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</fieldset>`).join('')}</form>`;
 const SPEED = { '0.5': 2600, '1': 1500, '2': 750, '4': 330 };
-function demo(d, base = d) {
+function demo(d, base = d, opt = {}) {
   const src = (inp) => parseCode(typeof d.code === 'function' ? d.code(inp) : d.code, d.lang), L0 = B().demos, idx = L0.indexOf(base), prev = L0[idx - 1], next = L0[idx + 1], ch = B().chapters.find(([n]) => n === d.ch);
   store.set('last-' + bk, d.id); const keys = Object.keys(d.in), bar = onlyOpts(d), say1 = d.say ? `<h2 style="margin-top:12px">ইন্টারভিউতে এক লাইনে</h2><p>${md(d.say)}</p>` : '';
-  main.innerHTML = `<div class="hd"><span class="crumb">চ্যাপ্টার ${bn(d.ch)}: ${ch[1]}${d.real ? ' / ' + esc(base.t) : ''}</span><h1>${esc(d.t)}</h1><button class="btn" id="got" aria-pressed="false"></button></div>
-  ${REAL[d.id] ? `<nav class="tabs" aria-label="কোন অংশ"><a href="#/${d.id}" ${d.real ? '' : 'aria-current="page"'}>📘 মূল ধারণা</a><a href="#/${d.id}/real" ${d.real ? 'aria-current="page"' : ''}>🌍 বাস্তবে</a></nav>` : ''}
-  <p class="story">${md(d.story)}</p>
-  <div class="player"><section class="left" aria-label="অ্যানিমেশন">${bar ? optBar(d) : ''}<div class="stage"><svg role="img" aria-label="${esc(d.t)}"></svg></div>
+  const hasIn = keys.length && !bar, inTitle = d.real ? 'ডেটা বদলাও' : d.isSql ? 'Query বদলাও' : 'নিজের ইনপুট';
+  const inputPane = hasIn ? `<div class="pp" data-pane="input" hidden><p class="pnote">${d.real ? 'নিচের ডেটায় নাম, দাম, সংখ্যা যা খুশি বদলাও, তারপর চালাও। অ্যানিমেশন নতুন ডেটা দিয়ে আবার চলবে।' : d.isSql ? 'নিজের Query লিখে চালাও। প্রতিবার টেবিলগুলো নতুন করে আসে, তাই ভয় নেই, কিছু নষ্ট হবে না।' : 'নিজের সংখ্যা বা শব্দ বসিয়ে চালাও। দেখো তোমার ইনপুটে ফাংশনটা কী করে।'}</p><div class="hand"></div><form class="inp">${d.real ? `<label class="full"><textarea aria-label="ডেটা" name="data" rows="${Math.min(12, d.in.data.split('\n').length + 1)}" spellcheck="false">${esc(d.in.data)}</textarea></label>` : d.isSql ? `<label class="full"><textarea aria-label="Query" name="sql" rows="${Math.min(14, d.in.sql.split('\n').length + 1)}" spellcheck="false">${esc(d.in.sql)}</textarea></label><p class="schema">${Object.entries((d.db || sqlDB)()).map(([t, q]) => `<span><b>${t}</b> (${q.cols.join(', ')})</span>`).join('')}</p>` : Object.entries(d.in).map(([k, v]) => `<label class="${typeof v === 'number' || typeof v === 'boolean' ? 'sm' : toText(v).length > 16 ? 'lg' : ''}">${k}${d.opts?.[k] ? `<select name="${k}">${d.opts[k].map((o) => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select>` : `<input name="${k}" value="${esc(toText(v))}" autocomplete="off" spellcheck="false">`}</label>`).join('')}<button class="btn pri">চালাও</button>${canRand(d) ? '<button type="button" class="btn" id="rnd">🎲 এলোমেলো</button>' : ''}<button type="button" class="btn" id="rst">আগেরটা</button></form><p class="err" role="alert"></p>${d.live ? livePad(d) : ''}</div>` : '';
+  main.innerHTML = `<div class="page"><header class="dh"><div><p class="crumb"><a href="#/${bk}">${esc(B().name)}</a> / চ্যাপ্টার ${bn(d.ch)}: ${ch[1]}</p><h1>${esc(d.t)}</h1></div>
+  ${REAL[d.id] ? `<nav class="seg2" aria-label="কোন অংশ"><a href="#/${d.id}" ${d.real ? '' : 'aria-current="page"'}>📘 মূল ধারণা</a><a href="#/${d.id}/real" ${d.real ? 'aria-current="page"' : ''}>🌍 বাস্তবে</a></nav>` : ''}</header>
+  <p class="story">${G(md(d.story))}</p>
+  <section class="player" aria-label="অ্যানিমেশন আর কোড"><div class="left">${bar ? optBar(d) : ''}<div class="stage"><svg role="img" aria-label="${esc(d.t)}"></svg></div>
     <div class="msg"><span class="n"></span><div id="say" aria-live="polite"></div></div>
-    <div class="ctl"><button class="btn" id="first" aria-label="শুরুতে যাও">⏮</button><button class="btn" id="back" aria-label="এক ধাপ পেছনে">◀</button><button class="btn pri play" id="play"></button><button class="btn" id="fwd" aria-label="এক ধাপ সামনে">▶|</button><input type="range" id="seek" min="0" value="0" aria-label="ধাপ">
-      <label>গতি <select id="spd"><option value="0.5">🐢 ধীরে</option><option value="1">স্বাভাবিক</option><option value="2">দ্রুত</option><option value="4">🐇 খুব দ্রুত</option></select></label>
-      <label id="qzl"><input type="checkbox" id="qz"> আগে আমাকে জিজ্ঞেস করো</label></div>
-    <div class="leg"><span><i style="background:var(--on);border-color:var(--onb)"></i>এখন দেখছি</span><span><i style="background:var(--ok);border-color:var(--okb)"></i>মিলেছে / শেষ</span><span><i style="background:var(--a);border-color:var(--ab)"></i>কাজে আছে</span><span><i style="background:var(--no);border-color:var(--nob)"></i>বাদ / মেলেনি</span><span><i style="background:var(--dim);border-color:var(--line)"></i>দেখা শেষ</span></div></section>
-    <section class="codebox${d.real || d.lang ? ' wrap' : ''}" aria-label="কোড"><pre tabindex="0"><div></div></pre>${NEED[d.pre] || ''}<div class="vars"></div></section></div>
-  <div class="low${keys.length && !bar ? '' : ' one'}">${!keys.length || bar ? '' : `<section class="card"><h2>${d.real ? 'ডেটা বদলে আবার চালাও' : d.isSql ? 'Query বদলে আবার চালাও' : 'নিজের ইনপুট দিয়ে চালাও'}</h2><form class="inp">${d.real ? `<label class="full">নাম, দাম, সংখ্যা যা খুশি বদলাও<textarea name="data" rows="${Math.min(12, d.in.data.split('\n').length + 1)}" spellcheck="false">${esc(d.in.data)}</textarea></label>` : d.isSql ? `<label class="full">যা খুশি লেখো, প্রতিবার টেবিল নতুন করে আসে<textarea name="sql" rows="${Math.min(14, d.in.sql.split('\n').length + 1)}" spellcheck="false">${esc(d.in.sql)}</textarea></label><p class="schema">${Object.entries((d.db || sqlDB)()).map(([t, q]) => `<span><b>${t}</b> (${q.cols.join(', ')})</span>`).join('')}</p>` : Object.entries(d.in).map(([k, v]) => `<label class="${typeof v === 'number' || typeof v === 'boolean' ? 'sm' : toText(v).length > 16 ? 'lg' : ''}">${k}${d.opts?.[k] ? `<select name="${k}">${d.opts[k].map((o) => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select>` : `<input name="${k}" value="${esc(toText(v))}" autocomplete="off" spellcheck="false">`}</label>`).join('')}<button class="btn pri">চালাও</button>${canRand(d) ? '<button type="button" class="btn" id="rnd">🎲 এলোমেলো</button>' : ''}<button type="button" class="btn" id="rst">আগেরটা</button></form><p class="err" role="alert"></p>${d.live ? livePad(d) : ''}</section>`}
-  <section class="card"><h2>${d.real ? 'আরও কোথায় কাজে লাগে' : 'মনে রাখার কৌশল'}</h2><p>${md(d.tip)}</p>${say1}${d.big ? `<p class="big"><span>সময়: <b>${esc(d.big[0])}</b></span>${d.big[1] ? `<span>বাড়তি জায়গা: <b>${esc(d.big[1])}</b></span>` : ''}</p>` : ''}${d.lc ? `<p style="margin-top:8px"><a href="https://leetcode.com/problems/${d.lc}/" target="_blank" rel="noopener">LeetCode এ নিজে করে দেখো ↗</a></p>` : ''}</section></div>
-  <nav class="nav" aria-label="আগে পরে">${prev ? `<a class="btn" href="#/${prev.id}${d.real ? '/real' : ''}">◀ ${esc(prev.t)}</a>` : '<span></span>'}${REAL[d.id] ? d.real ? `<a class="btn" href="#/${d.id}">📘 মূল ধারণা</a>` : `<a class="btn pri" href="#/${d.id}/real">🌍 বাস্তবে দেখো: ${esc(REAL[d.id].t)}</a>` : ''}${next ? `<a class="btn" href="#/${next.id}${d.real ? '/real' : ''}">${esc(next.t)} ▶</a>` : `<a class="btn" href="#/${B().quizId}">${B().quizTxt} ▶</a>`}</nav>`;
+    <div class="ctl"><button class="ib2" id="first" aria-label="শুরুতে যাও" title="শুরুতে যাও">⏮</button><button class="ib2" id="back" aria-label="আগের ধাপ" title="আগের ধাপ (←)">◀</button><button class="btn pri play" id="play"></button><button class="ib2" id="fwd" aria-label="পরের ধাপ" title="পরের ধাপ (→)">▶</button><input type="range" id="seek" min="0" value="0" aria-label="কোন ধাপ">
+      <select id="spd" aria-label="গতি" title="গতি"><option value="0.5">ধীরে</option><option value="1">স্বাভাবিক গতি</option><option value="2">দ্রুত</option><option value="4">খুব দ্রুত</option></select>
+      <div class="more"><button class="ib2" id="gear" aria-label="আরও সেটিং" aria-expanded="false" aria-controls="menu2" title="আরও সেটিং">⚙︎</button><div class="menu" id="menu2" hidden>
+        <label class="tg"><span>🔊 প্রতি ধাপে শব্দ</span><input type="checkbox" id="snd"></label>
+        <label class="tg"><span>🔥 কোন লাইন কতবার চললো</span><input type="checkbox" id="heat"></label>
+        <label class="tg" id="qzl"><span>🤔 আগে আমাকে জিজ্ঞেস করো</span><input type="checkbox" id="qz"></label>
+        <p class="mh">ছবির রঙের মানে</p><div class="leg"><span><i style="background:var(--on);border-color:var(--onb)"></i>এখন দেখছি</span><span><i style="background:var(--ok);border-color:var(--okb)"></i>মিলেছে / শেষ</span><span><i style="background:var(--a);border-color:var(--ab)"></i>কাজে আছে</span><span><i style="background:var(--no);border-color:var(--nob)"></i>বাদ / মেলেনি</span><span><i style="background:var(--dim);border-color:var(--line2)"></i>দেখা শেষ</span></div></div></div></div></div>
+    <div class="codebox${d.real || d.lang ? ' wrap' : ''}"><pre tabindex="0" aria-label="কোড"><div></div></pre>${NEED[d.pre] || ''}<div class="vars"></div></div></section>
+  <section class="keep"><h2>${d.real ? 'আরও কোথায় কাজে লাগে' : '💡 মনে রাখো'}</h2><p>${G(md(d.tip))}</p>${d.say ? `<h3>ইন্টারভিউতে এক লাইনে</h3><p>${md(d.say)}</p>` : ''}${d.big || d.lc ? `<div class="meta">${d.big ? `<span class="chip">সময় <b>${esc(d.big[0])}</b></span>${d.big[1] ? `<span class="chip">বাড়তি জায়গা <b>${esc(d.big[1])}</b></span>` : ''}` : ''}${d.lc ? `<a href="https://leetcode.com/problems/${d.lc}/" target="_blank" rel="noopener">LeetCode এ নিজে করে দেখো ↗</a>` : ''}</div>` : ''}</section>
+  <section class="practice" aria-label="নিজে করে দেখো"><h2 class="ph">নিজে করে দেখো</h2><p class="phs">দেখা শেষ? এবার হাতে-কলমে। নিচের যেকোনো একটা বেছে নাও।</p><nav class="ptabs" role="tablist" aria-label="অনুশীলন"></nav><div class="pbody">${inputPane}</div></section>
+  <nav class="foot" aria-label="আগে পরে">${prev ? `<a class="prev" href="#/${prev.id}${d.real ? '/real' : ''}"><small>◀ আগের টপিক</small>${esc(prev.t)}</a>` : ''}<span class="sp"></span><button class="btn" id="got" aria-pressed="false"></button>${next ? `<a class="btn pri next" href="#/${next.id}${d.real ? '/real' : ''}"><small>পরের টপিক ▶</small>${esc(next.t)}</a>` : `<a class="btn pri next" href="#/${B().quizId}"><small>শেষ ধাপ ▶</small>${B().quizTxt}</a>`}</nav></div>`;
+  if (!G.ext) { const ip = $('[data-pane=input]', main); if (ip) ip.hidden = false; }
 
   const st = new Stage($('.stage svg', main)), pre = $('.codebox pre'), say = $('#say'), seek = $('#seek'), err = $('.err') || {}, form = $('form.inp') || {};
-  let lines = [], tag = {}, steps = [], i = 0, playing = false, timer = 0, asking = false, old = {};
+  let lines = [], tag = {}, steps = [], i = 0, playing = false, timer = 0, asking = false, old = {}, X = null, curIn = null, ctx = {};
   const spd = $('#spd'); spd.value = store.get('spd', '1'); $('#qz').checked = store.get('qz', false);
   const wait = () => { const b = SPEED[spd.value] || 1500; return b + Math.min(steps[i].msg.length * 14, 1600) * (b / 1500); };
   const btn = () => { $('#play').textContent = playing ? '⏸ থামাও' : i >= steps.length - 1 ? '↻ আবার' : '▶ চালাও'; $('#back').disabled = $('#first').disabled = i === 0 && !asking; $('#fwd').disabled = i >= steps.length - 1; };
   const draw = (ms) => {
     const s = steps[i]; asking = false; st.go(s.prims, calm ? 0 : ms); lines.forEach((l, q) => l.classList.toggle('cur', q === tag[s.tag]));
     const L = lines[tag[s.tag]]; if (L) { const t = L.offsetTop, h = pre.clientHeight; if (t < pre.scrollTop + 20 || t > pre.scrollTop + h - 50) pre.scrollTo({ top: t - h / 2, behavior: calm || !ms ? 'auto' : 'smooth' }); }
-    say.innerHTML = md(s.msg); $('.msg .n').textContent = `${bn(i + 1)} / ${bn(steps.length)}`; seek.value = i; seek.max = steps.length - 1;
-    const nw = Object.fromEntries(s.vars); $('.vars').innerHTML = s.vars.map(([k, v]) => `<span class="${old[k] !== v ? 'ch' : ''}"><b>${esc(k)} =</b> ${esc(v === '' ? '""' : v)}</span>`).join(''); old = nw; btn();
+    say.innerHTML = G(md(s.msg)); $('.msg .n').textContent = `${bn(i + 1)} / ${bn(steps.length)}`; seek.value = i; seek.max = steps.length - 1;
+    const nw = Object.fromEntries(s.vars); $('.vars').innerHTML = s.vars.map(([k, v]) => `<span class="${old[k] !== v ? 'ch' : ''}"><b>${esc(k)} =</b> ${esc(v === '' ? '""' : v)}</span>`).join(''); old = nw; btn(); if (X) X.step(ms);
   };
   const stop = () => { playing = false; clearTimeout(timer); btn(); };
   const loop = () => { clearTimeout(timer); if (!playing) return; timer = setTimeout(() => { if (i >= steps.length - 1) return stop(); step(1); if (!asking) loop(); }, wait()); };
   const step = (k) => {
     const j = clamp(i + k, 0, steps.length - 1); if (j === i) { if (asking) draw(0); return; }
     const a = steps[j].ask;
-    if (k === 1 && a && $('#qz').checked && !asking) {
+    if (k === 1 && a && $('#qz').checked && !asking && !ctx.driving) {
       asking = true; clearTimeout(timer);
       say.innerHTML = `<div class="ask"><p>🤔 ${md(a.q)}</p>${a.opts.map((o, q) => `<button class="btn" data-o="${q}">${esc(o)}</button>`).join('')}</div>`; btn();
-      say.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { const ok = +b.dataset.o === a.a; say.querySelectorAll('[data-o]').forEach((x) => { x.disabled = true; if (+x.dataset.o === a.a) x.classList.add('right'); }); if (!ok) b.classList.add('wrong'); $('p', say).textContent = ok ? 'ঠিক ধরেছ! 🎉' : 'হয়নি, দেখো কেন…'; timer = setTimeout(() => { i = j; draw(450); loop(); }, ok ? 800 : 1300); });
+      say.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { const ok = +b.dataset.o === a.a; if (X) Extras.Snd[ok ? 'good' : 'bad'](); say.querySelectorAll('[data-o]').forEach((x) => { x.disabled = true; if (+x.dataset.o === a.a) x.classList.add('right'); }); if (!ok) b.classList.add('wrong'); $('p', say).textContent = ok ? 'ঠিক ধরেছ! 🎉' : 'হয়নি, দেখো কেন…'; timer = setTimeout(() => { i = j; draw(450); loop(); }, ok ? 800 : 1300); });
       return;
     }
     i = j; draw(Math.min(520, (SPEED[spd.value] || 1500) * 0.7));
   };
-  const load = (input) => { const s = build(d, input); stop(); const c = src(input); $('.codebox pre>div').innerHTML = c.html; tag = c.tag; lines = [...main.querySelectorAll('.ln')]; pre.scrollTop = 0; st.m.forEach((e) => e.g.remove()); st.m.clear(); steps = s; i = 0; old = {}; st.size(steps); $('#qzl').hidden = !steps.some((q) => q.ask); draw(0); };
+  const load = (input) => { const s = build(d, input); curIn = structuredClone(input); stop(); const c = src(input); $('.codebox pre>div').innerHTML = c.html; tag = c.tag; lines = [...main.querySelectorAll('.ln')]; pre.scrollTop = 0; st.m.forEach((e) => e.g.remove()); st.m.clear(); steps = s; i = 0; old = {}; st.size(steps); $('#qzl').hidden = !steps.some((q) => q.ask); draw(0); if (X) X.load(); };
   const read = () => { if (d.real) return { data: form.elements.data.value }; if (d.isSql) return { sql: form.elements.sql.value.trim() }; const r = {}; for (const k in d.in) r[k] = readInput(d, k, form.elements[k].value); return r; };
   const guard = (f) => { try { err.textContent = ''; f(); } catch (e) { err.textContent = d.real && e?.message && !/[ঀ-৿]/.test(e.message) ? 'ডেটায় কোথাও ভুল আছে (' + e.message + ')। কমা, উদ্ধৃতি চিহ্ন আর ব্র্যাকেটগুলো দেখো।' : typeof e === 'string' ? e : /[ঀ-৿]/.test(e.message) ? e.message : 'এই ইনপুটে চালানো গেলো না। উদাহরণটার মতো করে দাও।'; } };
   const play = () => { if (playing) return stop(); if (i >= steps.length - 1) { i = 0; draw(300); } if (asking) return; playing = true; btn(); step(1); if (!asking) loop(); };
   const man = (k) => { stop(); step(k); };
   $('#play').onclick = play; $('#fwd').onclick = () => man(1); $('#back').onclick = () => asking ? (stop(), draw(0)) : man(-1); $('#first').onclick = () => { stop(); i = 0; draw(300); };
   seek.oninput = () => { stop(); i = +seek.value; draw(250); };
+  const gear = $('#gear'), menu2 = $('#menu2'), closeMenu = (e) => { if (!e.target.closest('.more')) { menu2.hidden = true; gear.setAttribute('aria-expanded', 'false'); } };
+  gear.onclick = () => { menu2.hidden = !menu2.hidden; gear.setAttribute('aria-expanded', !menu2.hidden); }; document.addEventListener('click', closeMenu);
   spd.onchange = () => { store.set('spd', spd.value); loop(); }; $('#qz').onchange = (e) => store.set('qz', e.target.checked);
   form.onchange = (e) => { if (bar || d.opts?.[e.target.name]) guard(() => { load(read()); play(); }); };
   form.onsubmit = (e) => { e.preventDefault(); guard(() => { load(read()); play(); $('.left').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); }); };
   const fill = (v) => { for (const k in v) form.elements[k].value = toText(v[k]); guard(() => load(v)); };
   if ($('#rnd')) $('#rnd').onclick = () => fill(randomInput(d)); if ($('#rst')) $('#rst').onclick = () => fill(d.in);
-  const got = $('#got'), gl = () => { const y = done.has(d.id); got.textContent = y ? '✓ বুঝেছি' : 'বুঝেছি বলে দাগ দাও'; got.classList.toggle('right', y); got.setAttribute('aria-pressed', y); };
-  got.onclick = () => { done.has(d.id) ? done.delete(d.id) : done.add(d.id); store.set('done', [...done]); gl(); toc(d.id); }; gl();
-  const key = (e) => { if (e.target.closest('input,select,textarea,button,a') || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === ' ') { e.preventDefault(); play(); } else if (e.key === 'ArrowRight') { e.preventDefault(); man(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); man(-1); } };
+  const got = $('#got'), gl = () => { const y = done.has(d.id); got.textContent = y ? '✓ বুঝেছি' : 'বুঝেছি'; got.classList.toggle('right', y); got.setAttribute('aria-pressed', y); };
+  got.onclick = () => { done.has(d.id) ? done.delete(d.id) : (done.add(d.id), typeof Extras !== 'undefined' && (Extras.XP.add(10), Extras.toast('✓ দারুণ! +১০ ⭐'))); store.set('done', [...done]); gl(); toc(d.id); }; gl();
+  const key = (e) => { if (ctx.driving) return; if (e.target.closest('input,select,textarea,button,a,.gl') || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === ' ') { e.preventDefault(); play(); } else if (e.key === 'ArrowRight') { e.preventDefault(); man(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); man(-1); } };
   document.addEventListener('keydown', key);
   const offLive = d.live ? wireLive(d) : () => {};
-  cleanup = () => { clearTimeout(timer); cancelAnimationFrame(st.raf); document.removeEventListener('keydown', key); offLive(); };
-  load(d.in);
+  ctx = { d, base, opt, main, st, svg: st.svg, say, get steps() { return steps; }, get i() { return i; }, get input() { return curIn; }, get lines() { return lines; }, get tag() { return tag; },
+    go(j, ms = 450) { i = clamp(j, 0, steps.length - 1); draw(ms); }, stop, play,
+    run(v) { guard(() => { if (form.elements) for (const k in v) if (form.elements[k]) form.elements[k].value = toText(v[k]); load(v); play(); }); } };
+  X = typeof Extras !== 'undefined' ? Extras.mount(ctx) : null;
+  cleanup = () => { clearTimeout(timer); cancelAnimationFrame(st.raf); document.removeEventListener('keydown', key); document.removeEventListener('click', closeMenu); offLive(); if (X) X.off(); };
+  load(d.in); if (X) X.start();
 }
 
 /* ---------- debounce / throttle: হাতে-কলমে ---------- */
@@ -203,9 +262,10 @@ function route() {
   cleanup(); cleanup = () => {}; const [id, sub] = decodeURIComponent(location.hash.slice(2)).split('/'), d = byId[id], real = d && sub === 'real' && REAL[id];
   const want = d ? d.book || 'dsa' : Object.keys(BOOKS).find((k) => k === id || BOOKS[k].quizId === id); if (want && want !== bk) { bk = want; $('#q').value = ''; }
   store.set('book', bk); $('#book').value = bk; $('#q').placeholder = B().hint;
+  const isQuiz = !d && id === B().quizId; $('.shell').classList.toggle('wide', !d && !isQuiz);
   toc(id); $('#side').classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false'); window.scrollTo(0, 0);
-  document.title = d ? (real ? REAL[id].t : d.t) : B().name + ' | দেখে শেখা';
-  real ? demo(realDemo(d), d) : d ? demo(d) : id === B().quizId ? quiz() : home();
+  document.title = d ? (real ? REAL[id].t : d.t) + ' | দেখে শেখা' : 'দেখে শেখা: কোডিং চোখে দেখে বোঝো';
+  real ? demo(realDemo(d), d) : d ? demo(d, d, { drive: sub === 'drive' }) : isQuiz ? quiz() : landing(!!BOOKS[id]);
   const c = $('#toc .cur'); if (c) { const s = $('#side'), y = c.offsetTop; if (y < s.scrollTop + 60 || y > s.scrollTop + s.clientHeight - 60) s.scrollTop = y - s.clientHeight / 2; }
 }
 $('#q').oninput = () => toc(decodeURIComponent(location.hash.slice(2)).split('/')[0]);

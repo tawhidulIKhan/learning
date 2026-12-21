@@ -320,7 +320,7 @@ D('contains-dup', { ch: 4, t: 'Set: আগে দেখেছি?', fn: 'contain
 
 D('first-uniq', { ch: 4, t: 'প্রথম একলা অক্ষর', fn: 'firstUniqChar', big: ['O(n)', 'O(1)'], lc: 'first-unique-character-in-a-string',
   story: '🗳️ আগে সবাইকে একবার গুনে ফেলো (ভোট গোনা), তারপর লাইনের শুরু থেকে দেখো কার ভোট **ঠিক ১**।',
-  tip: 'দুইবার হাঁটা: প্রথমবার **গোনো**, দ্বিতীয়বার **খোঁজো**। O(2n) = O(n)।',
+  tip: 'দুইবার হাঁটো: প্রথমবার শুধু **গোনো** কে কতবার এসেছে, দ্বিতীয়বার **খোঁজো** কার গোনা ঠিক ১। দুইবার হাঁটলেও কাজ বাড়ে লাইনের সমান তালে, তাই এটা O(n)।',
   code: `function firstUniqChar(s) {
   const cnt = new Map();
   for (const c of s)
@@ -357,7 +357,7 @@ D('group-anagrams', { ch: 4, t: 'Group Anagrams: একই চাবির ব�
 
 D('longest-consecutive', { ch: 4, t: 'পরপর সংখ্যার সবচেয়ে লম্বা ট্রেন', fn: 'longestConsecutive', big: ['O(n)', 'O(n)'], lc: 'longest-consecutive-sequence',
   story: '🚂 সংখ্যাগুলো ট্রেনের বগি। ট্রেন গোনা শুরু করো শুধু **ইঞ্জিন** থেকে, মানে যার আগে কেউ নেই (x−1 নেই)। মাঝের বগি থেকে গুনলে একই কাজ বারবার হবে।',
-  tip: 'x−1 থাকলে এটা ইঞ্জিন না, বাদ দাও। এই এক লাইনেই O(n²) হয়ে যায় O(n)।',
+  tip: 'যার ঠিক আগের সংখ্যাটা (x−1) আছে, সে ইঞ্জিন না, মাঝের বগি। তাকে বাদ দাও। শুধু ইঞ্জিন থেকে গুনলে প্রতিটা বগি একবারই গোনা হয়, তাই O(n²) এর কাজ নেমে আসে O(n) এ।',
   code: `function longestConsecutive(nums) {
   const set = new Set(nums); //@a
   let best = 0;

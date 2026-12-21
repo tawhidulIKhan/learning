@@ -10,7 +10,7 @@ const treeCall = (f, i, H) => f(H.toTree(i.tree), ...Object.values(i).slice(1));
 
 D('traversals', { ch: 14, t: 'তিন রকম হাঁটা: Pre, In, Post', fn: 'walk', big: ['O(n)', 'O(h)'], lc: 'binary-tree-inorder-traversal', call: treeCall, opts: { order: ['pre', 'in', 'post'] },
   story: '🚪 প্রতিটা ঘরে (নোডে) ঢুকে তিনটা কাজ: বাম ঘর ঘোরা, ডান ঘর ঘোরা, আর নিজের নাম **লেখা**। নাম কখন লিখবে, সেটাই তিন রকমের পার্থক্য।',
-  tip: 'pre = আগে নিজে। in = মাঝে নিজে। post = শেষে নিজে। পথ একই, শুধু লেখার সময় আলাদা!',
+  tip: 'পথ একই, শুধু নিজের নাম কখন লিখছ সেটা আলাদা। pre = ঢুকেই আগে নিজে। in = বাম শেষ করে মাঝে নিজে। post = দুই পাশ শেষ করে একদম শেষে নিজে।',
   code: `function walk(n, order, out = []) {
   if (!n) return out;
   if (order === "pre") out.push(n.val); //@pre
@@ -127,7 +127,7 @@ D('lca', { ch: 14, t: 'LCA: সবচেয়ে কাছের একই প�
 
 D('search-bst', { ch: 15, t: 'BST তে খোঁজা', fn: 'searchBST', big: ['O(h)', 'O(1)'], lc: 'search-in-a-binary-search-tree', call: (f, i, H) => f(H.toTree(i.tree), i.val)?.val ?? null,
   story: '🚸 প্রতিটা মোড়ে সাইনবোর্ড: “ছোট হলে **বামে**, বড় হলে **ডানে**”। ভুল রাস্তায় ঢুকতেই হয় না।',
-  tip: 'BST = গাছের রূপে binary search।',
+  tip: 'BST তে বামে সবসময় ছোট, ডানে বড়। তাই প্রতিবার অর্ধেক গাছ বাদ দেওয়া যায়। এটা আসলে গাছের রূপে binary search।',
   code: `function searchBST(n, val) {
   while (n && n.val !== val) //@c
     n = val < n.val ? n.left : n.right; //@g
@@ -150,7 +150,7 @@ D('insert-bst', { ch: 15, t: 'BST তে নতুন নোড বসানো'
 
 D('validate-bst', { ch: 15, t: 'এটা কি সত্যিই BST?', fn: 'isValidBST', big: ['O(n)', 'O(h)'], lc: 'validate-binary-search-tree', call: treeCall,
   story: '🎫 শুধু বাবার সাথে মেলালে ভুল হয়! দাদার নিয়মও মানতে হবে। তাই প্রতিটা নোডকে একটা **সীমার টিকিট (lo, hi)** দাও। যত নিচে নামো, সীমা তত সরু হয়।',
-  tip: 'বামে গেলে hi = আমি, ডানে গেলে lo = আমি। সীমার বাইরে গেলেই ভুল।',
+  tip: 'প্রতিটা নোডের একটা “সীমা” থাকে। বামে নামলে সবাইকে আমার চেয়ে ছোট হতে হবে (hi = আমি), ডানে নামলে বড় (lo = আমি)। কেউ সীমার বাইরে গেলেই গাছটা BST না।',
   code: `function isValidBST(n, lo = -Infinity, hi = Infinity) {
   if (!n) return true;
   if (n.val <= lo || n.val >= hi) return false; //@x
@@ -161,7 +161,7 @@ D('validate-bst', { ch: 15, t: 'এটা কি সত্যিই BST?', fn: '
 
 D('kth-smallest', { ch: 15, t: 'k নম্বর ছোট মান', fn: 'kthSmallest', big: ['O(h + k)', 'O(h)'], lc: 'kth-smallest-element-in-a-bst', call: treeCall,
   story: '🪜 BST তে inorder (বাম, নিজে, ডান) হাঁটলে মানগুলো **ছোট থেকে বড়** হয়ে বের হয়। তাহলে k নম্বর জনকে পেলেই থেমে যাও!',
-  tip: 'BST + inorder = সাজানো তালিকা।',
+  tip: 'BST কে inorder ক্রমে (বাম → নিজে → ডান) হাঁটলে মানগুলো ছোট থেকে বড় সাজানো আসে। তাই k নম্বর জনকে পেলেই থামো।',
   code: `function kthSmallest(root, k) {
   const st = [];
   let cur = root;
@@ -229,7 +229,7 @@ const heapView = (a, keys, c, lab) => [Tree('t', heapTree(a, keys), { c: (k, n) 
 const isHeap = (a) => a.every((x, i) => !i || a[(i - 1) >> 1] <= x);
 D('heap-push', { ch: 16, t: 'Heap এ ঢোকানো: বুদবুদের মতো ওঠা', fn: 'heapPush', big: ['O(log n)', 'O(1)'],
   story: '🫧 অফিসের নিয়ম: বস সবসময় সবচেয়ে **ছোট** সংখ্যা। নতুন জন শেষ চেয়ারে বসে, তারপর নিজের বসের চেয়ে ছোট হলে **জায়গা বদলাতে বদলাতে** উপরে ওঠে।',
-  tip: 'i এর বস = (i − 1) / 2। শেষে বসাও, তারপর উপরে ওঠাও।',
+  tip: 'heap আসলে একটা array, কিন্তু আমরা ভাবি গাছের মতো। i নম্বর ঘরের বস থাকে (i − 1) / 2 নম্বর ঘরে। নতুনজনকে শেষে বসাও, তারপর বসের চেয়ে ছোট হলে জায়গা বদলে উপরে ওঠাও।',
   code: `function heapPush(a, x) {
   a.push(x); //@p
   let i = a.length - 1;
@@ -245,7 +245,7 @@ D('heap-push', { ch: 16, t: 'Heap এ ঢোকানো: বুদবুদে�
 
 D('heap-pop', { ch: 16, t: 'Heap থেকে সবচেয়ে ছোট বের করা', fn: 'heapPop', big: ['O(log n)', 'O(1)'],
   story: '🪨 বস চলে গেলো। **শেষ জনকে** তুলে চূড়ায় বসাও, তারপর সে পাথরের মতো নিচে নামে। প্রতিবার দুই বাচ্চার মধ্যে **ছোটজনের** সাথে জায়গা বদলায়।',
-  tip: 'বাচ্চারা 2i+1 আর 2i+2। ছোট বাচ্চার সাথে বদল, যতক্ষণ দরকার।',
+  tip: 'i নম্বর ঘরের দুই বাচ্চা থাকে 2i+1 আর 2i+2 নম্বর ঘরে। উপরের জন বড় হলে ছোট বাচ্চার সাথে জায়গা বদলাও, যতক্ষণ না সবাই ঠিক জায়গায় বসে।',
   code: `function heapPop(a) {
   const top = a[0]; //@t
   const last = a.pop();
@@ -428,7 +428,7 @@ D('build-graph', { ch: 18, t: 'গ্রাফ: বন্ধুদের তা�
 
 D('dfs', { ch: 18, t: 'DFS: এক পথ শেষ না করে ফিরবো না', fn: 'dfs', big: ['O(V+E)', 'O(V)'],
   story: '🕯️ গোলকধাঁধায় মোমবাতি হাতে হাঁটছ। এক রাস্তায় **শেষ পর্যন্ত** যাও, আটকে গেলে এক পা পেছাও, আরেক রাস্তা ধরো। যেখানে গেছ সেখানে দাগ দাও, নইলে ঘুরতেই থাকবে!',
-  tip: 'DFS = গভীরে আগে = recursion/stack। visited (seen) ছাড়া গ্রাফে কখনো নামবে না।',
+  tip: 'DFS = আগে গভীরে যাও = recursion বা stack। যেখানে গেছ সেখানে দাগ (visited) দিতে ভুলো না, নইলে গ্রাফে চক্কর খেতেই থাকবে।',
   code: `function dfs(g, start) {
   const seen = new Set(), order = [];
   const go = (u) => {
@@ -505,7 +505,7 @@ D('cycle-directed', { ch: 18, t: 'চক্র ধরা: তিন রঙ', fn:
 
 D('topo', { ch: 19, t: 'Topological Sort: আগে কোনটা, পরে কোনটা', fn: 'topoSort', big: ['O(V+E)', 'O(V+E)'], lc: 'course-schedule-ii',
   story: '🧦 মোজা না পরে জুতা পরা যায় না। যার আগে **কিছু করা বাকি নেই** (in-degree 0), তাকে আগে করো। করা হলে তার উপর নির্ভরশীলদের বোঝা এক কমে।',
-  tip: 'in-degree = এখনো কয়টা শর্ত বাকি। ০ হলেই লাইনে ঢোকে। সব না এলে চক্র আছে।',
+  tip: 'in-degree মানে “আমার আগে আর কয়টা কাজ বাকি”। সেটা ০ হলেই আমি তৈরি, লাইনে ঢুকি। শেষে যদি সবাই লাইনে না আসে, তাহলে কোথাও চক্র (ঘুরপাক) আছে।',
   code: `function topoSort(n, edges) {
   const g = Array.from({ length: n }, () => []);
   const indeg = new Array(n).fill(0);
@@ -552,7 +552,7 @@ const dsuView = (p, hi) => { const n = p.length, mk = (i) => ({ k: 'u' + i, t: i
 const dsuFlat = (p, hi) => { const w = dsuView(p, hi); w.p.forEach((q) => q.k = q.k.replace(/^r\d+\//, '')); w.id = 'dsu'; w.w = Math.max(w.w, 240); w.h = Math.max(w.h, 190); return w; };
 D('union-find', { ch: 19, t: 'Union-Find: কে কার দলে', fn: 'runUnions', big: ['প্রায় O(1)', 'O(n)'], lc: 'number-of-provinces',
   story: '🚩 শুরুতে সবাই নিজের দলের নেতা। দুই দল এক হলে এক নেতা অন্য নেতার **নিচে** চলে যায়। দুজন একই দলে কি না জানতে শুধু দেখো দুজনের **শেষ নেতা একই** কি না।',
-  tip: 'find = নেতা পর্যন্ত ওঠো। union = ছোট দলের নেতাকে বড় দলের নেতার নিচে। নেতা একই হলে নতুন দাগ চক্র বানাবে।',
+  tip: 'find = নিজের দলের নেতা পর্যন্ত উঠে যাও। union = ছোট দলের নেতাকে বড় দলের নেতার নিচে বসাও। দুজনের নেতা আগে থেকেই একজন হলে, নতুন দাগ টানলে চক্র হয়ে যাবে।',
   code: `class DSU {
   constructor(n) {
     this.p = Array.from({ length: n }, (_, i) => i); //@a

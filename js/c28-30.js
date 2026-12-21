@@ -31,7 +31,7 @@ D('longest-palindrome', { ch: 28, t: 'মাঝখান থেকে ছড়�
 
 D('kmp-lps', { ch: 28, t: 'KMP ১: নিজের ভেতরে নিজের মিল (lps)', fn: 'buildLPS', big: ['O(m)', 'O(m)'],
   story: '🪞 শব্দের **শুরু** আর **শেষ** কতটা এক? “ababa” এর শুরু “aba”, শেষও “aba”। এটা জানা থাকলে ভুল হলে পুরোটা আবার মেলাতে হয় না।',
-  tip: 'lps[i] = এ পর্যন্ত শেষের কতটা শুরুর সাথে এক। না মিললে len = lps[len−1] এ লাফ দাও।',
+  tip: 'lps[i] = শব্দের এই পর্যন্ত অংশের শেষের কতটুকু শুরুর অংশের সাথে হুবহু এক। না মিললে একদম শুরু থেকে না খুঁজে `len = lps[len−1]` এ লাফ দাও।',
   code: `function buildLPS(p) {
   const lps = new Array(p.length).fill(0); //@a
   for (let i = 1, len = 0; i < p.length; ) {
@@ -52,7 +52,7 @@ D('kmp-lps', { ch: 28, t: 'KMP ১: নিজের ভেতরে নিজে
 
 D('kmp-search', { ch: 28, t: 'KMP ২: পেছনে না ফিরে খোঁজা', fn: 'kmpSearch', big: ['O(n + m)', 'O(m)'], lc: 'find-the-index-of-the-first-occurrence-in-a-string',
   story: '🔍 লম্বা লেখায় শব্দ খুঁজছ। শেষ অক্ষরে ভুল হলে শুরু থেকে আবার? না! lps বলে দেয় **কতটুকু আগেই মিলে আছে**, শুধু শব্দটাকে একটু ডানে সরাও।',
-  tip: 'text এর i কখনো পেছায় না। এজন্যই O(n+m)।',
+  tip: 'বড় লেখার (text) i কখনো পেছনে ফেরে না, শুধু খোঁজা শব্দের ভেতরে লাফ দিই। তাই কাজ = লেখার দৈর্ঘ্য + শব্দের দৈর্ঘ্য, মানে O(n+m)।',
   code: `function kmpSearch(text, p) {
   if (!p) return 0;
   const lps = new Array(p.length).fill(0);

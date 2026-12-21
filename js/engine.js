@@ -244,7 +244,7 @@ class Stage {
     this.svg.setAttribute('viewBox', `${-W / 2} -8 ${W} ${H}`); this.svg.style.aspectRatio = `${W}/${H}`;
   }
   mk(q) {
-    const g = document.createElementNS(NS, 'g'), e = { g };
+    const g = document.createElementNS(NS, 'g'), e = { g }; g.dataset.k = q.k;
     if (q.t === 'box') { e.r = g.appendChild(document.createElementNS(NS, 'rect')); }
     if (q.t === 'line') { e.l = g.appendChild(document.createElementNS(NS, 'path')); e.a = g.appendChild(document.createElementNS(NS, 'path')); e.a.setAttribute('class', 'head'); }
     e.t = g.appendChild(document.createElementNS(NS, 'text'));

@@ -39,6 +39,10 @@ a.qch p{color:var(--soft);font-size:15px;line-height:1.55;flex:1}
 .qb p{margin:0 0 10px;max-width:78ch}
 .qb ul{margin:0 0 10px;padding-left:22px;max-width:78ch}.qb li{margin:3px 0}
 .qb strong{font-weight:700}
+.qeg{border-left:4px solid var(--pen);background:var(--pen2);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 14px}
+.qeg h4,.qexh{margin:0 0 4px;font-size:15px}.qeg p{margin:0}
+.qexh{margin-top:16px}
+.qex{border:1px dashed var(--line2);border-radius:10px;padding:12px 14px 2px;margin:6px 0 12px}
 .qpts{background:var(--mark);border-radius:10px;padding:10px 14px;margin:12px 0}
 .qpts h4{margin:0 0 4px;font-size:15px}.qpts ul{margin:0}
 .qfol{color:var(--soft);font-size:15px}

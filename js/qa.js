@@ -1,8 +1,9 @@
 /* qa.js — প্রশ্ন-উত্তরের বই: বইয়ের হোম, অধ্যায়ের পাতা, ঝটপট অনুশীলন (drill).
    কনটেন্ট ফাইলে লেখার নিয়ম:
      QA.book('iq-fe', { h1, p, hint, how: [[শিরোনাম, লেখা]…], chapters: [{ id, t, ic, intro }…] });
-     QA.add('iq-fe', 'js', [{ q, a, lv, code, lang, pts, follow, link, flow }…]);
+     QA.add('iq-fe', 'js', [{ q, eg, a, lv, ex, code, lang, pts, follow, link, flow }…]);
    q = প্রশ্ন, a = উত্তর (string বা অনুচ্ছেদের তালিকা; '- ' দিয়ে শুরু হলে বুলেট),
+   eg = রোজকার জীবনের ছোট একটা তুলনা (উত্তরের আগে আসে), ex = লেখা উদাহরণের অনুচ্ছেদ (কথোপকথন, নমুনা উত্তর),
    lv = 1 Junior / 2 Mid / 3 Senior, code = কোড, pts = মনে রাখার পয়েন্ট, follow = পরের সম্ভাব্য প্রশ্ন,
    link = অ্যানিমেশন টপিকের id, flow = 'Client > CDN > API > Cache | DB' (| মানে পাশাপাশি)। */
 const QA = {
@@ -66,7 +67,7 @@ const QA = {
   flow: (f) => `<div class="flow" role="img" aria-label="${esc(f)}">${f.split(' > ').map((s) => `<div class="fst">${s.split(' | ').map((x) => `<span>${esc(x)}</span>`).join('')}</div>`).join('<i aria-hidden="true">→</i>')}</div>`,
   body(x) {
     const ln = x.link && typeof byId !== 'undefined' && byId[x.link];
-    return `${this.rich(x.a)}${x.flow ? this.flow(x.flow) : ''}${x.code ? `<div class="codebox qc"><pre tabindex="0"><div>${parseCode(x.code.trim(), x.lang).html}</div></pre></div>` : ''}${x.pts ? `<div class="qpts"><h4>💡 মনে রাখো</h4><ul>${x.pts.map((p) => `<li>${G(md(p))}</li>`).join('')}</ul></div>` : ''}${x.follow ? `<p class="qfol"><b>পরের প্রশ্ন হতে পারে:</b> ${[].concat(x.follow).map((f) => md(f)).join(' · ')}</p>` : ''}${ln ? `<p class="qlink"><a href="#/${x.link}">▶ অ্যানিমেশনে দেখো: ${esc(ln.t)}</a></p>` : ''}`;
+    return `${x.eg ? `<div class="qeg"><h4>🧠 সহজ করে ভাবো</h4><p>${G(md(x.eg))}</p></div>` : ''}${this.rich(x.a)}${x.flow ? this.flow(x.flow) : ''}${x.ex || x.code ? '<h4 class="qexh">🧪 উদাহরণ</h4>' : ''}${x.ex ? `<div class="qex">${this.rich(x.ex)}</div>` : ''}${x.code ? `<div class="codebox qc"><pre tabindex="0"><div>${parseCode(x.code.trim(), x.lang).html}</div></pre></div>` : ''}${x.pts ? `<div class="qpts"><h4>💡 মনে রাখো</h4><ul>${x.pts.map((p) => `<li>${G(md(p))}</li>`).join('')}</ul></div>` : ''}${x.follow ? `<p class="qfol"><b>পরের প্রশ্ন হতে পারে:</b> ${[].concat(x.follow).map((f) => md(f)).join(' · ')}</p>` : ''}${ln ? `<p class="qlink"><a href="#/${x.link}">▶ অ্যানিমেশনে দেখো: ${esc(ln.t)}</a></p>` : ''}`;
   },
 
   chapter(b, c, open) {

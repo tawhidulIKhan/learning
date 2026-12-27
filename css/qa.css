@@ -1,0 +1,61 @@
+/* qa.css — প্রশ্ন-উত্তরের বই */
+.qload{padding:40px 0;color:var(--soft);font-size:18px}
+#toc a.qtoc{padding-left:10px;display:flex;gap:6px;align-items:baseline;color:var(--ink)}
+#toc a.qtoc b{color:var(--dimt);font-weight:600;min-width:20px;text-align:right}
+#toc a.qtoc small{margin-left:auto;color:var(--dimt);font-size:12.5px;white-space:nowrap}
+#toc a.qhit{font-size:13.5px;padding:3px 8px 3px 36px;line-height:1.4}
+#toc a.home-l.cur{background:var(--pen2);color:var(--pen)}
+
+.qhero{padding:20px 0 40px;max-width:820px}
+.qhero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.15;margin-top:6px}
+.qhero .lead{font-size:19px;color:var(--soft);margin:14px 0 24px;max-width:62ch}
+.qhome .steps{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.qhome .chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+a.qch{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+a.qch:hover{border-color:var(--pen)}
+a.qch p{color:var(--soft);font-size:15px;line-height:1.55;flex:1}
+.lvmix{display:flex;flex-wrap:wrap;gap:6px}
+.lv{display:inline-block;font-style:normal;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;white-space:nowrap;line-height:1.7}
+.lv1{background:var(--ok);color:#0b3d26}.lv2{background:var(--a);color:#0d3159}.lv3{background:var(--b);color:#2c1866}
+:root[data-t=dark] .lv1,:root[data-t=dark] .lv2,:root[data-t=dark] .lv3{color:#fff}
+
+.qpage{max-width:980px}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 8px}
+.qsearch{flex:1;min-width:180px;min-height:40px;padding:6px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card)}
+.qcount{color:var(--dimt);font-size:14px;margin-bottom:10px}
+.qlist{display:flex;flex-direction:column;gap:10px}
+.qi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.qi[open]{border-color:var(--line2)}
+.qi summary{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;cursor:pointer;list-style:none;font-weight:600;font-size:17px;line-height:1.5}
+.qi summary::-webkit-details-marker{display:none}
+.qi summary:hover .qt{color:var(--pen)}
+.qn{flex:none;display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--pen2);color:var(--pen);font:700 14px Baloo,Hind}
+.qt{flex:1}
+.qi .lv{margin-top:3px}
+.qs{flex:none;width:12px;height:12px;border-radius:50%;margin-top:9px;border:2px solid var(--line2)}
+.qi[data-st=k] .qs{background:var(--okb);border-color:var(--okb)}
+.qi[data-st=r] .qs{background:var(--on);border-color:var(--onb)}
+.qb{padding:0 22px 18px 60px;font-size:16.5px}
+.qb p{margin:0 0 10px;max-width:78ch}
+.qb ul{margin:0 0 10px;padding-left:22px;max-width:78ch}.qb li{margin:3px 0}
+.qb strong{font-weight:700}
+.qpts{background:var(--mark);border-radius:10px;padding:10px 14px;margin:12px 0}
+.qpts h4{margin:0 0 4px;font-size:15px}.qpts ul{margin:0}
+.qfol{color:var(--soft);font-size:15px}
+.qlink a{font-weight:600}
+.qact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qact .btn.right,.qdrill .btn.right{background:var(--ok);border-color:var(--okb)}
+.qact [data-m=r].right{background:var(--on);border-color:var(--onb);color:#3b2c00}
+.qb .qc{margin:10px 0 12px}.qb .qc pre{font-size:14.5px;max-height:none}
+
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;padding:14px;background:var(--paper);border:1px dashed var(--line2);border-radius:12px}
+.flow .fst{display:flex;flex-direction:column;gap:6px}
+.flow span{background:var(--card);border:1.5px solid var(--cellb);border-radius:9px;padding:4px 12px;font-size:14.5px;font-weight:600;text-align:center;white-space:nowrap}
+.flow i{font-style:normal;color:var(--pen);font-weight:700;font-size:20px}
+
+.qdrill .q{font-size:21px}
+.qdrill .qb{padding:6px 0 0;border-top:1px solid var(--line);margin-top:8px}
+.qscope{display:inline-flex;gap:8px;align-items:center;margin-top:6px;color:var(--soft);font-size:15px}
+.qscope select{border:1px solid var(--line2);border-radius:8px;padding:4px 8px;background:var(--card)}
+.home-qa{margin-top:16px}
+@media(max-width:600px){.qb{padding:0 14px 16px}.qi summary{padding:12px 14px;gap:8px;font-size:16px}.qi .lv{display:none}}

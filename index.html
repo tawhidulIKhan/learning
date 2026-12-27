@@ -7,13 +7,14 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='18' width='7' height='12' rx='2' fill='%234dabf7'/><rect x='12' y='10' width='7' height='20' rx='2' fill='%23ffd43b'/><rect x='22' y='3' width='7' height='27' rx='2' fill='%2340c98a'/></svg>">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/qa.css">
 </head>
 <body>
 <header class="top">
   <button id="menu" class="ib" aria-label="সূচিপত্র খোলো" aria-expanded="false">☰</button>
   <a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="18" width="7" height="12" rx="2" fill="#4dabf7"/><rect x="12" y="10" width="7" height="20" rx="2" fill="#ffd43b"/><rect x="22" y="3" width="7" height="27" rx="2" fill="#40c98a"/></svg><span>দেখে শেখা</span></a>
   <span id="prog" class="prog"></span>
-  <select id="book" aria-label="কোন বিষয় শিখবে"><option value="dsa">DS &amp; Algo</option><option value="fe">Frontend &amp; JavaScript</option><option value="sql">SQL ডাটাবেস</option></select>
+  <select id="book" aria-label="কোন বিষয় শিখবে"></select>
   <button id="theme" class="ib" aria-label="আলো বা অন্ধকার"></button>
 </header>
 <div class="shell">
@@ -23,6 +24,8 @@
   </nav>
   <main id="main" tabindex="-1"></main>
 </div>
+<!-- js/books.js হলো সব বিষয়ের তালিকা। নিচের ফাইলগুলো অ্যানিমেশনের বই; প্রশ্ন-উত্তরের বইগুলো (books/) খুললে তখন লোড হয়। -->
+<script src="js/books.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/c01-04.js"></script>
 <script src="js/c05-08.js"></script>
@@ -49,6 +52,7 @@
 <script src="js/s26-41.js"></script>
 <script src="js/glossary.js"></script>
 <script src="js/extras.js"></script>
+<script src="js/qa.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

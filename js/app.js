@@ -15,8 +15,8 @@ const BOOKS = {
     h1: 'Query চালাও, টেবিল নড়তে দেখো', p: 'ডাটাবেস মানে অনেকগুলো ছক (টেবিল)। প্রশ্ন (query) করলে কোন সারি থাকে আর কোনটা বাদ যায়, ধাপে ধাপে চোখের সামনে দেখো। নিজের প্রশ্ন লিখেও চালাতে পারো, কিছুই ইনস্টল করতে হবে না।', hero: ['sql-group-by', null] },
 };
 for (const [k, b] of Object.entries(BOOKS)) b.demos = b.parts.flatMap(([, x, y]) => DS.demos.filter((d) => (d.book || 'dsa') === k && d.ch >= x && d.ch <= y).sort((p, q) => p.ch - q.ch));
-let bk = BOOKS[store.get('book')] ? store.get('book') : 'dsa';
-const B = () => BOOKS[bk], doneIn = () => B().demos.filter((d) => done.has(d.id)).length;
+let bk = BOOKS[store.get('book')] || QA.has(store.get('book')) ? store.get('book') : 'dsa';
+const B = () => BOOKS[bk] || BOOKS.dsa, /* প্রশ্ন-উত্তরের বই খোলা থাকলে অ্যানিমেশনের জায়গায় DS & Algo */ doneIn = () => B().demos.filter((d) => done.has(d.id)).length;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cleanup = () => {};
 const G = (html) => typeof Extras !== 'undefined' ? Extras.gloss(html) : html; G.ext = typeof Extras !== 'undefined'; // নতুন শব্দে ট্যাপ করলে সহজ মানে
@@ -133,6 +133,8 @@ function landing(scrollAll) {
     <div class="stage"><svg role="img" aria-label="Quick Sort এর অ্যানিমেশন"></svg></div></section>
   <section class="blk"><h2>কী শিখবে</h2><p class="sub">তিনটা বিষয়। যেকোনোটা দিয়ে শুরু করা যায়, তবে নতুন হলে DS & Algo এর প্রথম চ্যাপ্টারগুলো দিয়ে শুরু করাই সবচেয়ে সহজ।</p>
     <div class="subjects">${Object.entries(BOOKS).map(([k, o]) => { const dn = o.demos.filter((d) => done.has(d.id)).length; return `<a class="subj" href="#/${k}"><span class="ic">${SUBJ[k][0]}</span><h3>${o.name}</h3><p>${SUBJ[k][1]}</p><small>${bn(o.chapters.length - 1)}টা চ্যাপ্টার, ${bn(o.demos.length)}টা টপিক${dn ? `, ${bn(dn)}টা শেষ` : ''}</small><span class="bar"><i style="width:${(100 * dn / o.demos.length).toFixed(1)}%"></i></span><span class="go">টপিকগুলো দেখো</span></a>`; }).join('')}</div></section>
+  <section class="blk"><h2>ইন্টারভিউ প্রস্তুতি</h2><p class="sub">প্রশ্ন আর উত্তর, লেভেল ধরে সাজানো। পড়ো, মুখে উত্তর দাও, তারপর “জানি” বা “আবার দেখবো” দাগ দাও।</p>
+    <div class="subjects">${LIBRARY.filter((o) => o.kind === 'qa').map((o) => { const n = store.get('qa-count-' + o.id, 0), dn = QA.known(o.id); return `<a class="subj" href="#/${o.id}"><span class="ic">${o.icon}</span><h3>${esc(o.name)}</h3><p>${o.desc}</p><small>${n ? `${bn(n)}টা প্রশ্ন${dn ? `, ${bn(dn)}টা জানি` : ''}` : 'প্রথমবার খুললে প্রশ্নগুলো আসবে'}</small><span class="bar"><i style="width:${n ? (100 * dn / n).toFixed(1) : 0}%"></i></span><span class="go">প্রশ্নগুলো দেখো</span></a>`; }).join('')}</div></section>
   <section class="blk" id="how"><h2>কীভাবে পড়বে</h2><p class="sub">প্রতিটা টপিক এই পাঁচ ধাপে পড়ো। দিনে ২–৩টা টপিকই যথেষ্ট, তাড়াহুড়ার দরকার নেই।</p>
     <ol class="steps">${STEPS.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
     <p class="keys">কিবোর্ড: <kbd>Space</kbd> চালাও বা থামাও, <kbd>←</kbd> <kbd>→</kbd> এক ধাপ পেছনে বা সামনে।</p></section>
@@ -259,7 +261,11 @@ function quiz() {
 
 /* ---------- রাউটার ---------- */
 function route() {
-  cleanup(); cleanup = () => {}; const [id, sub] = decodeURIComponent(location.hash.slice(2)).split('/'), d = byId[id], real = d && sub === 'real' && REAL[id];
+  cleanup(); cleanup = () => {}; QA.tok++; const [id, sub, sub2] = decodeURIComponent(location.hash.slice(2)).split('/'), d = byId[id], real = d && sub === 'real' && REAL[id];
+  if (QA.has(id)) { // প্রশ্ন-উত্তরের বই: দরকার হলে লোড করে তারপর দেখায়
+    bk = id; store.set('book', bk); $('#book').value = bk; $('.shell').classList.remove('wide'); $('#side').classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false'); window.scrollTo(0, 0);
+    return QA.open(id, sub, sub2);
+  }
   const want = d ? d.book || 'dsa' : Object.keys(BOOKS).find((k) => k === id || BOOKS[k].quizId === id); if (want && want !== bk) { bk = want; $('#q').value = ''; }
   store.set('book', bk); $('#book').value = bk; $('#q').placeholder = B().hint;
   const isQuiz = !d && id === B().quizId; $('.shell').classList.toggle('wide', !d && !isQuiz);
@@ -268,7 +274,9 @@ function route() {
   real ? demo(realDemo(d), d) : d ? demo(d, d, { drive: sub === 'drive' }) : isQuiz ? quiz() : landing(!!BOOKS[id]);
   const c = $('#toc .cur'); if (c) { const s = $('#side'), y = c.offsetTop; if (y < s.scrollTop + 60 || y > s.scrollTop + s.clientHeight - 60) s.scrollTop = y - s.clientHeight / 2; }
 }
-$('#q').oninput = () => toc(decodeURIComponent(location.hash.slice(2)).split('/')[0]);
+$('#q').oninput = () => { const [id, sub] = decodeURIComponent(location.hash.slice(2)).split('/'); QA.has(id) ? QA.toc(id, sub) : toc(id); };
+/* ড্রপডাউন: books.js এর তালিকা থেকে */
+$('#book').innerHTML = [['শিখি', 'visual'], ['ইন্টারভিউ প্রস্তুতি', 'qa']].map(([g, k]) => `<optgroup label="${g}">${LIBRARY.filter((o) => o.kind === k).map((o) => `<option value="${o.id}">${esc(o.name)}</option>`).join('')}</optgroup>`).join('');
 $('#book').onchange = (e) => { location.hash = '#/' + e.target.value; };
 $('#menu').onclick = () => { const o = $('#side').classList.toggle('open'); $('#menu').setAttribute('aria-expanded', o); };
 const setT = (t) => { document.documentElement.dataset.t = t; $('#theme').textContent = t === 'dark' ? '☀️' : '🌙'; };

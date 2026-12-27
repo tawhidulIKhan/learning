@@ -102,7 +102,7 @@ D('max-area', { ch: 5, t: 'সবচেয়ে বেশি পানির �
     else R--; //@r
   }
   return best; //@e
-}`, in: { h: [1, 8, 6, 2, 5, 4, 8, 3, 7] }, fix: (i) => i.h.some((x) => x < 0) && 'দেয়াল ঋণাত্মক হয় না।',
+}`, in: { h: [1, 8, 6, 2, 5, 4, 8, 3, 7] }, fix: (i) => i.h.some((x) => x < 0) && 'দেয়াল negative হয় না।',
   go(T, { h }) {
     let L = 0, R = h.length - 1, best = 0, water, bi = [0, h.length - 1], e = false;
     T.show(() => ({ L, R, water, best }), () => {
@@ -169,7 +169,7 @@ D('sort-colors', { ch: 5, t: 'Sort Colors: তিন রঙ আলাদা ক�
 
 D('trap-rain', { ch: 5, t: 'বৃষ্টির পানি জমা', fn: 'trap', big: ['O(n)', 'O(1)'], lc: 'trapping-rain-water',
   story: '🌧️ উঁচুনিচু দেয়ালের সারিতে বৃষ্টি হলো, মোট কত পানি জমবে? একটা ঘরের কথা ভাবো। তার বামের সবচেয়ে উঁচু দেয়াল আর ডানের সবচেয়ে উঁচু দেয়াল, এই দুটোর মধ্যে **যেটা নিচু**, পানি ততদূরই উঠবে। এর বেশি হলে সেদিক দিয়েই গড়িয়ে যাবে।',
-  tip: 'ঘরের পানি = নিচু সীমানা − ঘরের নিজের উচ্চতা। দুই আঙুলে হাঁটলে যে পাশের সর্বোচ্চ দেয়াল নিচু, সেই পাশের হিসাব **এখনই পাকা**, কারণ অন্য পাশে অন্তত ততটা উঁচু দেয়াল আছেই। তাই মাঝের বাকি দেয়াল না দেখেই হিসাব করা যায়।',
+  tip: 'ঘরের পানি = দুই পাশের নিচু দেয়ালটা − ঘরের নিজের উচ্চতা। দুই আঙুলে হাঁটলে যে পাশের সর্বোচ্চ দেয়াল নিচু, সেই পাশের হিসাব **এখনই পাকা**, কারণ অন্য পাশে অন্তত ততটা উঁচু দেয়াল আছেই। তাই মাঝের বাকি দেয়াল না দেখেই হিসাব করা যায়।',
   code: `function trap(h) {
   let L = 0, R = h.length - 1; //@a
   let lm = 0, rm = 0, water = 0;
@@ -185,7 +185,7 @@ D('trap-rain', { ch: 5, t: 'বৃষ্টির পানি জমা', fn: '
     }
   }
   return water; //@e
-}`, in: { h: [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1] }, fix: (i) => i.h.some((x) => x < 0) && 'উচ্চতা ঋণাত্মক হয় না।',
+}`, in: { h: [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1] }, fix: (i) => i.h.some((x) => x < 0) && 'উচ্চতা negative হয় না।',
   go(T, { h }) {
     const f = h.map(() => 0); let L = 0, R = h.length - 1, lm = 0, rm = 0, water = 0;
     T.show(() => ({ L, R, lm, rm, water }), () => [Arr('a', h, { bars: true, fill: f, c: (i) => i === L || i === R ? 'on' : '', p: { L, R } })]); T.s('a', 'দুই পাশ থেকে দুই আঙুল। lm = বামের সর্বোচ্চ, rm = ডানের সর্বোচ্চ।');
@@ -205,7 +205,7 @@ D('max-sum-k', { ch: 6, t: 'ফিক্সড জানালা: k টার �
     best = Math.max(best, sum); //@b
   }
   return best; //@r
-}`, in: { a: [2, 1, 5, 1, 3, 2], k: 3 }, fix: (i) => (i.k < 1 || i.k > i.a.length) && 'k ১ থেকে অ্যারের দৈর্ঘ্যের মধ্যে দাও।',
+}`, in: { a: [2, 1, 5, 1, 3, 2], k: 3 }, fix: (i) => (i.k < 1 || i.k > i.a.length) && 'k ১ থেকে অ্যারের length এর মধ্যে দাও।',
   go(T, { a, k }) {
     let sum = 0, best, R = -1, w = [0, -1], c = {}; T.show(() => ({ sum, best, k }), () => [Arr('a', a, { win: w, c }), Txt('t', `জানালার যোগফল = ${sum}`)]);
     for (let i = 0; i < k; i++) { sum += a[i]; w = [0, i]; c = { [i]: 'on' }; T.s('i', `প্রথম জানালা বানাচ্ছি: ${a[i]} ঢুকলো, যোগফল ${sum}।`); }
@@ -235,14 +235,14 @@ D('longest-unique', { ch: 6, t: 'ছোট-বড় হওয়া জান�
     for (R = 0; R < s.length; R++) {
       cnt.set(s[R], (cnt.get(s[R]) ?? 0) + 1); const bad = cnt.get(s[R]) > 1; hi = { [R]: bad ? 'no' : 'ok' }; T.s('a', `“${s[R]}” ঢুকলো। ${bad ? 'ওহো, এটা **দুইবার** হয়ে গেলো!' : 'নতুন, ঠিক আছে।'}`);
       while (cnt.get(s[R]) > 1) { const o = s[L]; cnt.set(o, cnt.get(o) - 1); hi = { [L]: 'dim' }; L++; T.s('w', `লেজ গুটাই: “${o}” বেরিয়ে গেলো।`); }
-      const n = R - L + 1; hi = {}; if (n > best) { best = n; T.s('b', `জানালার দৈর্ঘ্য ${bn(n)}, নতুন রেকর্ড!`); }
+      const n = R - L + 1; hi = {}; if (n > best) { best = n; T.s('b', `জানালার length ${bn(n)}, নতুন রেকর্ড!`); }
     }
     R = s.length - 1; T.s('r', `সবচেয়ে লম্বা ${bn(best)}।`); return best;
   } });
 
 D('char-replace', { ch: 6, t: 'k টা অক্ষর বদলে সবচেয়ে লম্বা একরঙা', fn: 'characterReplacement', big: ['O(n)', 'O(1)'], lc: 'longest-repeating-character-replacement',
   story: '🎨 দেয়ালে A আর B দুই রকম টাইলস। তোমার কাছে k কৌটা রঙ, এক কৌটায় একটা টাইলস বদলানো যায়। একটানা একই রঙের সবচেয়ে লম্বা অংশ কত বানাতে পারবে? যেকোনো অংশে **যে রঙটা সবচেয়ে বেশি আছে সেটা রেখে দাও**, বাকি কয়টা রঙ করতে হবে গোনো। কৌটায় কুলাবে?',
-  tip: 'রঙ করতে হবে = জানালার দৈর্ঘ্য − সবচেয়ে বেশি আসা অক্ষরের সংখ্যা। এটা k এর মধ্যে থাকলে জানালা বড় করো, ছাড়িয়ে গেলে বাম থেকে ছোট করো। কোন অক্ষর রাখবে তা আলাদা ভাবতে হয় না, সংখ্যাই বলে দেয়।',
+  tip: 'রঙ করতে হবে = জানালার length − সবচেয়ে বেশি আসা অক্ষরের সংখ্যা। এটা k এর মধ্যে থাকলে জানালা বড় করো, ছাড়িয়ে গেলে বাম থেকে ছোট করো। কোন অক্ষর রাখবে তা আলাদা ভাবতে হয় না, সংখ্যাই বলে দেয়।',
   code: `function characterReplacement(s, k) {
   const cnt = new Array(26).fill(0);
   let L = 0, maxF = 0, best = 0;
@@ -268,7 +268,7 @@ D('char-replace', { ch: 6, t: 'k টা অক্ষর বদলে সবচ�
 
 D('min-subarray', { ch: 6, t: 'সবচেয়ে ছোট জানালা যেটায় কাজ হয়', fn: 'minSubArrayLen', big: ['O(n)', 'O(1)'], lc: 'minimum-size-subarray-sum',
   story: '🧃 অন্তত ৭ টাকা চাই, কিন্তু **পাশাপাশি যত কম** পকেট হাতড়ে পারা যায়। ডান দিকে একটা একটা করে পকেট যোগ করো। ৭ হয়ে গেলে থেমে যেও না, বাম দিকের একটা পকেট বাদ দিয়ে দেখো: এখনও কি হয়? যতক্ষণ হয়, ততক্ষণ ছোট করতে থাকো।',
-  tip: 'সবচেয়ে **লম্বা** জানালা চাইলে নিয়ম ভাঙলে ছোট করো। সবচেয়ে **ছোট** চাইলে উল্টো: নিয়ম পূরণ হলে যতক্ষণ পূরণ থাকে ততক্ষণ ছোট করো, আর প্রতিবার মাপো। এই কৌশল খাটে সংখ্যাগুলো ধনাত্মক বলেই, কারণ তখন ছোট করলে যোগফল কমবেই।',
+  tip: 'সবচেয়ে **লম্বা** জানালা চাইলে নিয়ম ভাঙলে ছোট করো। সবচেয়ে **ছোট** চাইলে উল্টো: নিয়ম পূরণ হলে যতক্ষণ পূরণ থাকে ততক্ষণ ছোট করো, আর প্রতিবার মাপো। এই কৌশল খাটে সংখ্যাগুলো positive বলেই, কারণ তখন ছোট করলে যোগফল কমবেই।',
   code: `function minSubArrayLen(target, nums) {
   let L = 0, sum = 0, best = Infinity;
   for (let R = 0; R < nums.length; R++) {
@@ -294,7 +294,7 @@ D('num-array', { ch: 7, t: 'Prefix Sum: আগে থেকে জমা হি�
   for (const x of nums)
     P.push(P.at(-1) + x); //@p
   return P[R + 1] - P[L]; //@q
-}`, in: { nums: [3, 1, 4, 1, 5], L: 1, R: 3 }, fix: (i) => !(i.L >= 0 && i.L <= i.R && i.R < i.nums.length) && '0 ≤ L ≤ R < দৈর্ঘ্য হতে হবে।',
+}`, in: { nums: [3, 1, 4, 1, 5], L: 1, R: 3 }, fix: (i) => !(i.L >= 0 && i.L <= i.R && i.R < i.nums.length) && '0 ≤ L ≤ R < length হতে হবে।',
   go(T, { nums, L, R }) {
     const P = [0]; let c = {}, pc = { 0: 'on' }, w; T.show(() => ({ L, R }), () => [Arr('a', nums, { c, win: w, label: 'nums' }), Arr('p', P, { c: pc, label: 'P (মাইলফলক)', slots: nums.length + 1 })]);
     T.s('a', 'প্রথম মাইলফলকে 0। এখনো হাঁটিনি।'); nums.forEach((x, i) => { P.push(P.at(-1) + x); c = { [i]: 'on' }; pc = { [i]: 'a', [i + 1]: 'ok' }; T.s('p', `আগের ${P[i]} + ${x} = **${P[i + 1]}** লিখলাম।`); });
@@ -321,7 +321,7 @@ D('subarray-sum', { ch: 7, t: 'যোগফল ঠিক k এমন টুক�
     mc = {}; T.s('r', `মোট **${bn(count)}**টা টুকরার যোগফল ${k}।`); return count;
   } });
 
-D('prefix-2d', { ch: 7, t: '2D Prefix Sum: ছকের যেকোনো আয়তক্ষেত্র', fn: 'regionSum', big: ['O(R·C), প্রশ্নে O(1)', 'O(R·C)'], lc: 'range-sum-query-2d-immutable',
+D('prefix-2d', { ch: 7, t: '2D Prefix Sum: ছকের যেকোনো rectangle', fn: 'regionSum', big: ['O(R·C), প্রশ্নে O(1)', 'O(R·C)'], lc: 'range-sum-query-2d-immutable',
   story: '🍫 বাদাম দেওয়া একটা বড় চকলেট বার, মাঝখানের একটা টুকরায় কয়টা বাদাম জানতে চাও। একটা একটা না গুনে বড় হিসাব থেকে ছোট হিসাব বাদ দাও: উপরের অংশ বাদ, বামের অংশ বাদ। কিন্তু উপর-বামের **কোণাটা দুইবার** বাদ পড়ে গেছে! তাই সেটা একবার ফেরত দাও।',
   tip: 'টুকরা = বড় − উপর − বাম + কোণা। সূত্র মুখস্থ না করে ছবিটা মনে রাখো: যেটা দুইবার কাটা পড়েছে সেটা একবার ফেরত। আগে একবার ছকটা বানিয়ে নিলে, টুকরা যত বড়ই হোক, উত্তর আসে চারটা ঘর দেখেই।',
   code: `function regionSum(g, r1, c1, r2, c2) {
@@ -331,12 +331,12 @@ D('prefix-2d', { ch: 7, t: '2D Prefix Sum: ছকের যেকোনো আ�
     for (let c = 0; c < C; c++)
       P[r + 1][c + 1] = g[r][c] + P[r][c + 1] + P[r + 1][c] - P[r][c]; //@f
   return P[r2 + 1][c2 + 1] - P[r1][c2 + 1] - P[r2 + 1][c1] + P[r1][c1]; //@q
-}`, in: { g: [[3, 0, 1], [5, 6, 3], [1, 2, 0]], r1: 1, c1: 1, r2: 2, c2: 2 }, fix: (i) => !(i.r1 >= 0 && i.c1 >= 0 && i.r1 <= i.r2 && i.c1 <= i.c2 && i.r2 < i.g.length && i.c2 < i.g[0].length) && 'আয়তক্ষেত্র ছকের ভেতরে হতে হবে।', max: 5,
+}`, in: { g: [[3, 0, 1], [5, 6, 3], [1, 2, 0]], r1: 1, c1: 1, r2: 2, c2: 2 }, fix: (i) => !(i.r1 >= 0 && i.c1 >= 0 && i.r1 <= i.r2 && i.c1 <= i.c2 && i.r2 < i.g.length && i.c2 < i.g[0].length) && 'rectangle ছকের ভেতরে হতে হবে।', max: 5,
   go(T, { g, r1, c1, r2, c2 }) {
     const R = g.length, C = g[0].length, P = Array.from({ length: R + 1 }, () => new Array(C + 1).fill(0)); let pc = {}, gc = () => '';
     T.show(() => ({}), () => [Row(Grid('g', g, { label: 'আসল ছক g', c: (r, c) => gc(r, c) }), Grid('p', P, { label: 'জমা হিসাব P', c: (r, c) => pc[r + ',' + c] || (r && c ? '' : 'dim') }))]); T.s('a', 'P এর চারপাশে এক সারি 0 রাখলাম, যাতে কিনারায় সমস্যা না হয়।');
     for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { P[r + 1][c + 1] = g[r][c] + P[r][c + 1] + P[r + 1][c] - P[r][c]; gc = (a, b) => a === r && b === c ? 'on' : a <= r && b <= c ? 'a' : ''; pc = { [`${r + 1},${c + 1}`]: 'on', [`${r},${c + 1}`]: 'ok', [`${r + 1},${c}`]: 'ok', [`${r},${c}`]: 'no' }; T.s('f', `${g[r][c]} + উপর ${P[r][c + 1]} + বাম ${P[r + 1][c]} − কোণা ${P[r][c]} = **${P[r + 1][c + 1]}**`); }
-    gc = (a, b) => a >= r1 && a <= r2 && b >= c1 && b <= c2 ? 'on' : ''; pc = {}; T.s('q', 'প্রশ্ন: হলুদ আয়তক্ষেত্রের যোগফল কত?'); const A = P[r2 + 1][c2 + 1], B = P[r1][c2 + 1], Cc = P[r2 + 1][c1], E = P[r1][c1]; pc = { [`${r1},${c2 + 1}`]: 'no', [`${r2 + 1},${c1}`]: 'no', [`${r1},${c1}`]: 'b', [`${r2 + 1},${c2 + 1}`]: 'ok' };
+    gc = (a, b) => a >= r1 && a <= r2 && b >= c1 && b <= c2 ? 'on' : ''; pc = {}; T.s('q', 'প্রশ্ন: হলুদ rectangle এর যোগফল কত?'); const A = P[r2 + 1][c2 + 1], B = P[r1][c2 + 1], Cc = P[r2 + 1][c1], E = P[r1][c1]; pc = { [`${r1},${c2 + 1}`]: 'no', [`${r2 + 1},${c1}`]: 'no', [`${r1},${c1}`]: 'b', [`${r2 + 1},${c2 + 1}`]: 'ok' };
     T.s('q', `বড় ${A} − উপর ${B} − বাম ${Cc} + কোণা ${E} = **${A - B - Cc + E}** 🎉`); return A - B - Cc + E;
   } });
 
@@ -363,7 +363,7 @@ D('difference', { ch: 7, t: 'Difference Array: চালু আর বন্ধ 
     w = u = undefined; for (let i = 0; i < n; i++) { s += d[i]; out.push(s); c = { [i]: 'on' }; T.s('s', `হাঁটছি: ${d[i] >= 0 ? '+' : ''}${d[i]} → এখন জ্বলছে **${s}**`); } c = {}; T.s('e', 'সব আপডেট একবারে বসে গেছে!'); return out;
   } });
 
-D('factorial', { ch: 8, t: 'Recursion: নিজেকেই ডাকা', fn: 'factorial', big: ['O(n)', 'O(n) স্ট্যাক'],
+D('factorial', { ch: 8, t: 'Recursion: নিজেকেই call করা', fn: 'factorial', big: ['O(n)', 'O(n) স্ট্যাক'],
   story: '🪆 রাশিয়ান পুতুল খুলছ: ভেতরে আরেকটা ছোট, তার ভেতরে আরও ছোট। সবচেয়ে ছোটটা আর খোলে না (**base case**), সেখান থেকেই ফেরা শুরু। 4! ও তাই: “4 × (3 এর উত্তর)”, আর 3 এর উত্তর জানতে 2 কে জিজ্ঞেস করা। একদম ভেতরের জন উত্তর দিলে একে একে সবাই নিজের গুণটা সেরে ফেরত পাঠায়।',
   tip: 'Recursion লিখতে দুইটা প্রশ্নের উত্তর দাও: কোথায় **থামবো**, আর প্রতিবার সমস্যাটা কীভাবে **ছোট হবে**। বাকিটা মাথায় পুরো চালিয়ে দেখতে যেও না। ধরে নাও ছোটটার উত্তর ঠিকঠাক আসবে, তুমি শুধু নিজের অংশটা করো।',
   code: `function factorial(n) {
@@ -372,13 +372,13 @@ D('factorial', { ch: 8, t: 'Recursion: নিজেকেই ডাকা', fn: 
 }`, in: { n: 5 }, fix: (i) => (i.n < 0 || i.n > 9) && 'n ০ থেকে ৯ এর মধ্যে দাও।',
   go(T, { n }) {
     const st = []; T.show(() => ({}), () => [Calls('c', st, { cap: n || 1, w: 260 })]);
-    const f = (k) => { const fr = { t: `factorial(${k})` }; st.push(fr); if (k <= 1) { fr.t = `factorial(${k}) = 1`; fr.c = 'ok'; T.s('b', 'সবচেয়ে ছোট পুতুল! সরাসরি উত্তর **1**। এবার ফেরার পালা।'); st.pop(); return 1; } fr.t = `${k} × factorial(${k - 1})`; T.s('c', `${k} এর উত্তর জানতে ${k - 1} এর উত্তর লাগবে। নিজেকেই ডাকি, ${k} অপেক্ষা করুক।`); const r = f(k - 1); fr.t = `${k} × ${r} = ${k * r}`; fr.c = 'ok'; T.s('c', `${k - 1} এর উত্তর ${r} এসেছে। ${k} × ${r} = **${k * r}**।`); st.pop(); return k * r; };
+    const f = (k) => { const fr = { t: `factorial(${k})` }; st.push(fr); if (k <= 1) { fr.t = `factorial(${k}) = 1`; fr.c = 'ok'; T.s('b', 'সবচেয়ে ছোট পুতুল! সরাসরি উত্তর **1**। এবার ফেরার পালা।'); st.pop(); return 1; } fr.t = `${k} × factorial(${k - 1})`; T.s('c', `${k} এর উত্তর জানতে ${k - 1} এর উত্তর লাগবে। নিজেকেই call করি, ${k} অপেক্ষা করুক।`); const r = f(k - 1); fr.t = `${k} × ${r} = ${k * r}`; fr.c = 'ok'; T.s('c', `${k - 1} এর উত্তর ${r} এসেছে। ${k} × ${r} = **${k * r}**।`); st.pop(); return k * r; };
     return f(n);
   } });
 
-D('pow', { ch: 8, t: 'দ্রুত ঘাত: অর্ধেক করে করে', fn: 'myPow', big: ['O(log n)', 'O(log n)'], lc: 'powx-n',
+D('pow', { ch: 8, t: 'দ্রুত power: অর্ধেক করে করে', fn: 'myPow', big: ['O(log n)', 'O(log n)'], lc: 'powx-n',
   story: '🪄 ২ কে ১০ বার গুণ করতে হবে। একটা একটা করে করবে? একটা কাগজ মাঝ বরাবর ভাঁজ করলে যেমন একবারেই দ্বিগুণ স্তর হয়, গুণেও তেমন লাফ দেওয়া যায়: ২⁵ জানা থাকলে ২¹⁰ মানে শুধু **২⁵ × ২⁵**। অর্ধেক কাজ করো, বাকি অর্ধেক ফ্রি।',
-  tip: 'ঘাত জোড় হলে অর্ধেকটা একবার কষে নিজের সাথে গুণ দাও, বিজোড় হলে সাথে আরেকটা x। ঘাত ১০০০ হলেও লাগে মাত্র ১০ ধাপের মতো। সাবধান: `half` একবার কষে রেখে দাও। দুইবার ডাকলে সব লাভ শেষ।',
+  tip: 'power জোড় হলে অর্ধেকটা একবার কষে নিজের সাথে গুণ দাও, বিজোড় হলে সাথে আরেকটা x। power ১০০০ হলেও লাগে মাত্র ১০ ধাপের মতো। সাবধান: `half` একবার কষে রেখে দাও। দুইবার call করলে সব লাভ শেষ।',
   code: `function myPow(x, n) {
   if (n === 0) return 1; //@b
   if (n < 0) return 1 / myPow(x, -n); //@g
@@ -387,13 +387,13 @@ D('pow', { ch: 8, t: 'দ্রুত ঘাত: অর্ধেক করে �
 }`, in: { x: 2, n: 10 }, fix: (i) => (Math.abs(i.n) > 30 || (i.x === 0 && i.n < 0)) && 'n −৩০ থেকে ৩০ এর মধ্যে দাও।',
   go(T, { x, n }) {
     const st = []; T.show(() => ({}), () => [Calls('c', st, { cap: 6, w: 300 })]);
-    const f = (k) => { const fr = { t: `pow(${x}, ${k})` }; st.push(fr); if (k === 0) { fr.t += ' = 1'; fr.c = 'ok'; T.s('b', 'যেকোনো সংখ্যার ঘাত 0 হলে **1**।'); st.pop(); return 1; } if (k < 0) { T.s('g', 'ঘাত ঋণাত্মক, তাই ১ ভাগ করে দেবো।'); const r = 1 / f(-k); fr.t += ' = ' + +r.toPrecision(4); T.s('g', 'উল্টে দিলাম।'); st.pop(); return r; } T.s('h', `${x}^${k} চাই। আগে অর্ধেকটা, ${x}^${Math.floor(k / 2)} বের করি।`); const h = f(Math.floor(k / 2)), r = k % 2 ? h * h * x : h * h; fr.t = `${x}^${k} = ${+r.toPrecision(8)}`; fr.c = 'ok'; T.s('r', k % 2 ? `${k} বিজোড়: ${+h.toPrecision(6)} × ${+h.toPrecision(6)} × ${x} = **${+r.toPrecision(8)}**` : `${k} জোড়: ${+h.toPrecision(6)} × ${+h.toPrecision(6)} = **${+r.toPrecision(8)}**`); st.pop(); return r; };
+    const f = (k) => { const fr = { t: `pow(${x}, ${k})` }; st.push(fr); if (k === 0) { fr.t += ' = 1'; fr.c = 'ok'; T.s('b', 'যেকোনো সংখ্যার power 0 হলে **1**।'); st.pop(); return 1; } if (k < 0) { T.s('g', 'power negative, তাই ১ ভাগ করে দেবো।'); const r = 1 / f(-k); fr.t += ' = ' + +r.toPrecision(4); T.s('g', 'উল্টে দিলাম।'); st.pop(); return r; } T.s('h', `${x}^${k} চাই। আগে অর্ধেকটা, ${x}^${Math.floor(k / 2)} বের করি।`); const h = f(Math.floor(k / 2)), r = k % 2 ? h * h * x : h * h; fr.t = `${x}^${k} = ${+r.toPrecision(8)}`; fr.c = 'ok'; T.s('r', k % 2 ? `${k} বিজোড়: ${+h.toPrecision(6)} × ${+h.toPrecision(6)} × ${x} = **${+r.toPrecision(8)}**` : `${k} জোড়: ${+h.toPrecision(6)} × ${+h.toPrecision(6)} = **${+r.toPrecision(8)}**`); st.pop(); return r; };
     return f(n);
   } });
 
-D('fib', { ch: 8, t: 'Fibonacci গাছ আর মনে রাখা (memo)', fn: 'fib', big: ['O(n)', 'O(n)'], lc: 'fibonacci-number',
+D('fib', { ch: 8, t: 'Fibonacci tree আর মনে রাখা (memo)', fn: 'fib', big: ['O(n)', 'O(n)'], lc: 'fibonacci-number',
   story: '🌳 fib(5) জানতে fib(4) আর fib(3) লাগে। fib(4) আবার নিজেও fib(3) চায়। একই অঙ্ক বারবার কষা হচ্ছে! fib(40) এ এমন ডাক পড়ে কোটি কোটি বার। অথচ আলাদা অঙ্ক মাত্র ৪০টা। প্রতিটা উত্তর **একবার কষে খাতায় লিখে** রাখলে পরের বার শুধু দেখে নিলেই হয়।',
-  tip: 'একই প্রশ্ন বারবার এলে উত্তর লিখে রাখো, এটাই memoization। ছবির সবুজ ঘরগুলো নতুন করে কষা হয়নি, খাতা থেকে নেওয়া। সামনের পুরো Dynamic Programming চ্যাপ্টার এই একটা ধারণার উপর দাঁড়ানো।',
+  tip: 'একই প্রশ্ন বারবার এলে উত্তর লিখে রাখো, এটাই memoization। ছবির সবুজ ঘরগুলো নতুন করে কষা হয়নি, খাতা থেকে নেওয়া। সামনের পুরো Dynamic Programming চ্যাপ্টার এই একটা idea দিয়েই চলে।',
   code: `function fib(n, memo = new Map()) {
   if (n <= 1) return n; //@b
   if (memo.has(n)) return memo.get(n); //@m
@@ -403,7 +403,7 @@ D('fib', { ch: 8, t: 'Fibonacci গাছ আর মনে রাখা (memo)',
 }`, in: { n: 6 }, fix: (i) => (i.n < 0 || i.n > 9) && 'n ০ থেকে ৯ এর মধ্যে দাও।',
   go(T, { n }) {
     const memo = new Map(), root = { k: 'r', t: 'fib ' + n, ch: [] }; let id = 0, ms = {}; T.show(() => ({}), () => [NTree('t', root, { bw: 56 }), Dict('m', memo, { label: 'খাতা memo: n → উত্তর', c: ms })]);
-    const f = (k, nd) => { nd.c = 'on'; ms = {}; if (k <= 1) { nd.c = 'a'; nd.n = '= ' + k; T.s('b', `fib(${k}) = ${k}, সরাসরি জানা।`); return k; } if (memo.has(k)) { nd.c = 'ok'; nd.n = '= ' + memo.get(k); ms = { [k]: 'ok' }; T.s('m', `fib(${k}) তো খাতায় আছে: **${memo.get(k)}**! নিচের পুরো ডাল আর কষতে হলো না। ✂️`); return memo.get(k); } T.s('c', `fib(${k}) = fib(${k - 1}) + fib(${k - 2})`); nd.c = 'b'; const go = (q) => { const c = { k: 'q' + ++id, t: 'fib ' + q, ch: [] }; nd.ch.push(c); return f(q, c); }; const v = go(k - 1) + go(k - 2); memo.set(k, v); nd.c = 'a'; nd.n = '= ' + v; ms = { [k]: 'on' }; T.s('s', `fib(${k}) = **${v}**। খাতায় লিখলাম।`); return v; };
+    const f = (k, nd) => { nd.c = 'on'; ms = {}; if (k <= 1) { nd.c = 'a'; nd.n = '= ' + k; T.s('b', `fib(${k}) = ${k}, সরাসরি জানা।`); return k; } if (memo.has(k)) { nd.c = 'ok'; nd.n = '= ' + memo.get(k); ms = { [k]: 'ok' }; T.s('m', `fib(${k}) তো খাতায় আছে: **${memo.get(k)}**! নিচের পুরো branch আর কষতে হলো না। ✂️`); return memo.get(k); } T.s('c', `fib(${k}) = fib(${k - 1}) + fib(${k - 2})`); nd.c = 'b'; const go = (q) => { const c = { k: 'q' + ++id, t: 'fib ' + q, ch: [] }; nd.ch.push(c); return f(q, c); }; const v = go(k - 1) + go(k - 2); memo.set(k, v); nd.c = 'a'; nd.n = '= ' + v; ms = { [k]: 'on' }; T.s('s', `fib(${k}) = **${v}**। খাতায় লিখলাম।`); return v; };
     return f(n, root);
   } });
 
@@ -424,7 +424,7 @@ D('hanoi', { ch: 8, t: 'Tower of Hanoi', fn: 'hanoi', big: ['O(2ⁿ)', 'O(n)'],
   } });
 
 D('sum-iter', { ch: 8, t: 'Recursion থেকে লুপ: নিজের স্ট্যাক', fn: 'sumIter', big: ['O(n)', 'O(1)'],
-  story: '📚 ফোনে কথা বলছ, আরেকটা কল এলো। আগেরটা “হোল্ড” এ রেখে নতুনটা ধরলে, শেষ করে আগেরটায় ফিরলে। Recursion এ কম্পিউটার নিজেই এই হোল্ডের তালিকা রাখে, আর সেটার জায়গা সীমিত। তালিকাটা **নিজের হাতে** রাখলে নিজেকে না ডেকেও একই কাজ লুপ দিয়ে করা যায়।',
+  story: '📚 ফোনে কথা বলছ, আরেকটা কল এলো। আগেরটা “হোল্ড” এ রেখে নতুনটা ধরলে, শেষ করে আগেরটায় ফিরলে। Recursion এ কম্পিউটার নিজেই এই হোল্ডের তালিকা রাখে, আর সেটার জায়গা সীমিত। তালিকাটা **নিজের হাতে** রাখলে নিজেকে call না করেও একই কাজ লুপ দিয়ে করা যায়।',
   tip: 'যেকোনো recursion কে লুপ বানানো যায়: “বাকি কাজ” গুলো নিজের একটা stack এ রাখো। কখন দরকার? সমস্যা খুব গভীর হলে, যখন recursion এ “Maximum call stack size exceeded” আসে।',
   code: `function sumIter(a) {
   const stack = [0]; // কোন index বাকি //@a
@@ -439,6 +439,6 @@ D('sum-iter', { ch: 8, t: 'Recursion থেকে লুপ: নিজের স
   return s; //@r
 }`, in: { a: [3, 5, 2, 4] },
   go(T, { a }) {
-    const st = [0]; let s = 0, i; T.show(() => ({ i, s }), () => [Row(Arr('a', a, { c: { [i]: 'on' } }), Stk('s', st, { cap: 2, label: 'stack' }))]); T.s('a', 'স্তূপে প্রথম কাজ: index 0 দেখো।');
-    while (st.length) { i = st.pop(); T.s('p', `স্তূপ থেকে কাজ তুললাম: index ${i}।`); if (i < a.length) { s += a[i]; st.push(i + 1); T.s('q', `${a[i]} যোগ হলো → **${s}**। পরের কাজ (${i + 1}) স্তূপে রাখলাম।`); } } T.s('r', `index শেষ, স্তূপও খালি। যোগফল ${s}।`); return s;
+    const st = [0]; let s = 0, i; T.show(() => ({ i, s }), () => [Row(Arr('a', a, { c: { [i]: 'on' } }), Stk('s', st, { cap: 2, label: 'stack' }))]); T.s('a', 'stack এ প্রথম কাজ: index 0 দেখো।');
+    while (st.length) { i = st.pop(); T.s('p', `stack থেকে কাজ তুললাম: index ${i}।`); if (i < a.length) { s += a[i]; st.push(i + 1); T.s('q', `${a[i]} যোগ হলো → **${s}**। পরের কাজ (${i + 1}) stack এ রাখলাম।`); } } T.s('r', `index শেষ, stack ও খালি। যোগফল ${s}।`); return s;
   } });

@@ -114,7 +114,7 @@ const week = 0b101101; // বাম থেকে শনি`,
 }
 daysPresent(week); //@ এ সপ্তাহে **{R}** দিন এসেছে। ✋`,
   v: (v) => { const n = v.days.length, k = v.count ?? 0, w = v.week; return [zA('হাজিরা', v.days.map((_, i) => (w >> (n - 1 - i)) & 1), { il: v.days, cw: 62, c: (i, x) => x ? 'on' : 'dim' }), zT(`হাজির: ${k} দিন`, 'good')]; } });
-R('missing-number', { t: 'কোন রসিদ হারিয়েছে?', s: '🧾 রসিদ বইয়ে নম্বর ১ থেকে পরপর ছাপা। দিন শেষে একটা কম! **মোট কত হওয়ার কথা** আর **আসলে কত হলো**, তফাতটাই হারানো নম্বর।', u: 'হারানো ইনভয়েস, ভিডিওর হারানো packet, সিরিয়াল নম্বর যাচাই।',
+R('missing-number', { t: 'কোন রসিদ হারিয়েছে?', s: '🧾 রসিদ বইয়ে নম্বর ১ থেকে পরপর ছাপা। দিন শেষে একটা কম! **মোট কত হওয়ার কথা** আর **আসলে কত হলো**, তফাতটাই হারানো নম্বর।', u: 'হারানো ইনভয়েস, ভিডিওর হারানো packet, সিরিয়াল নম্বর মেলানো।',
   d: `const receipts = [3, 1, 6, 2, 5]; // ১ থেকে ৬ হওয়ার কথা`,
   c: `function lostReceipt(receipts) {
   const n = receipts.length + 1;
@@ -138,7 +138,7 @@ R('bitmask-subsets', { t: 'সব সেটিংসে অ্যাপ পর�
 }
 testPlans(flags).length; //@ মোট **{R}**টা পরীক্ষা, একটাও বাদ পড়েনি। ✅`,
   v: (v) => { const n = v.flags.length; return [zA('সুইচ', v.flags.map((_, i) => (v.mask >> (n - 1 - i)) & 1), { il: [...v.flags].reverse(), cw: 76, c: (i, x) => x ? 'on' : 'dim' }), zM('পরীক্ষার তালিকা', (v.plans || []).map((p) => [p]), (k) => k === v.plans.at(-1) && !v.R ? 'on' : 'ok')]; } });
-R('modulo', { t: 'ছবির স্লাইডার', s: '🖼️ ওয়েবসাইটের ব্যানারে ৪টা ছবি। শেষ ছবিতে **Next** চাপলে আবার প্রথমটা, প্রথমটায় **Prev** চাপলে শেষটা। কোনো `if` ছাড়াই `%` দিয়ে!', u: 'Carousel, ঘড়ি, পালা করে কাজ ভাগ, গেমে পর্দার এপার-ওপার।',
+R('modulo', { t: 'ছবির স্লাইডার', s: '🖼️ ওয়েবসাইটের ব্যানারে ৪টা ছবি। শেষ ছবিতে **Next** চাপলে আবার প্রথমটা, প্রথমটায় **Prev** চাপলে শেষটা। কোনো `if` ছাড়াই `%` দিয়ে!', u: 'Carousel, ঘড়ি, পালা করে কাজ ভাগ, গেমে স্ক্রিনের এপাশ দিয়ে বের হয়ে ওপাশ দিয়ে ঢোকা।',
   d: `const photos = ["🏔️", "🌊", "🌇", "🌲"];
 const clicks = ["next", "prev", "prev", "next", "next"];`,
   c: `function slider(photos, clicks) {
@@ -151,7 +151,7 @@ const clicks = ["next", "prev", "prev", "next", "next"];`,
   }
   return photos[i];
 }
-slider(photos, clicks); //@ শেষে পর্দায় **{R}**`,
+slider(photos, clicks); //@ শেষে স্ক্রিনে **{R}**`,
   v: (v) => [Win('ব্যানার', 240, 90, [{ k: 'b' + (v.i ?? 0), x: 60, y: 8, w: 120, h: 74, s: v.photos[v.i ?? 0], c: 'a', fs: 40 }, { k: 'p', x: 8, y: 28, w: 40, h: 34, s: '◀', c: v.c === 'prev' && !v.R ? 'on' : '' }, { k: 'n', x: 192, y: 28, w: 40, h: 34, s: '▶', c: v.c === 'next' && !v.R ? 'on' : '' }]), zA('ছবি', v.photos, { idx: true, c: (i) => i === v.i ? 'on' : '' })] });
 R('gcd', { t: 'স্ক্রিন 16:9 কোথা থেকে আসে?', s: '📺 ভিডিও ১৯২০ × ১০৮০। কিন্তু প্লেয়ারে লেখে **16:9**। দুই সংখ্যাকে তাদের **সবচেয়ে বড় কমন ভাজক** দিয়ে ভাগ করলেই ছোট অনুপাত পাওয়া যায়।', u: 'ছবি কাটার অ্যাপ, ভগ্নাংশ ছোট করা, গিয়ারের দাঁত, রেসিপির অনুপাত।',
   d: `const width = 1920, height = 1080;`,
@@ -165,7 +165,7 @@ R('gcd', { t: 'স্ক্রিন 16:9 কোথা থেকে আসে?',
 }
 aspectRatio(width, height); //@ {width} ÷ {unit} আর {height} ÷ {unit} → **{R}** 🎬`,
   v: (v) => { const k = 260 / Math.max(v.width, v.height), w = v.width * k, h = v.height * k, u = v.unit && v.unit * k, p = [box('s', 0, h / 2 + 4, w, h, '', 'a', { r: 4, z: 0 }), bx('n', 0, h / 2 + 4, 130, 36, v.R || `${v.width}×${v.height}`, v.R ? 'ok' : '', { fs: 19 })]; if (u > 6) for (let x = u; x < w - 1; x += u) p.push(line('x' + Math.round(x), x - w / 2, 4, x - w / 2, h + 4, 'edge', { z: 0 })); if (u > 6) for (let y = u; y < h - 1; y += u) p.push(line('y' + Math.round(y), -w / 2, y + 4, w / 2, y + 4, 'edge', { z: 0 })); return [Sc('scr', 300, h + 10, p), zT(v.a ? `a = ${v.a}, b = ${v.b}` : ' ')]; } });
-R('sieve', { t: 'হ্যাশ টেবিলের মাপ বাছা', s: '🔐 হ্যাশ টেবিলে ঘরের সংখ্যা **মৌলিক** হলে জিনিস বেশি সমানভাবে ছড়ায়। ২০ জনের জন্য কমপক্ষে ২০ ঘর চাই। ছেঁকে বের করো **তার পরের প্রথম মৌলিক** সংখ্যা।', u: 'পাসওয়ার্ড ও এনক্রিপশন, হ্যাশ টেবিল, গিয়ারে দাঁতের সংখ্যা।',
+R('sieve', { t: 'হ্যাশ টেবিলের মাপ বাছা', s: '🔐 হ্যাশ টেবিলে ঘরের সংখ্যা **prime** হলে জিনিস বেশি সমানভাবে ছড়ায়। ২০ জনের জন্য কমপক্ষে ২০ ঘর চাই। ছেঁকে বের করো **তার পরের প্রথম prime** সংখ্যা।', u: 'পাসওয়ার্ড ও এনক্রিপশন, হ্যাশ টেবিল, গিয়ারে দাঁতের সংখ্যা।',
   d: `const people = 20;
 const limit = 30;`,
   c: `function tableSize(people, limit) {
@@ -174,16 +174,16 @@ const limit = 30;`,
   for (let p = 2; p * p <= limit; p++) {
     if (!prime[p]) continue;
     for (let m = p * p; m <= limit; m += p) prime[m] = false;
-    const gone = p; //@ **{gone}** মৌলিক, তার সব গুণিতক কেটে দিলাম।
+    const gone = p; //@ **{gone}** prime, তার সব গুণিতক কেটে দিলাম।
   }
   for (let size = people; size <= limit; size++) {
-    if (prime[size]) return size; //@ {people} থেকে এগিয়ে প্রথম মৌলিক পেলাম **{size}**
+    if (prime[size]) return size; //@ {people} থেকে এগিয়ে প্রথম prime পেলাম **{size}**
   }
   return -1;
 }
 tableSize(people, limit); //@ টেবিল বানাও **{R}** ঘরের। 🗄️`,
   v: (v) => { const m = [], L = v.limit; for (let r = 0; r * 10 < L; r++) m.push(Array.from({ length: Math.min(10, L - r * 10) }, (_, c) => r * 10 + c + 1)); return [Grid('চালনি', m, { label: 'চালনি', c: (r, c, x) => x === v.size ? 'ok' : v.prime && !v.prime[x] ? 'dim' : x === v.gone && !v.size ? 'on' : v.prime ? 'a' : '' })]; } });
-R('pow-mod', { t: 'গোপন চাবি বানানো (HTTPS)', s: '🔑 তুমি আর ওয়েবসাইট সবার সামনে কথা বলেও **একই গোপন চাবি** বানাতে পারো! প্রত্যেকে নিজের গোপন সংখ্যা দিয়ে ঘাত করে, শুধু ভাগশেষটা পাঠায়।', u: 'HTTPS, WhatsApp এর এনক্রিপশন (Diffie–Hellman), ডিজিটাল সই।',
+R('pow-mod', { t: 'গোপন key বানানো (HTTPS)', s: '🔑 তুমি আর ওয়েবসাইট সবার সামনে কথা বলেও **একই গোপন key** বানাতে পারো! প্রত্যেকে নিজের গোপন সংখ্যাটা power হিসেবে বসায়, শুধু ভাগশেষটা পাঠায়।', u: 'HTTPS, WhatsApp এর এনক্রিপশন (Diffie–Hellman), ডিজিটাল সই।',
   d: `const g = 5, p = 23; // সবাই জানে
 const mySecret = 6, siteSecret = 15; // কেউ জানে না`,
   c: `function powMod(base, exp, mod) {
@@ -202,8 +202,8 @@ function sharedKey() {
   const siteKey = powMod(iSend, siteSecret, p); //@ ওয়েবসাইট করে {iSend}^{siteSecret} % {p} = **{siteKey}**। একই!
   return myKey === siteKey && myKey;
 }
-sharedKey(); //@ দুজনের চাবি **{R}**, অথচ এটা কেউ পাঠায়নি! হ্যাকার শুধু {iSend} আর {siteSends} দেখেছে। 🕵️`,
-  v: (v) => { const K = v.myKey, S = v.siteKey; return [Sc('dh', 600, 150, [ob('me', -200, 0, '🧑 আমি', [['গোপন', v.mySecret, 'b'], ['চাবি', K ?? '?', K !== undefined ? 'ok' : 'dimb']], { w: 150 }), ob('si', 200, 0, '🌐 ওয়েবসাইট', [['গোপন', v.siteSecret, 'b'], ['চাবি', S ?? '?', S !== undefined ? 'ok' : 'dimb']], { w: 150 }), v.iSend !== undefined ? ar('1', -120, 40, 120, 40, 'good', { s: String(v.iSend) }) : null, v.siteSends !== undefined ? ar('2', 120, 80, -120, 80, 'good', { s: String(v.siteSends) }) : null, bx('h', 0, 128, 170, 32, '🕵️ শুধু এগুলো দেখে', 'no')])]; } });
+sharedKey(); //@ দুজনের key **{R}**, অথচ এটা কেউ পাঠায়নি! হ্যাকার শুধু {iSend} আর {siteSends} দেখেছে। 🕵️`,
+  v: (v) => { const K = v.myKey, S = v.siteKey; return [Sc('dh', 600, 150, [ob('me', -200, 0, '🧑 আমি', [['গোপন', v.mySecret, 'b'], ['key', K ?? '?', K !== undefined ? 'ok' : 'dimb']], { w: 150 }), ob('si', 200, 0, '🌐 ওয়েবসাইট', [['গোপন', v.siteSecret, 'b'], ['key', S ?? '?', S !== undefined ? 'ok' : 'dimb']], { w: 150 }), v.iSend !== undefined ? ar('1', -120, 40, 120, 40, 'good', { s: String(v.iSend) }) : null, v.siteSends !== undefined ? ar('2', 120, 80, -120, 80, 'good', { s: String(v.siteSends) }) : null, bx('h', 0, 128, 170, 32, '🕵️ শুধু এগুলো দেখে', 'no')])]; } });
 R('comb', { t: 'কয়টা ম্যাচ আয়োজন করতে হবে?', s: '🏏 ৬টা দল, প্রত্যেকে প্রত্যেকের সাথে **একবার** খেলবে। কয়টা ম্যাচের মাঠ বুকিং দেবো? মানে ৬ দল থেকে ২ দল কতভাবে বাছা যায়।', u: 'লটারি জেতার সম্ভাবনা, টিম বাছাই, কয়টা handshake।',
   d: `const teams = ["ঢাকা", "খুলনা", "সিলেট", "বরিশাল", "রংপুর", "কুমিল্লা"];`,
   c: `function matchCount(teams) {
@@ -425,7 +425,7 @@ const save = throttle((pos) => {
 scrolls.forEach((ms, i) => at(ms, () => save((i + 1) * 10))); // ইউজার স্ক্রল করছে
 saves; //@ {scrolls.length} বার স্ক্রল, save মাত্র **{R.length}** বার। 🔋`,
   v: (v) => { const mx = Math.max(...v.scrolls) + 100; return [Time('tl', [{ n: '🖱️ স্ক্রল', ev: v.scrolls.filter((t) => t <= v.now).map((t) => ({ t, s: '↓', c: v.saves?.some((s) => s.t === t) ? 'a' : 'dim' })) }, { n: '💾 save', ev: (v.saves || []).map((s) => ({ t: s.t, s: s.pos + '%', c: 'ok' })) }], { max: mx, now: Math.min(v.now, mx), tick: 100 })]; } });
-R('flatten', { t: 'মেনুর ভেতর মেনু থেকে সার্চ তালিকা', s: '📂 সাইটের মেনুতে মেনুর ভেতরে মেনু। সার্চ করতে হলে সব লিংককে **এক সমান তালিকায়** আনতে হবে।', u: 'কমেন্ট গোনা, React Router এর nested route, ক্যাটাগরি গাছ।',
+R('flatten', { t: 'মেনুর ভেতর মেনু থেকে সার্চ তালিকা', s: '📂 সাইটের মেনুতে মেনুর ভেতরে মেনু। সার্চ করতে হলে সব লিংককে **এক সমান তালিকায়** আনতে হবে।', u: 'কমেন্ট গোনা, React Router এর nested route, category tree।',
   d: `const menu = [
   "হোম",
   ["পোশাক", ["শার্ট", "জুতা"]],
@@ -507,17 +507,17 @@ const on = (event, fn) => (listeners[event] ??= []).push(fn);
 const emit = (event, data) => listeners[event]?.forEach((fn) => fn(data));
 const ui = { badge: 0, toast: "", log: [] };
 function setup() {
-  on("cart:add", () => ui.badge++); //@ **ব্যাজ** কান পাতলো।
-  on("cart:add", (item) => { ui.toast = item + " যোগ হয়েছে!"; }); //@ **বার্তা** কান পাতলো।
-  on("cart:add", (item) => ui.log.push(item)); //@ **হিসাবের খাতা** কান পাতলো।
+  on("cart:add", () => ui.badge++); //@ **ব্যাজ** শুনতে শুরু করলো।
+  on("cart:add", (item) => { ui.toast = item + " যোগ হয়েছে!"; }); //@ **বার্তা** শুনতে শুরু করলো।
+  on("cart:add", (item) => ui.log.push(item)); //@ **হিসাবের খাতা** শুনতে শুরু করলো।
 }
 setup();
 for (const item of clicks) {
   emit("cart:add", item); //@ 🔔 ঘণ্টা বাজলো: {item}! ব্যাজ {ui.badge}, বার্তা “{ui.toast}”, খাতায় {ui.log}
 }
-ui.badge; //@ বাটনের কোডে হাত না দিয়েই যত খুশি শ্রোতা জোড়া যায়। ব্যাজ: **{R}**`,
+ui.badge; //@ বাটনের কোডে হাত না দিয়েই যত খুশি listener জোড়া যায়। ব্যাজ: **{R}**`,
   v: (v) => { const n = v.listeners?.['cart:add']?.length || 0, u = v.ui || {}, hot = v.item && !v.R; return [Sc('em', 620, 190, [bx('b', -220, 90, 150, 50, '🛒 কার্টে যোগ', hot ? 'on' : 'a'), [['🔴 ব্যাজ: ' + (u.badge ?? 0)], ['💬 ' + (u.toast || 'বার্তা')], ['📒 ' + ((u.log || []).join(' ') || 'খাতা')]].map(([s], i) => i < n ? [bx('l' + i, 190, 30 + i * 62, 210, 44, s, hot ? 'ok' : ''), ar('a' + i, -142, 90, 82, 30 + i * 62, hot ? 'good' : '')] : null)])]; } });
-R('get-path', { t: 'অ্যাপের ভাষা বদলানো', s: '🌐 অ্যাপের সব লেখা ভাষার ফাইলে থাকে। কোডে লেখা `t("home.title")`, আর সেটা ফাইলের ভেতরে **ঠিকানা ধরে হেঁটে** বাংলা লেখাটা আনে। না পেলে অ্যাপ ভাঙবে না, চাবিটাই দেখাবে।', u: 'i18n লাইব্রেরি, lodash `get`, config ফাইল পড়া, ফর্মের error।',
+R('get-path', { t: 'অ্যাপের ভাষা বদলানো', s: '🌐 অ্যাপের সব লেখা ভাষার ফাইলে থাকে। কোডে লেখা `t("home.title")`, আর সেটা ফাইলের ভেতরে **ঠিকানা ধরে হেঁটে** বাংলা লেখাটা আনে। না পেলে অ্যাপ ভাঙবে না, key টাই দেখাবে।', u: 'i18n লাইব্রেরি, lodash `get`, config ফাইল পড়া, ফর্মের error।',
   d: `const bangla = {
   home: { title: "স্বাগতম", button: { start: "শুরু করো" } },
   cart: { empty: "কার্ট খালি" },

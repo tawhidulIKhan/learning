@@ -12,13 +12,13 @@ R('factorial', { t: 'কমেন্ট আর রিপ্লাই গোন�
 function countReplies(node) {
   let total = node.replies.length; //@ **{node.user}** এর সরাসরি রিপ্লাই {total}টা
   for (const reply of node.replies) {
-    total += countReplies(reply); // নিজেকেই ডাকা
+    total += countReplies(reply); // নিজেকেই call করা
   }
   counted.set(node.user, total); //@ {node.user} এর হিসাব শেষ: নিচে মোট **{total}**টা। উপরে জানিয়ে দিলো।
   return total;
 }
 countReplies(post); //@ 💬 দেখাবে: **“{R}টা কমেন্ট”**`,
-  v: (v) => [zN('কমেন্ট গাছ', v.post, { name: (n) => n.user, kids: KID('replies'), bw: 76, c: (n) => n === v.node ? 'on' : v.counted?.has(n.user) ? 'ok' : '', note: (n) => v.counted?.has(n.user) ? '↑ ' + v.counted.get(n.user) : '' })] });
+  v: (v) => [zN('comment tree', v.post, { name: (n) => n.user, kids: KID('replies'), bw: 76, c: (n) => n === v.node ? 'on' : v.counted?.has(n.user) ? 'ok' : '', note: (n) => v.counted?.has(n.user) ? '↑ ' + v.counted.get(n.user) : '' })] });
 R('pow', { t: 'ব্যাংকে ১০ বছরে কত টাকা?', s: '🏦 ৳১০০০ রাখলে বছরে ১০% বাড়ে, মানে প্রতি বছর **× ১.১**। ১০ বছরের হিসাব ১০ বার গুণ না করে **অর্ধেক অর্ধেক** করে বের করো।', u: 'চক্রবৃদ্ধি সুদ, জনসংখ্যার হিসাব, গেমে লেভেলের দাম বাড়া।',
   d: `const deposit = 1000;
 const years = 10;`,
@@ -68,7 +68,7 @@ function moveStack(n, from, to, spare) {
 moveStack(yard["ট্রাক"].length, "ট্রাক", "জাহাজ", "মাঠ");
 yard["জাহাজ"]; //@ জাহাজ ছাড়ার জন্য তৈরি! মোট **{moves}** বার ক্রেন চললো। ⚓`,
   v: (v) => [Row(...Object.entries(v.yard).map(([k, a]) => zS(k, a, { w: 110, cap: 4, keys: a, c: (i, x) => x === v.box && k === v.to && !v.R ? 'on' : k === 'জাহাজ' ? 'ok' : 'b' })))] });
-R('sum-iter', { t: 'ফোল্ডারে হারানো ফাইল খোঁজা', s: '📁 “বেতন.pdf” কোন ফোল্ডারে রেখেছি মনে নেই। কোন ফোল্ডার **এখনো খোলা বাকি** সেটা একটা স্তূপে রেখে একটা একটা করে খুলি।', u: 'VS Code এর ফাইল সার্চ, ওয়েব crawler, খুব গভীর গাছে stack overflow এড়ানো।',
+R('sum-iter', { t: 'ফোল্ডারে হারানো ফাইল খোঁজা', s: '📁 “বেতন.pdf” কোন ফোল্ডারে রেখেছি মনে নেই। কোন ফোল্ডার **এখনো খোলা বাকি** সেটা একটা stack এ রেখে একটা একটা করে খুলি।', u: 'VS Code এর ফাইল সার্চ, ওয়েব crawler, খুব গভীর tree তে stack overflow এড়ানো।',
   d: `const home = { n: "Home", kids: [
   { n: "ছবি", kids: [{ n: "cat.jpg" }, { n: "sea.jpg" }] },
   { n: "অফিস", kids: [{ n: "নোট.txt" }, { n: "বেতন.pdf" }] },
@@ -78,10 +78,10 @@ const want = "বেতন.pdf";`,
   c: `function findFile(home, want) {
   const todo = [{ node: home, path: home.n }];
   while (todo.length) {
-    const { node, path } = todo.pop(); //@ স্তূপের উপর থেকে নিলাম: **{node.n}**
+    const { node, path } = todo.pop(); //@ stack এর উপর থেকে নিলাম: **{node.n}**
     if (node.n === want) return path; //@ পেয়ে গেছি! 🎉
     for (const kid of node.kids || []) {
-      todo.push({ node: kid, path: path + " / " + kid.n }); //@ {kid.n} দেখা বাকি, স্তূপে রাখলাম।
+      todo.push({ node: kid, path: path + " / " + kid.n }); //@ {kid.n} দেখা বাকি, stack এ রাখলাম।
     }
   }
   return "নেই";
@@ -325,13 +325,13 @@ function unsend(chat, n) {
 }
 unsend(chat, n); //@ এখন চ্যাট: **{R}**`,
   v: (v) => [zL('চ্যাট', v.chat.all, { p: { front: v.front, back: v.back }, c: (q) => q === v.bad ? 'no' : v.R ? 'ok' : q === v.front ? 'on' : q === v.back ? 'a' : '' })] });
-R('valid-paren', { t: 'এডিটরে ট্যাগ বন্ধ করেছ তো?', s: '📝 HTML লিখতে গিয়ে কোন ট্যাগ বন্ধ করতে ভুলেছ, এডিটর লাল দাগ দেয়। নিয়ম: **যে শেষে খুলেছে, সে আগে বন্ধ হবে**।', u: 'VS Code এর ব্র্যাকেট রঙ, JSON যাচাই, সূত্রের বন্ধনী।',
+R('valid-paren', { t: 'এডিটরে ট্যাগ বন্ধ করেছ তো?', s: '📝 HTML লিখতে গিয়ে কোন ট্যাগ বন্ধ করতে ভুলেছ, এডিটর লাল দাগ দেয়। নিয়ম: **যে শেষে খুলেছে, সে আগে বন্ধ হবে**।', u: 'VS Code এর ব্র্যাকেট রঙ, JSON ঠিক আছে কি না দেখা, সূত্রের বন্ধনী।',
   d: `const tags = ["<div>", "<p>", "<b>", "</b>", "</div>", "</p>"];`,
   c: `function checkTags(tags) {
   const open = [];
   for (const tag of tags) {
     if (!tag.startsWith("</")) {
-      open.push(tag); //@ **{tag}** খুললো, স্তূপে রাখলাম।
+      open.push(tag); //@ **{tag}** খুললো, stack এ রাখলাম।
     } else {
       const last = open.pop();
       const ok = last === tag.replace("/", ""); //@ {tag} এলো। শেষ খোলাটা ছিল {last}। মিলেছে? **{ok}**
@@ -342,7 +342,7 @@ R('valid-paren', { t: 'এডিটরে ট্যাগ বন্ধ করে
 }
 checkTags(tags);`,
   v: (v) => [Row(zA('কোড', v.tags, { keys: v.tags.map((_, i) => i), c: (i, x) => x === v.tag ? v.ok === false && x[1] === '/' ? 'no' : 'on' : '' }), zS('খোলা ট্যাগ', v.open, { w: 84 }))] });
-R('rpn', { t: 'ক্যালকুলেটর অ্যাপের ভেতরে', s: '🧮 “৩টা বার্গার ৳১২০ করে, ৳৬০ ছাড়।” ক্যালকুলেটর একে লেখে `120 3 * 60 −`। সংখ্যা এলে **স্তূপে রাখো**, চিহ্ন এলে **উপরের দুইটা** নিয়ে হিসাব।', u: 'ক্যালকুলেটর, স্প্রেডশিটের সূত্র, প্রোগ্রামিং ভাষার ভেতরের হিসাব।',
+R('rpn', { t: 'ক্যালকুলেটর অ্যাপের ভেতরে', s: '🧮 “৩টা বার্গার ৳১২০ করে, ৳৬০ ছাড়।” ক্যালকুলেটর একে লেখে `120 3 * 60 −`। সংখ্যা এলে **stack এ রাখো**, চিহ্ন এলে **উপরের দুইটা** নিয়ে হিসাব।', u: 'ক্যালকুলেটর, স্প্রেডশিটের সূত্র, প্রোগ্রামিং ভাষার ভেতরের হিসাব।',
   d: `const steps = ["120", "3", "*", "60", "-"];`,
   c: `function calculate(steps) {
   const math = {
@@ -353,22 +353,22 @@ R('rpn', { t: 'ক্যালকুলেটর অ্যাপের ভেত
   for (const s of steps) {
     if (math[s]) {
       const b = stack.pop(), a = stack.pop();
-      stack.push(math[s](a, b)); //@ {a} {s} {b} = **{stack.at(-1)}**, ফলটা আবার স্তূপে।
+      stack.push(math[s](a, b)); //@ {a} {s} {b} = **{stack.at(-1)}**, ফলটা আবার stack এ।
     } else {
-      stack.push(Number(s)); //@ সংখ্যা **{s}** স্তূপে রাখলাম।
+      stack.push(Number(s)); //@ সংখ্যা **{s}** stack এ রাখলাম।
     }
   }
   return stack[0];
 }
 calculate(steps); //@ স্ক্রিনে দেখাবে **৳{R}**`,
-  v: (v) => [Row(zA('চাপা বোতাম', v.steps, { keys: v.steps.map((_, i) => i), c: (i, x) => x === v.s ? 'on' : v.steps.indexOf(v.s) > i ? 'dim' : '' }), zS('স্তূপ', v.stack, {}))] });
+  v: (v) => [Row(zA('চাপা বোতাম', v.steps, { keys: v.steps.map((_, i) => i), c: (i, x) => x === v.s ? 'on' : v.steps.indexOf(v.s) > i ? 'dim' : '' }), zS('stack', v.stack, {}))] });
 R('min-stack', { t: 'নিলামে সবচেয়ে কম দর', s: '🔨 রাস্তা বানানোর কাজে **সবচেয়ে কম দর** যে দেবে সে পাবে। কেউ শেষ দরটা **ফিরিয়ে নিতে** পারে। প্রতি মুহূর্তে সেরা দর সাথে সাথে দেখাতে হবে।', u: 'Undo আছে এমন এডিটরে সর্বনিম্ন মান, ট্রেডিং অ্যাপ, গেমের রেকর্ড।',
   d: `const events = [90, 75, 80, 60, "ফেরত", "ফেরত"]; // হাজার টাকা`,
   c: `function liveBids(events) {
   const bids = [], lowest = [], screen = [];
   for (const e of events) {
     if (e === "ফেরত") {
-      bids.pop(); lowest.pop(); //@ শেষ দর **ফিরিয়ে নিলো**। দুই স্তূপ থেকেই একটা করে উঠলো।
+      bids.pop(); lowest.pop(); //@ শেষ দর **ফিরিয়ে নিলো**। দুই stack থেকেই একটা করে উঠলো।
     } else {
       bids.push(e);
       lowest.push(Math.min(e, lowest.at(-1) ?? Infinity)); //@ নতুন দর {e}। এ পর্যন্ত সবচেয়ে কম **{lowest.at(-1)}**
@@ -377,7 +377,7 @@ R('min-stack', { t: 'নিলামে সবচেয়ে কম দর', s:
   }
   return screen;
 }
-liveBids(events); //@ পর্দায় পরপর দেখা গেছে: **{R}**`,
+liveBids(events); //@ স্ক্রিনে পরপর দেখা গেছে: **{R}**`,
   v: (v) => [Row(zS('সব দর', v.bids, { cap: 5 }), zS('তখনকার সেরা', v.lowest, { cap: 5, w: 100, c: () => 'ok' }), zT(`📺 সেরা: ${v.lowest?.at(-1) ?? '–'}`, 'good', 24))] });
 R('daily-temps', { t: 'কতদিন অপেক্ষা করলে বেশি দাম?', s: '🥔 চাষি আলু বেচবে। প্রতিদিনের দাম দেখে জানতে চায়: **আজ না বেচে কতদিন রাখলে** বেশি দাম পেত?', u: 'শেয়ারের দাম কবে বাড়লো, পরের বড় বিল্ডিং কোনটা, কে আমার রেকর্ড ভাঙলো।',
   d: `const price = [30, 28, 26, 29, 35, 33]; // টাকা/কেজি`,
@@ -413,8 +413,8 @@ R('undo-redo', { t: 'আঁকার অ্যাপে Ctrl+Z', s: '🎨 আঁ
   return canvas;
 }
 drawingApp(actions); //@ শেষ ছবি: **{R}**`,
-  v: (v) => [Row(Win('cv', 260, 70, (v.canvas || []).map((x, i) => ({ k: x, x: 14 + i * 60, y: 10, w: 50, h: 50, s: x, fs: 28 })), '🎨 ক্যানভাস'), zS('undo স্তূপ', v.canvas, { w: 80 }), zS('redo স্তূপ', v.undone, { w: 80, c: () => 'b' }))], w: 'a' });
-R('histogram', { t: 'দেয়ালে সবচেয়ে বড় পোস্টার', s: '🏙️ পাশাপাশি বিল্ডিং, নানা উচ্চতার। বিল্ডিংগুলোর গায়ে **একটানা সবচেয়ে বড় চারকোনা পোস্টার** কত বড় লাগানো যায়?', u: 'বিজ্ঞাপনের জায়গা, জমিতে সবচেয়ে বড় প্লট, চার্টে বড় আয়তক্ষেত্র।',
+  v: (v) => [Row(Win('cv', 260, 70, (v.canvas || []).map((x, i) => ({ k: x, x: 14 + i * 60, y: 10, w: 50, h: 50, s: x, fs: 28 })), '🎨 ক্যানভাস'), zS('undo stack', v.canvas, { w: 80 }), zS('redo stack', v.undone, { w: 80, c: () => 'b' }))], w: 'a' });
+R('histogram', { t: 'দেয়ালে সবচেয়ে বড় পোস্টার', s: '🏙️ পাশাপাশি বিল্ডিং, নানা উচ্চতার। বিল্ডিংগুলোর গায়ে **একটানা সবচেয়ে বড় চারকোনা পোস্টার** কত বড় লাগানো যায়?', u: 'বিজ্ঞাপনের জায়গা, জমিতে সবচেয়ে বড় প্লট, চার্টে বড় rectangle।',
   d: `const buildings = [3, 5, 6, 4, 2, 3]; // কয় তলা`,
   c: `function biggestPoster(buildings) {
   const h = [...buildings, 0], stack = [];
@@ -445,9 +445,9 @@ R('queue', { t: 'কাস্টমার কেয়ারের লাইন'
   }
   return served;
 }
-callCenter(events); //@ যে ক্রমে কল, সেই ক্রমেই সেবা: **{R}**`,
+callCenter(events); //@ যে আগে কল করেছে, সে-ই আগে কথা বলেছে: **{R}**`,
   v: (v) => [zA('লাইন', v.line, { p: { head: v.head < (v.line?.length || 0) ? v.head : null }, slots: 3, c: (i) => i < v.head ? 'dim' : i === v.head ? 'on' : 'a' }), zA('কথা হয়েছে', v.served, { slots: 3, c: () => 'ok' })] });
-R('window-max', { t: 'সার্ভার কি বেশি গরম?', s: '🖥️ প্রতি মিনিটে সার্ভারের চাপ (CPU %) আসে। ড্যাশবোর্ড দেখায় **শেষ ৩ মিনিটের সর্বোচ্চ**। ৯০ ছাড়ালে ঘণ্টা বাজে।', u: 'শেয়ারের গ্রাফ, আবহাওয়ার সতর্কতা, গেমের শেষ কয়েক সেকেন্ডের সেরা।',
+R('window-max', { t: 'সার্ভার কি বেশি গরম?', s: '🖥️ প্রতি মিনিটে সার্ভারের চাপ (CPU %) আসে। ড্যাশবোর্ড দেখায় **শেষ ৩ মিনিটের সর্বোচ্চ**। ৯০ ছাড়ালে ঘণ্টা বাজে।', u: 'শেয়ারের গ্রাফ, আবহাওয়ার alert, গেমের শেষ কয়েক সেকেন্ডের সেরা।',
   d: `const cpu = [40, 70, 55, 95, 60, 50, 45];
 const windowSize = 3;`,
   c: `function peakMonitor(cpu, windowSize) {
@@ -456,7 +456,7 @@ const windowSize = 3;`,
     while (dq.length && cpu[dq.at(-1)] <= cpu[m]) dq.pop(); //@ {cpu[m]} এলো, তার চেয়ে ছোট পুরোনোটা আর কখনো সর্বোচ্চ হবে না, **বাদ**।
     dq.push(m);
     if (dq[0] <= m - windowSize) dq.shift(); //@ সামনের জন {windowSize} মিনিটের বেশি পুরোনো, **বিদায়**।
-    if (m >= windowSize - 1) peaks.push(cpu[dq[0]]); //@ শেষ {windowSize} মিনিটের সর্বোচ্চ **{peaks.at(-1)}%** {peaks.at(-1) > 90 ? "🔔 সতর্কতা!" : ""}
+    if (m >= windowSize - 1) peaks.push(cpu[dq[0]]); //@ শেষ {windowSize} মিনিটের সর্বোচ্চ **{peaks.at(-1)}%** {peaks.at(-1) > 90 ? "🔔 Alert!" : ""}
   }
   return peaks;
 }
@@ -499,7 +499,7 @@ const running = [], finished = [];
 uploadAll(photos, limit, (name) => finished.push(name));
 finished; //@ সব আপলোড শেষ **{now()}** সেকেন্ডে! একটা একটা করলে লাগতো {photos.reduce((a, p) => a + p[1], 0)}।`,
   v: (v) => [Time('up', v.photos.map(([n]) => { const x = v.running?.find((q) => q.name === n); return { n, ev: x ? [{ t: x.from, to: Math.max(x.to ?? v.now, x.from + 0.15), s: x.to === undefined ? '' : '✔', c: x.to === undefined ? 'on' : 'ok' }] : [] }; }), { max: Math.max(10, v.now), now: v.now, tick: 1, label: 'সময় (সেকেন্ড)' })] });
-R('traversals', { t: 'ফোল্ডার মোছা: আগে ভেতরেরটা', s: '🗑️ কম্পিউটার **ভরা ফোল্ডার** মুছতে পারে না। তাই আগে ভেতরের সব মুছে, **সবার শেষে** ফোল্ডারটা। এটাই postorder।', u: 'ফোল্ডার মোছা (post), সূচিপত্র ছাপা (pre), React এ বাচ্চার effect আগে চলা (post)।',
+R('traversals', { t: 'ফোল্ডার মোছা: আগে ভেতরেরটা', s: '🗑️ কম্পিউটার **ভরা ফোল্ডার** মুছতে পারে না। তাই আগে ভেতরের সব মুছে, **সবার শেষে** ফোল্ডারটা। এটাই postorder।', u: 'ফোল্ডার মোছা (post), সূচিপত্র ছাপা (pre), React এ child এর effect আগে চলা (post)।',
   d: `const folder = { n: "প্রজেক্ট", kids: [
   { n: "ছবি", kids: [{ n: "a.png" }, { n: "b.png" }] },
   { n: "কোড", kids: [{ n: "app.js" }] },
@@ -531,7 +531,7 @@ R('level-order', { t: 'অফিসের নোটিশ ধাপে ধাপ
 }
 announce(ceo); //@ **{R.length}** দিনে পুরো অফিস জেনে গেলো। 📣`,
   v: (v) => [zN('অফিস', v.ceo, { bw: 72, c: (n) => v.days?.flat().includes(n.n) ? (v.days.at(-1).includes(n.n) && !v.R ? 'on' : 'ok') : v.today?.includes(n) ? 'a' : '' }), zM('কোন দিনে কে', (v.days || []).map((d, i) => ['দিন ' + bn(i + 1), d.join(', ')]), { ok: () => true })] });
-R('inorder-iter', { t: 'পণ্য কম দাম থেকে, পাতায় পাতায়', s: '📄 দাম দিয়ে সাজানো গাছে পণ্য আছে। ওয়েবসাইটে **প্রথম পাতায় ৩টা**, কম দাম থেকে। পুরো গাছ না ঘুরেই থেমে যাওয়া চাই।', u: 'ডেটাবেসে `ORDER BY price LIMIT 3`, infinite scroll, iterator।',
+R('inorder-iter', { t: 'পণ্য কম দাম থেকে, পাতায় পাতায়', s: '📄 পণ্যগুলো দাম ধরে একটা tree তে সাজানো। ওয়েবসাইটে **প্রথম পাতায় ৩টা**, কম দাম থেকে। পুরো tree না ঘুরেই থেমে যাওয়া চাই।', u: 'ডেটাবেসে `ORDER BY price LIMIT 3`, infinite scroll, iterator।',
   d: `const shop = { v: 50,
   l: { v: 30, l: { v: 20 }, r: { v: 40 } },
   r: { v: 80, l: { v: 60 }, r: { v: 90 } } };
@@ -546,14 +546,14 @@ const perPage = 3;`,
     }
     node = stack.pop();
     page.push(node.v); //@ এর চেয়ে সস্তা আর নেই: পাতায় **৳{node.v}**
-    if (page.length === perPage) break; //@ পাতা ভরে গেছে, **এখানেই থামি**। বাকি গাছ ছুঁলামই না!
+    if (page.length === perPage) break; //@ পাতা ভরে গেছে, **এখানেই থামি**। বাকি tree ছুঁলামই না!
     node = node.r;
   }
   return page;
 }
 firstPage(shop, perPage); //@ পাতা ১: **{R}**`,
-  v: (v) => [Row(zB('দামের গাছ', v.shop, { c: (n) => v.page?.includes(n.v) ? 'ok' : n === v.node ? 'on' : v.stack?.includes(n) ? 'a' : '' }), zS('stack', (v.stack || []).map((n) => '৳' + n.v), {})), zA('পাতা ১', (v.page || []).map((x) => '৳' + x), { slots: v.perPage, c: () => 'ok' })] });
-R('max-depth', { t: 'রিপ্লাই কত গভীরে গেছে?', s: '↪️ রিপ্লাইয়ের রিপ্লাই যত গভীরে যায়, মোবাইলে লেখা তত ডানে সরে। **সবচেয়ে গভীর** কত ধাপ জানলে ঠিক করা যায় কতটা সরাবো।', u: 'Nested মেনু, ফোল্ডারের গভীরতা, JSON কত ভেতরে।',
+  v: (v) => [Row(zB('দামের tree', v.shop, { c: (n) => v.page?.includes(n.v) ? 'ok' : n === v.node ? 'on' : v.stack?.includes(n) ? 'a' : '' }), zS('stack', (v.stack || []).map((n) => '৳' + n.v), {})), zA('পাতা ১', (v.page || []).map((x) => '৳' + x), { slots: v.perPage, c: () => 'ok' })] });
+R('max-depth', { t: 'রিপ্লাই কত গভীরে গেছে?', s: '↪️ রিপ্লাইয়ের রিপ্লাই যত গভীরে যায়, মোবাইলে লেখা তত ডানে সরে। **সবচেয়ে গভীর** কত ধাপ জানলে ঠিক করা যায় কতটা সরাবো।', u: 'Nested মেনু, ফোল্ডারের depth, JSON কত ভেতরে।',
   d: `const thread = { n: "প্রশ্ন", kids: [
   { n: "রিমি", kids: [{ n: "সাদ", kids: [{ n: "তপু" }] }, { n: "মিলা" }] },
   { n: "নীলা" },
@@ -563,10 +563,10 @@ const screen = 360; // মোবাইলের চওড়া (px)`,
 function depth(node) {
   let deepest = 0; //@ {node.n}: আমার রিপ্লাইরা, **তোমরা কত গভীর?**
   for (const kid of node.kids || []) deepest = Math.max(deepest, depth(kid));
-  depthOf.set(node.n, deepest + 1); //@ {node.n}: বাচ্চাদের সেরা {deepest} + আমি ১ = **{deepest + 1}**
+  depthOf.set(node.n, deepest + 1); //@ {node.n}: child গুলোর সেরা {deepest} + আমি ১ = **{deepest + 1}**
   return deepest + 1;
 }
-Math.floor(screen / 3 / depth(thread)); //@ গভীরতা **{depthOf.get(thread.n)}**, তাই প্রতি ধাপে **{R}px** করে সরাও।`,
+Math.floor(screen / 3 / depth(thread)); //@ depth **{depthOf.get(thread.n)}**, তাই প্রতি ধাপে **{R}px** করে সরাও।`,
   v: (v) => [zN('আলোচনা', v.thread, { bw: 72, c: (n) => n === v.node ? 'on' : v.depthOf?.has(n.n) ? 'ok' : '', note: (n) => v.depthOf?.has(n.n) ? '↑ ' + v.depthOf.get(n.n) : '' })] });
 R('invert', { t: 'আরবি ভাষার জন্য পেজ উল্টানো', s: '🪞 আরবি ডান থেকে বামে পড়ে। তাই ভাষা বদলালে পুরো পেজের সাজ **আয়নার মতো** উল্টে যায়: মেনু ডানে, ছবি বামে।', u: 'RTL layout, সেলফি ক্যামেরার আয়না, গেমের ম্যাপ উল্টানো।',
   d: `const page = { n: "পেজ", kids: [
@@ -583,7 +583,7 @@ function mirror(node) {
 }
 mirror(page).kids.map((k) => k.n); //@ আরবি পেজ তৈরি: বাম থেকে **{R}**। 🪞`,
   v: (v) => [zN('পেজের গঠন', v.page, { bw: 76, c: (n) => n === v.node ? 'on' : v.flipped?.has(n.n) ? 'ok' : '' })] });
-R('diameter', { t: 'অফিসের সবচেয়ে দূরের দুই কম্পিউটার', s: '🌐 তার দিয়ে গাছের মতো জোড়া কম্পিউটার। ফাইল পাঠাতে **সবচেয়ে বেশি কয়টা তার** পার হতে হতে পারে? সেটাই নেটওয়ার্কের সবচেয়ে খারাপ অবস্থা।', u: 'নেটওয়ার্কের দেরি মাপা, শহরের সবচেয়ে লম্বা রাস্তা, বংশের দূরতম আত্মীয়।',
+R('diameter', { t: 'অফিসের সবচেয়ে দূরের দুই কম্পিউটার', s: '🌐 কম্পিউটারগুলো তার দিয়ে tree এর মতো জোড়া। ফাইল পাঠাতে **সবচেয়ে বেশি কয়টা তার** পার হতে হতে পারে? সেটাই নেটওয়ার্কের সবচেয়ে খারাপ অবস্থা।', u: 'নেটওয়ার্কের দেরি মাপা, শহরের সবচেয়ে লম্বা রাস্তা, বংশের দূরতম আত্মীয়।',
   d: `const server = { n: "সার্ভার", kids: [
   { n: "তলা ১", kids: [{ n: "পিসি A", kids: [{ n: "প্রিন্টার" }] }, { n: "পিসি B" }] },
   { n: "তলা ২", kids: [{ n: "পিসি C" }] },
@@ -591,13 +591,13 @@ R('diameter', { t: 'অফিসের সবচেয়ে দূরের দ
   c: `const reach = new Map();
 let longest = 0;
 function measure(node) {
-  let a = 0, b = 0; // সবচেয়ে লম্বা দুই ডাল
+  let a = 0, b = 0; // সবচেয়ে লম্বা দুই branch
   for (const kid of node.kids || []) {
     const d = measure(kid) + 1;
     if (d > a) { b = a; a = d; } else if (d > b) b = d;
   }
   longest = Math.max(longest, a + b);
-  reach.set(node.n, a); //@ {node.n} দিয়ে গেলে দুই ডাল {a} + {b} = **{a + b}** তার। রেকর্ড {longest}
+  reach.set(node.n, a); //@ {node.n} দিয়ে গেলে দুই branch মিলে {a} + {b} = **{a + b}** তার। রেকর্ড {longest}
   return a;
 }
 measure(server);
@@ -622,7 +622,7 @@ function commonBoss(node) {
 }
 commonBoss(office); //@ অনুমতি নিতে যাও **{R}** এর কাছে। ✍️`,
   v: (v) => [zN('অফিস', v.office, { bw: 76, c: (n) => n.n === v.R ? 'ok' : n === v.node ? 'on' : n.n === v.a || n.n === v.b ? 'b' : v.found?.has(n.n) ? 'a' : '', note: (n) => v.found?.has(n.n) ? '↑ ' + v.found.get(n.n) : '' })] });
-R('search-bst', { t: 'অভিধান অ্যাপে শব্দ খোঁজা', s: '📖 অভিধানের শব্দগুলো গাছে রাখা: **আগের অক্ষর বামে, পরের অক্ষর ডানে**। প্রতি ধাপে অর্ধেক শব্দ বাদ।', u: 'ডেটাবেসের index, ফাইল সিস্টেম, সাজানো তালিকায় দ্রুত খোঁজা।',
+R('search-bst', { t: 'অভিধান অ্যাপে শব্দ খোঁজা', s: '📖 অভিধানের শব্দগুলো tree তে রাখা: **আগের অক্ষর বামে, পরের অক্ষর ডানে**। প্রতি ধাপে অর্ধেক শব্দ বাদ।', u: 'ডেটাবেসের index, ফাইল সিস্টেম, সাজানো তালিকায় দ্রুত খোঁজা।',
   d: `const dict = { v: "lion", bn: "সিংহ",
   l: { v: "cat", bn: "বিড়াল", l: { v: "ant", bn: "পিঁপড়া" }, r: { v: "dog", bn: "কুকুর" } },
   r: { v: "owl", bn: "পেঁচা", r: { v: "tiger", bn: "বাঘ" } } };
@@ -638,7 +638,7 @@ const word = "dog";`,
 }
 translate(dict, word); //@ {word} মানে **{R}**`,
   v: (v) => [zB('অভিধান', v.dict, { c: (n) => n === v.page ? (n.v === v.word ? 'ok' : 'on') : '' })] });
-R('insert-bst', { t: 'ডাক্তারের অ্যাপয়েন্টমেন্ট', s: '🩺 প্রতি রোগী **৩০ মিনিট**। নতুন কেউ সময় চাইলে দেখতে হবে কারও সাথে **ঠোকাঠুকি** হয় কি না, না হলে গাছে বসিয়ে দাও।', u: 'মিটিং রুম বুকিং, সেলুনের সিরিয়াল, মাঠ ভাড়া।',
+R('insert-bst', { t: 'ডাক্তারের অ্যাপয়েন্টমেন্ট', s: '🩺 প্রতি রোগী **৩০ মিনিট**। নতুন কেউ সময় চাইলে দেখতে হবে কারও সাথে **ঠোকাঠুকি** হয় কি না, না হলে tree তে বসিয়ে দাও।', u: 'মিটিং রুম বুকিং, সেলুনের সিরিয়াল, মাঠ ভাড়া।',
   d: `const book = { v: 600, l: { v: 540 }, r: { v: 690 } }; // মিনিটে: ৬০০ = ১০:০০
 const want = 640; // ১০:৪০`,
   c: `const clock = (m) => Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0");
@@ -657,7 +657,7 @@ function bookSlot(book, want) {
 }
 bookSlot(book, want); //@ রোগীকে মেসেজ: **“{R}”** 📩`,
   v: (v) => [zB('আজকের সিরিয়াল', v.book, { bw: 62, name: (n) => v.clock ? v.clock(n.v) : Math.floor(n.v / 60) + ':' + String(n.v % 60).padStart(2, '0'), c: (n) => n.isNew ? 'ok' : n === v.node ? (v.gap < 30 ? 'no' : 'on') : '' })] });
-R('validate-bst', { t: 'দামের গাছ কি ঠিক আছে?', s: '🧰 কেউ হাতে লিখে দামের গাছ বদলেছে। লাইভ করার আগে যাচাই: প্রতিটা দাম কি তার **উপরের সবার দেওয়া সীমার** মধ্যে আছে? না হলে সার্চ ভুল ফল দেবে।', u: 'ডিপ্লয়ের আগে config যাচাই, ডেটা নষ্ট হয়েছে কি না দেখা।',
+R('validate-bst', { t: 'দামের tree কি ঠিক আছে?', s: '🧰 কেউ হাতে লিখে দামের tree বদলেছে। লাইভ করার আগে দেখে নাও: প্রতিটা দাম কি তার **উপরের সবার দেওয়া সীমার** মধ্যে আছে? না হলে সার্চ ভুল ফল দেবে।', u: 'ডিপ্লয়ের আগে config check, ডেটা নষ্ট হয়েছে কি না দেখা।',
   d: `const prices = { v: 100,
   l: { v: 60, l: { v: 40 }, r: { v: 120 } },
   r: { v: 150 } };`,
@@ -670,8 +670,8 @@ function firstMistake(node, low, high) {
   return firstMistake(node.l, low, node.v) ?? firstMistake(node.r, node.v, high);
 }
 firstMistake(prices, 0, 999); //@ {R ? "৳" + R + " ভুল জায়গায়! আগে ঠিক করো, তারপর লাইভ।" : "সব ঠিক, লাইভ করো। 🚀"}`,
-  v: (v) => [zB('দামের গাছ', v.prices, { c: (n) => n.v === v.R ? 'no' : v.checked?.has(n.v) ? 'ok' : n === v.node ? (v.ok === false ? 'no' : 'on') : '', note: (n) => n === v.node && !v.R ? `${v.low}–${v.high}` : '' })] });
-R('kth-smallest', { t: 'দামের দিক দিয়ে ৩ নম্বর ফোন', s: '📱 কাস্টমার বললো, “সবচেয়ে সস্তাটা না, **তৃতীয় সস্তাটা** দেখান।” গাছে বাম দিক থেকে গুনতে থাকো, ৩ হলেই থামো।', u: 'মাঝামাঝি বেতন বের করা, লিডারবোর্ডে k নম্বর, “পরের সস্তাটা দেখাও”।',
+  v: (v) => [zB('দামের tree', v.prices, { c: (n) => n.v === v.R ? 'no' : v.checked?.has(n.v) ? 'ok' : n === v.node ? (v.ok === false ? 'no' : 'on') : '', note: (n) => n === v.node && !v.R ? `${v.low}–${v.high}` : '' })] });
+R('kth-smallest', { t: 'দামের দিক দিয়ে ৩ নম্বর ফোন', s: '📱 কাস্টমার বললো, “সবচেয়ে সস্তাটা না, **তৃতীয় সস্তাটা** দেখান।” tree এর বাম দিক থেকে গুনতে থাকো, ৩ হলেই থামো।', u: 'মাঝামাঝি বেতন বের করা, লিডারবোর্ডে k নম্বর, “পরের সস্তাটা দেখাও”।',
   d: `const phones = { v: 25, n: "Nova", l: { v: 12, n: "Lite", r: { v: 18, n: "Mini" } },
   r: { v: 40, n: "Pro", r: { v: 70, n: "Max" } } }; // হাজার টাকা
 const k = 3;`,
@@ -701,7 +701,7 @@ const roadA = 25, roadB = 40;`,
 }
 splitHub(hub, roadA, roadB); //@ হাব **{R}** পর্যন্ত একই গাড়ি, তারপর আলাদা। তেল বাঁচলো! ⛽`,
   v: (v) => [zB('হাব', v.hub, { c: (n) => n.v === v.R ? 'ok' : n === v.node ? 'on' : n.v === v.roadA || n.v === v.roadB ? 'b' : '', note: (n) => n.v === v.roadA || n.v === v.roadB ? '📦' : '' })] });
-R('delete-bst', { t: 'অ্যাপয়েন্টমেন্ট বাতিল', s: '❌ ১০টার রোগী আসবে না। তার জায়গায় গাছে কাকে বসাবো? **তার পরের সময়ের** রোগীকে, তাহলে বাকি সবার ক্রম ঠিক থাকে।', u: 'বুকিং বাতিল, তালিকা থেকে পণ্য সরানো, ডেটাবেসে row মোছা।',
+R('delete-bst', { t: 'অ্যাপয়েন্টমেন্ট বাতিল', s: '❌ ১০টার রোগী আসবে না। tree তে তার জায়গায় কাকে বসাবো? **তার পরের সময়ের** রোগীকে, তাহলে বাকি সবার ক্রম ঠিক থাকে।', u: 'বুকিং বাতিল, তালিকা থেকে পণ্য সরানো, ডেটাবেসে row মোছা।',
   d: `const book = { v: 10, l: { v: 8, r: { v: 9 } },
   r: { v: 14, l: { v: 12 }, r: { v: 16 } } }; // কয়টায়
 const cancel = 10;`,
@@ -721,7 +721,7 @@ const cancel = 10;`,
 const times = (n) => n ? [...times(n.l), n.v, ...times(n.r)] : [];
 times(cancelSlot(book, cancel)); //@ সিরিয়াল এখনো সাজানো: **{R}** ✅`,
   v: (v) => { const id = new Map(); let k = 0; const w = (n) => { if (!n) return; id.set(n, 'x' + k++); w(n.l); w(n.r); }; w(v.book); const t = (n) => n && { v: n.v, id: v.book.v === n.v && n !== v.book ? n.v + 'b' : n.v, l: t(n.l), r: t(n.r), o: n }; return [zB('সিরিয়াল', t(v.book), { name: (n) => n.v + 'টা', c: (n) => v.R ? 'ok' : n.v === v.after?.v ? 'on' : n.v === v.cancel ? 'no' : '' })]; } });
-R('array-to-bst', { t: 'ক্যুইজে কম প্রশ্নে উত্তর ধরা', s: '🤔 “মনে মনে একটা বয়স ভাবো।” সবচেয়ে কম প্রশ্নে ধরতে হলে প্রতিবার **মাঝখানের** সংখ্যা দিয়ে জিজ্ঞেস করো। সেই প্রশ্নের গাছটাই বানাচ্ছি।', u: 'সাজানো ডেটা থেকে দ্রুত index বানানো, ডাক্তারি প্রশ্নের গাছ, সাপোর্ট বটের মেনু।',
+R('array-to-bst', { t: 'ক্যুইজে কম প্রশ্নে উত্তর ধরা', s: '🤔 “মনে মনে একটা বয়স ভাবো।” সবচেয়ে কম প্রশ্নে ধরতে হলে প্রতিবার **মাঝখানের** সংখ্যা দিয়ে জিজ্ঞেস করো। সেই প্রশ্নের tree টাই বানাচ্ছি।', u: 'সাজানো ডেটা থেকে দ্রুত index বানানো, ডাক্তারি প্রশ্নের decision tree, সাপোর্ট বটের মেনু।',
   d: `const ages = [5, 10, 15, 20, 25, 30, 35];`,
   c: `const asked = [];
 function makeQuiz(ages, lo = 0, hi = ages.length - 1) {
@@ -735,4 +735,4 @@ function makeQuiz(ages, lo = 0, hi = ages.length - 1) {
 }
 const levels = (n) => n ? 1 + Math.max(levels(n.l), levels(n.r)) : 0;
 levels(makeQuiz(ages)); //@ {ages.length}টা বয়স, কিন্তু সর্বোচ্চ **{R}**টা প্রশ্নেই ধরা পড়বে! 🎯`,
-  v: (v) => { const A = v.ages, on = v.asked || [], mk = (l, h) => { if (l > h) return null; const m = (l + h) >> 1; return on.includes(A[m]) ? { v: A[m], l: mk(l, m - 1), r: mk(m + 1, h) } : null; }; return [zA('বয়স', A, { c: (i, x) => x === on.at(-1) && !v.R ? 'on' : on.includes(x) ? 'ok' : '', win: !v.R && v.lo <= v.hi ? [v.lo, v.hi] : null }), zB('প্রশ্নের গাছ', mk(0, A.length - 1), { c: (n) => n.v === on.at(-1) && !v.R ? 'on' : 'ok' })]; } });
+  v: (v) => { const A = v.ages, on = v.asked || [], mk = (l, h) => { if (l > h) return null; const m = (l + h) >> 1; return on.includes(A[m]) ? { v: A[m], l: mk(l, m - 1), r: mk(m + 1, h) } : null; }; return [zA('বয়স', A, { c: (i, x) => x === on.at(-1) && !v.R ? 'on' : on.includes(x) ? 'ok' : '', win: !v.R && v.lo <= v.hi ? [v.lo, v.hi] : null }), zB('প্রশ্নের tree', mk(0, A.length - 1), { c: (n) => n.v === on.at(-1) && !v.R ? 'on' : 'ok' })]; } });

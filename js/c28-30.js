@@ -119,9 +119,9 @@ const FAKE = `function play(make, calls, wait) {
   const run = (until) => { for (;;) { const t = timers.filter((x) => x.at <= until).sort((a, b) => a.at - b.at)[0]; if (!t) break; timers = timers.filter((x) => x !== t); now = t.at; t.fn(); } now = until; };
   for (const c of calls) { run(c); f(); } run(Infinity); return fired;
 }\n`;
-D('debounce', { ch: 29, t: 'Debounce: থামলে তবেই', fn: 'runDebounce', big: ['প্রতি ডাকে O(1)', 'O(1)'], live: 'debounce', test: FAKE + 'function runDebounce(calls, wait){ return play((fn, w, e) => { let t; return () => { e.clear(t); t = e.set(fn, w); }; }, calls, wait); }',
+D('debounce', { ch: 29, t: 'Debounce: থামলে তবেই', fn: 'runDebounce', big: ['প্রতি call এ O(1)', 'O(1)'], live: 'debounce', test: FAKE + 'function runDebounce(calls, wait){ return play((fn, w, e) => { let t; return () => { e.clear(t); t = e.set(fn, w); }; }, calls, wait); }',
   story: '🛗 লিফটের দরজা বন্ধ হতে যাচ্ছে, কেউ দৌড়ে ঢুকলো, গোনা **আবার শুরু**। আরেকজন এলো, আবার শুরু। সবাই ঢোকা থামালে তবেই দরজা বন্ধ। সার্চ বক্সেও তাই: “রিয়েক্ট” লিখতে ৬ বার বোতাম চাপলে ৬ বার সার্ভারে যাওয়ার মানে হয় না, লেখা থামলে একবার গেলেই চলে।',
-  tip: 'প্রতিবার ডাক এলে পুরনো টাইমার মুছে নতুন টাইমার বসাও। তাই শেষ ডাকের পর wait সময় চুপচাপ গেলে তবেই কাজটা একবার চলে। **শেষ অবস্থাটাই** যেখানে জরুরি (সার্চ, খসড়া সেভ, resize), সেখানে debounce।',
+  tip: 'প্রতিবার ডাক এলে পুরনো টাইমার মুছে নতুন টাইমার বসাও। তাই শেষ call এর পর wait সময় চুপচাপ গেলে তবেই কাজটা একবার চলে। **শেষ অবস্থাটাই** যেখানে জরুরি (সার্চ, খসড়া সেভ, resize), সেখানে debounce।',
   code: `function debounce(fn, wait) {
   let t;
   return function (...args) { //@c
@@ -137,8 +137,8 @@ D('debounce', { ch: 29, t: 'Debounce: থামলে তবেই', fn: 'runDeb
     if (cur) fire(); T.s('r', `${bn(calls.length)} বার ডাক, চললো মাত্র **${bn(fired.length)}** বার।`); return fired;
   } });
 
-D('throttle', { ch: 29, t: 'Throttle: নির্দিষ্ট সময়ে একবার', fn: 'runThrottle', big: ['প্রতি ডাকে O(1)', 'O(1)'], live: 'throttle', test: FAKE + 'function runThrottle(calls, wait){ return play((fn, w, e) => { let last = -Infinity, timer = null; return () => { const now = e.now(), remaining = w - (now - last); if (remaining <= 0) { e.clear(timer); timer = null; last = now; fn(); } else if (!timer) timer = e.set(() => { last = e.now(); timer = null; fn(); }, remaining); }; }, calls, wait); }',
-  story: '🚰 একটা কল, যত জোরেই ঘোরাও, প্রতি ৩০০ms এ **এক ফোঁটাই** পড়ে। স্ক্রল করলে ব্রাউজার সেকেন্ডে বহুবার খবর দেয়, প্রতিবার ভারী হিসাব করলে পেজ আটকে যাবে। আবার স্ক্রল থামা পর্যন্ত অপেক্ষা করলে পর্দা জমে থাকবে। তাই মাঝামাঝি: চলতে থাকুক, কিন্তু নির্দিষ্ট তালে।',
+D('throttle', { ch: 29, t: 'Throttle: নির্দিষ্ট সময়ে একবার', fn: 'runThrottle', big: ['প্রতি call এ O(1)', 'O(1)'], live: 'throttle', test: FAKE + 'function runThrottle(calls, wait){ return play((fn, w, e) => { let last = -Infinity, timer = null; return () => { const now = e.now(), remaining = w - (now - last); if (remaining <= 0) { e.clear(timer); timer = null; last = now; fn(); } else if (!timer) timer = e.set(() => { last = e.now(); timer = null; fn(); }, remaining); }; }, calls, wait); }',
+  story: '🚰 একটা কল, যত জোরেই ঘোরাও, প্রতি ৩০০ms এ **এক ফোঁটাই** পড়ে। স্ক্রল করলে ব্রাউজার সেকেন্ডে বহুবার খবর দেয়, প্রতিবার ভারী হিসাব করলে পেজ আটকে যাবে। আবার স্ক্রল থামা পর্যন্ত অপেক্ষা করলে স্ক্রিন জমে থাকবে। তাই মাঝামাঝি: চলতে থাকুক, কিন্তু নির্দিষ্ট তালে।',
   tip: 'debounce বলে “**থামলে** একবার”, throttle বলে “চলতে থাকলেও **নিয়মিত** একবার করে”। স্ক্রলের progress bar, গেমের গুলি, মাউসের পেছনে চলা জিনিস: এসবে মাঝপথের খবরও দরকার, তাই throttle। এই পার্থক্যটা ইন্টারভিউতে প্রায়ই জিজ্ঞেস করে।',
   code: `function throttle(fn, wait) {
   let last = 0, timer = null, lastArgs;
@@ -169,7 +169,7 @@ const jT = (v) => Array.isArray(v) ? '[ ]' : v && typeof v === 'object' ? '{ }' 
 const jTree = (v, k = 'r', el = '') => ({ k, el, v, t: jT(v), ch: v && typeof v === 'object' ? Object.entries(v).map(([q, x]) => jTree(x, k + '.' + q, Array.isArray(v) ? '' : q)) : [] });
 const jCount = (v) => v && typeof v === 'object' ? 1 + Object.values(v).reduce((a, x) => a + jCount(x), 0) : 1;
 const fixJ = (k) => (i) => (!i[k] || typeof i[k] !== 'object' || jCount(i[k]) > 14) && 'একটু ছোট (১৪ ঘরের মধ্যে) দাও।';
-D('flatten', { ch: 29, t: 'Flatten: বাক্সের ভেতর বাক্স খোলা', fn: 'flat', big: ['O(n)', 'O(গভীরতা)'],
+D('flatten', { ch: 29, t: 'Flatten: বাক্সের ভেতর বাক্স খোলা', fn: 'flat', big: ['O(n)', 'O(depth)'],
   story: '📦 জন্মদিনের উপহার খুলে দেখো ভেতরে আরেকটা বাক্স, তার ভেতরে আরেকটা! সব খুলে খেলনাগুলো **এক সারিতে** সাজাতে চাও। হাতে একটা জিনিস এলে প্রশ্ন একটাই: এটা বাক্স, নাকি খেলনা? খেলনা হলে সারিতে রাখো, বাক্স হলে খুলে ভেতরের সবার জন্য একই প্রশ্ন।',
   tip: 'Array পেলে ভেতরে ঢোকো, তবে depth এক কমিয়ে; depth শেষ হলে বাক্সটা না খুলে যেমন আছে তেমনই রাখো। JS এ `arr.flat(depth)` আছে, পুরোটা খুলতে `flat(Infinity)`। কিন্তু ইন্টারভিউতে নিজে লিখতে বলে, recursion বোঝো কি না দেখতে।',
   code: `function flat(arr, depth = 1) {
@@ -188,13 +188,13 @@ D('flatten', { ch: 29, t: 'Flatten: বাক্সের ভেতর বাক
     f(root, depth); T.s('r', `ফল: ${JSON.stringify(out)}`); return out;
   } });
 
-D('deep-clone', { ch: 29, t: 'Deep Clone: চক্রসহ হুবহু কপি', fn: 'cloneShape', big: ['O(n)', 'O(n)'],
+D('deep-clone', { ch: 29, t: 'Deep Clone: cycle সহ হুবহু কপি', fn: 'cloneShape', big: ['O(n)', 'O(n)'],
   test: 'function deepClone(v, seen = new WeakMap()) { if (v === null || typeof v !== "object") return v; if (seen.has(v)) return seen.get(v); const out = Array.isArray(v) ? [] : {}; seen.set(v, out); for (const k of Object.keys(v)) out[k] = deepClone(v[k], seen); return out; } function cloneShape(obj, loop) { if (loop) obj.self = obj; const c = deepClone(obj); const ok = !loop || (c.self === c && c !== obj); if (loop) delete c.self; return [c, ok]; }',
   story: '🗺️ গুপ্তধনের মানচিত্র কপি করছ, ঘর ধরে ধরে। একটা ঘরে লেখা “শুরুর ঘরে ফিরে যাও”। তুমিও শুরু থেকে আবার কপি করতে লাগলে, আবার ওই ঘর, আবার শুরু… **কোনোদিন শেষ হবে না**। বাঁচার উপায়: কোন ঘর কপি হয়ে গেছে তার তালিকা রাখো, আগে হয়ে থাকলে সেই কপিটাই দেখিয়ে দাও।',
-  tip: 'seen রাখে আসল থেকে কপির খোঁজ। জরুরি সূক্ষ্মতা: নতুন কপির নাম seen এ লেখো **ভেতরে ঢোকার আগে**, পরে না, নইলে চক্র ধরা পড়বে না। বাস্তবে `structuredClone(obj)` ই ব্যবহার করো, সে চক্র সামলায়। (loop = true দিলে `self` নামে নিজের দিকে একটা তীর থাকে।)',
+  tip: 'seen রাখে আসল থেকে কপির খোঁজ। জরুরি সূক্ষ্মতা: নতুন কপির নাম seen এ লেখো **ভেতরে ঢোকার আগে**, পরে না, নইলে cycle ধরা পড়বে না। বাস্তবে `structuredClone(obj)` ই ব্যবহার করো, সে cycle সামলায়। (loop = true দিলে `self` নামে নিজের দিকে একটা তীর থাকে।)',
   code: `function deepClone(v, seen = new WeakMap()) {
   if (v === null || typeof v !== "object") return v; //@v
-  if (seen.has(v)) return seen.get(v); // চক্র! //@l
+  if (seen.has(v)) return seen.get(v); // cycle! //@l
   const out = Array.isArray(v) ? [] : {};
   seen.set(v, out); // আগে লিখে রাখো //@s
   for (const k of Object.keys(v))
@@ -213,10 +213,10 @@ D('deep-clone', { ch: 29, t: 'Deep Clone: চক্রসহ হুবহু ক
     f(src, (c) => Object.assign(dst, c)); T.s('r', 'পুরো কপি তৈরি! কপি বদলালে আসলটা বদলাবে না।'); return [structuredClone(obj), true];
   } });
 
-D('find-same', { ch: 29, t: 'দুই DOM গাছে একই নোড', fn: 'findSame', big: ['O(গভীরতা · বাচ্চা)', 'O(গভীরতা)'],
+D('find-same', { ch: 29, t: 'দুই DOM tree তে একই নোড', fn: 'findSame', big: ['O(depth · child)', 'O(depth)'],
   test: 'function findSame(tree, target) { const build = () => { const ns = Array.from({ length: tree }, (_, i) => ({ id: i, ch: [], p: null })); ns.forEach((n, i) => { if (i) { const p = ns[(i - 1) >> 1]; n.p = p; p.ch.push(n); } }); return ns; }; const A = build(), B = build(), path = []; for (let n = A[target]; n !== A[0]; n = n.p) path.push(n.p.ch.indexOf(n)); let n = B[0]; while (path.length) n = n.ch[path.pop()]; return n.id; }',
-  story: '🏠 হুবহু একই নকশার দুইটা বাড়ি। প্রথম বাড়ির একটা ঘরে তুমি দাঁড়িয়ে, দ্বিতীয় বাড়ির **ঠিক একই ঘরে** বন্ধুকে পাঠাতে চাও। তাকে পথ বলতে হবে। ঘর থেকে মূল দরজার দিকে উঠতে উঠতে লেখো: “আমি ছিলাম বাবার ২ নম্বর সন্তান, সে ছিল ০ নম্বর…” বন্ধু দরজা থেকে সেই তালিকা **শেষ দিক থেকে** ধরে নামবে।',
-  tip: 'ওঠার সময় path এ লেখো, নামার সময় pop করো, উল্টো ক্রমটা stack নিজেই দেয়। পুরো গাছ খোঁজার দরকার নেই, শুধু গাছের উচ্চতার সমান কাজ। (ইনপুট: tree = মোট নোড, target = কোন নোড)',
+  story: '🏠 হুবহু একই নকশার দুইটা বাড়ি। প্রথম বাড়ির একটা ঘরে তুমি দাঁড়িয়ে, দ্বিতীয় বাড়ির **ঠিক একই ঘরে** বন্ধুকে পাঠাতে চাও। তাকে পথ বলতে হবে। ঘর থেকে মূল দরজার দিকে উঠতে উঠতে লেখো: “আমি ছিলাম আমার parent এর ২ নম্বর child, সে ছিল তার parent এর ০ নম্বর…” বন্ধু দরজা থেকে সেই তালিকা **শেষ দিক থেকে** ধরে নামবে।',
+  tip: 'ওঠার সময় path এ লেখো, নামার সময় pop করো, উল্টো ক্রমটা stack নিজেই দেয়। পুরো tree খোঁজার দরকার নেই, শুধু tree এর উচ্চতার সমান কাজ। (ইনপুট: tree = মোট নোড, target = কোন নোড)',
   code: `function findSame(rootA, rootB, nodeA) {
   const path = [];
   for (let n = nodeA; n !== rootA; n = n.parentElement)
@@ -229,9 +229,9 @@ D('find-same', { ch: 29, t: 'দুই DOM গাছে একই নোড', fn
   go(T, { tree, target }) {
     const mk = (i) => i < tree ? { k: 'n' + i, i, t: 'div', ch: [2 * i + 1, 2 * i + 2].map(mk).filter(Boolean) } : null, A = mk(0), B = mk(0), path = [], va = new Set(), vb = new Set(); let a = target, b, e;
     const paint = (n, cur, vis) => { n.c = n.i === cur ? (e ? 'ok' : 'on') : vis.has(n.i) ? 'a' : ''; n.ch.forEach((c) => paint(c, cur, vis)); };
-    T.show(() => ({ path }), () => { paint(A, a, va); paint(B, b, vb); return [Row(NTree('a', A, { bw: 40, label: 'গাছ A' }), NTree('b', B, { bw: 40, label: 'গাছ B' })), Arr('p', path, { label: 'path', idx: false, slots: 3 })]; }); T.s('u', 'গাছ A তে হলুদ নোড থেকে শুরু, উপরে উঠবো।');
-    while (a) { const ix = (a - 1) % 2; path.push(ix); va.add(a); a = (a - 1) >> 1; T.s('u', `বাবার **${ix}** নম্বর বাচ্চা ছিলাম, লিখে উপরে উঠলাম।`); } b = 0; T.s('b', 'A এর মাথায় পৌঁছেছি। এবার B এর মাথা থেকে নামি।');
-    while (path.length) { const ix = path.pop(); vb.add(b); b = 2 * b + 1 + ix; T.s('d', `শেষ লেখাটা তুললাম: **${ix}** নম্বর বাচ্চায় যাই।`); } e = true; a = target; T.s('r', 'একই জায়গা! 🎉'); return b;
+    T.show(() => ({ path }), () => { paint(A, a, va); paint(B, b, vb); return [Row(NTree('a', A, { bw: 40, label: 'tree A' }), NTree('b', B, { bw: 40, label: 'tree B' })), Arr('p', path, { label: 'path', idx: false, slots: 3 })]; }); T.s('u', 'tree A তে হলুদ নোড থেকে শুরু, উপরে উঠবো।');
+    while (a) { const ix = (a - 1) % 2; path.push(ix); va.add(a); a = (a - 1) >> 1; T.s('u', `parent এর **${ix}** নম্বর child ছিলাম, লিখে উপরে উঠলাম।`); } b = 0; T.s('b', 'A এর মাথায় পৌঁছেছি। এবার B এর মাথা থেকে নামি।');
+    while (path.length) { const ix = path.pop(); vb.add(b); b = 2 * b + 1 + ix; T.s('d', `শেষ লেখাটা তুললাম: **${ix}** নম্বর child এ যাই।`); } e = true; a = target; T.s('r', 'একই জায়গা! 🎉'); return b;
   } });
 
 D('promise-all', { ch: 29, t: 'Promise.all: সবার জন্য অপেক্ষা', fn: 'promiseAll', big: ['সবচেয়ে ধীরটার সময়', 'O(n)'],
@@ -259,7 +259,7 @@ D('promise-all', { ch: 29, t: 'Promise.all: সবার জন্য অপে�
 
 D('event-emitter', { ch: 29, t: 'Event Emitter: ঘণ্টা আর শ্রোতা', fn: 'runEmitter', big: ['emit O(শ্রোতা)', 'O(n)'],
   story: '🔔 স্কুলে নানা রকম ঘণ্টা: টিফিন, ছুটি, খেলা। টিফিনের ঘণ্টা যে বাজায়, সে জানেই না কারা শুনছে। আর যারা টিফিনের জন্য **নাম লিখিয়েছে**, শুধু তারাই দৌড়ায়। কেউ কাউকে সরাসরি চেনে না, তবু সব ঠিকঠাক চলে। বাটনের `addEventListener` ও এই একই ব্যবস্থা।',
-  tip: 'ভেতরে একটা Map: ঘটনার নাম থেকে শ্রোতাদের তালিকা। on নাম লেখায়, off কাটে, emit সবাইকে ডাকে। কোডের এক অংশকে অন্য অংশ থেকে আলাদা রাখার সহজ উপায় এটা, তবে off করতে ভুললে memory leak হয়। (ইনপুট: ["on", ঘটনা, কে], ["off", ঘটনা, কে], ["emit", ঘটনা])',
+  tip: 'ভেতরে একটা Map: ঘটনার নাম থেকে শ্রোতাদের তালিকা। on নাম লেখায়, off কাটে, emit সবাইকে call করে। কোডের এক অংশকে অন্য অংশ থেকে আলাদা রাখার সহজ উপায় এটা, তবে off করতে ভুললে memory leak হয়। (ইনপুট: ["on", ঘটনা, কে], ["off", ঘটনা, কে], ["emit", ঘটনা])',
   code: `class EventEmitter {
   #events = new Map();
   on(name, fn) {
@@ -295,9 +295,9 @@ function runEmitter(ops) {
     hot = null; T.s('r', `মোট ${bn(log.length)} বার কেউ দৌড়ালো।`); return log;
   } });
 
-D('get-path', { ch: 29, t: 'get(obj, "a.b[0].c"): ঠিকানা ধরে যাওয়া', fn: 'get', big: ['O(পথের দৈর্ঘ্য)', 'O(পথের দৈর্ঘ্য)'], call: (f, i) => f(i.obj, i.path, 'নেই'),
+D('get-path', { ch: 29, t: 'get(obj, "a.b[0].c"): ঠিকানা ধরে যাওয়া', fn: 'get', big: ['O(পথের length)', 'O(পথের length)'], call: (f, i) => f(i.obj, i.path, 'নেই'),
   story: '📬 সার্ভার থেকে আসা ডেটার অনেক গভীরে একটা নাম: `user.address[0].city`। মাঝখানে address না থাকলেই কোড ভেঙে পড়ে: “Cannot read properties of undefined”। তার চেয়ে ঠিকানাটা **টুকরা** করো, এক এক করে দরজা খোলো, আর কোনো দরজা না থাকলে ভেঙে না পড়ে শান্তভাবে বলো “**নেই**”।',
-  tip: '`[0]` কে `.0` বানাও, ডট ধরে ভাগ করো, তারপর এক ধাপ করে নামো। মাঝে null বা undefined পেলে fallback ফেরত দাও। ঠিকানা আগে থেকে জানা থাকলে `?.` ই যথেষ্ট; ঠিকানা যখন string হয়ে আসে (ফর্ম, টেবিলের কলাম), তখন এই ফাংশন লাগে।',
+  tip: '`[0]` কে `.0` বানাও, ডট ধরে ভাগ করো, তারপর এক ধাপ করে নামো। মাঝে null বা undefined পেলে fallback return করো। ঠিকানা আগে থেকে জানা থাকলে `?.` ই যথেষ্ট; ঠিকানা যখন string হয়ে আসে (ফর্ম, টেবিলের কলাম), তখন এই ফাংশন লাগে।',
   code: `function get(obj, path, fallback) {
   const keys = path.replace(/\\[(\\w+)\\]/g, ".$1")
     .split(".").filter(Boolean); //@k
@@ -312,7 +312,7 @@ D('get-path', { ch: 29, t: 'get(obj, "a.b[0].c"): ঠিকানা ধরে �
     const root = jTree(obj), keys = path.replace(/\[(\w+)\]/g, '.$1').split('.').filter(Boolean), vis = [root]; let i = -1, cur = root, v = obj;
     const lab = (n) => { if (Array.isArray(n.v)) n.ch.forEach((c, q) => c.el = '[' + q + ']'); n.ch.forEach(lab); }; lab(root); const paint = (n) => { n.c = n === cur ? i >= keys.length ? 'ok' : 'on' : vis.includes(n) ? 'a' : ''; n.ch.forEach(paint); };
     T.show(() => ({ k: keys[i] }), () => { paint(root); return [Arr('k', keys, { idx: false, label: 'keys', c: (q) => q === i ? 'on' : q < i ? 'ok' : '' }), NTree('t', root, { bw: 46, gap: 14 })]; }); T.s('k', `ঠিকানা টুকরা হলো: [${keys.join(', ')}]`);
-    for (i = 0; i < keys.length; i++) { if (v == null) { T.s('x', 'মাঝপথেই রাস্তা শেষ। ফেরত: **নেই**'); return 'নেই'; } v = v[keys[i]]; cur = cur && cur.ch.find((c) => c.k === cur.k + '.' + keys[i]); if (cur) vis.push(cur); T.s('g', cur ? `\`${keys[i]}\` দরজা খুললাম → ${cur.t}` : `\`${keys[i]}\` নামে কিছু নেই।`); }
+    for (i = 0; i < keys.length; i++) { if (v == null) { T.s('x', 'মাঝপথেই রাস্তা শেষ। return: **নেই**'); return 'নেই'; } v = v[keys[i]]; cur = cur && cur.ch.find((c) => c.k === cur.k + '.' + keys[i]); if (cur) vis.push(cur); T.s('g', cur ? `\`${keys[i]}\` দরজা খুললাম → ${cur.t}` : `\`${keys[i]}\` নামে কিছু নেই।`); }
     T.s('r', v === undefined ? 'শেষে কিছু নেই, তাই fallback: **নেই**' : `পৌঁছে গেছি: **${v && typeof v === 'object' ? JSON.stringify(v) : show(v)}** 🎉`); return v === undefined ? 'নেই' : v;
   } });
 
@@ -342,7 +342,7 @@ function runPipe(xs) {
 DS.quiz = [
   ['সাজানো লাইনে একটা সংখ্যা খোঁজো, O(log n) এ।', 'Binary Search', 'binary-search', ['Sliding Window', 'Heap']],
   ['রিপিট অক্ষর ছাড়া সবচেয়ে লম্বা **পাশাপাশি** টুকরা।', 'Sliding Window', 'longest-unique', ['Backtracking', 'Binary Search']],
-  ['যোগফল ঠিক k এমন টুকরা কয়টা? ঋণাত্মক সংখ্যাও আছে।', 'Prefix Sum + Map', 'subarray-sum', ['Sliding Window', 'Stack']],
+  ['যোগফল ঠিক k এমন টুকরা কয়টা? negative সংখ্যাও আছে।', 'Prefix Sum + Map', 'subarray-sum', ['Sliding Window', 'Stack']],
   ['**সাজানো** লাইনে দুজনের যোগফল target, বাড়তি মেমরি ছাড়া।', 'Two Pointers', 'two-sum-sorted', ['Stack', 'DP']],
   ['এই সংখ্যাটা কি আগে এসেছে?', 'Hash Map / Set', 'contains-dup', ['Heap', 'Trie']],
   ['ব্র্যাকেটগুলো ঠিকমতো বন্ধ হয়েছে কি না।', 'Stack', 'valid-paren', ['Queue', 'Greedy']],
@@ -352,12 +352,12 @@ DS.quiz = [
   ['গোলকধাঁধায় **সবচেয়ে কম ধাপে** বের হও।', 'BFS', 'bfs', ['DFS', 'Greedy']],
   ['কোন কোর্স আগে, কোনটা পরে?', 'Topological Sort', 'topo', ['Dijkstra', 'Binary Search']],
   ['এই দুজন কি একই দলে? মাঝে মাঝে দল জুড়তেও হবে।', 'Union-Find', 'union-find', ['Trie', 'Stack']],
-  ['রাস্তার দৈর্ঘ্য আলাদা আলাদা, সবচেয়ে কম খরচের পথ।', 'Dijkstra', 'dijkstra', ['BFS', 'DFS']],
+  ['রাস্তার length আলাদা আলাদা, সবচেয়ে কম খরচের পথ।', 'Dijkstra', 'dijkstra', ['BFS', 'DFS']],
   ['**সব রকম** সাজানোর তালিকা দাও (n ছোট)।', 'Backtracking', 'permute', ['Greedy', 'Prefix Sum']],
   ['১, ৩, ৪ টাকার কয়েনে ৬ টাকা, সবচেয়ে কম কয়েনে।', 'Dynamic Programming', 'coin-change', ['Greedy', 'Sliding Window']],
   ['সবচেয়ে বেশি মিটিং রাখো যেন সময় না মেলে।', 'Greedy + Sort', 'erase-overlap', ['Backtracking', 'Trie']],
   ['লিস্টের মাঝের নোড, একবার হেঁটেই।', 'Fast & Slow Pointers', 'middle', ['Stack', 'Binary Search']],
-  ['গাছের প্রতি নোডের উত্তর তার দুই বাচ্চার উত্তর থেকে আসে।', 'Tree DFS', 'max-depth', ['Queue', 'Two Pointers']],
+  ['tree এর প্রতি নোডের উত্তর তার দুই child এর উত্তর থেকে আসে।', 'Tree DFS', 'max-depth', ['Queue', 'Two Pointers']],
 ];
 DS.chapters = [
   [1, 'সমস্যা কীভাবে ভাঙবো'], [2, 'Big-O: কে কত দ্রুত'], [3, 'Array ও String'], [4, 'Hash Map ও Set'],
@@ -367,4 +367,4 @@ DS.chapters = [
   [20, 'Backtracking'], [21, 'Greedy'], [22, 'Dynamic Programming 1D'], [23, 'Dynamic Programming 2D'], [24, 'Intervals'], [25, 'Bit Manipulation'], [26, 'Math'],
   [27, 'Advanced Data Structures'], [28, 'String Algorithms'], [29, 'Frontend DSA'], [30, 'কোন প্যাটার্ন? খেলা'],
 ];
-DS.parts = [['ভিত্তি', 1, 4], ['মূল প্যাটার্ন', 5, 10], ['সারি বেঁধে থাকা ডেটা', 11, 13], ['গাছ ও গ্রাফ', 14, 19], ['সমাধানের কৌশল', 20, 26], ['অ্যাডভান্সড', 27, 30]];
+DS.parts = [['ভিত্তি', 1, 4], ['মূল প্যাটার্ন', 5, 10], ['সারি বেঁধে থাকা ডেটা', 11, 13], ['tree ও গ্রাফ', 14, 19], ['সমাধানের কৌশল', 20, 26], ['অ্যাডভান্সড', 27, 30]];

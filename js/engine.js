@@ -197,7 +197,7 @@ function Calls(id, fr, o = {}) {
   const cap = Math.max(o.cap || 4, fr.length), p = [], rh = 33, w = o.w || Math.max(150, ...fr.map((s) => show(s.t ?? s).length * 9.5 + 24)), H = cap * rh + 6;
   p.push(line('b', -w / 2 - 6, H, w / 2 + 6, H, 'cup'));
   fr.forEach((f, i) => p.push(box('f' + i, 0, H - i * rh - rh / 2 - 2, w, rh - 4, f.t ?? f, f.c || (i === fr.length - 1 ? 'on' : 'dimb'), { fs: 15, r: 7 })));
-  return titled({ w: w + 20, h: H + 6, p, id }, o.label ?? 'Call stack (কাজের স্তূপ)');
+  return titled({ w: w + 20, h: H + 6, p, id }, o.label ?? 'Call stack (জমে থাকা কাজ)');
 }
 /* সময়ের দাগ: rows=[{n:'নাম',ev:[{t,s,c}]}] */
 function Time(id, rows, o) {

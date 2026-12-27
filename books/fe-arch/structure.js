@@ -2,7 +2,7 @@
 QA.add('fe-arch', 'basics', [
   { lv: 1, q: 'Frontend architecture বলতে আসলে কী বোঝায়?',
     eg: 'শহরের নকশা। কোন বাড়ির রঙ কী, সেটা নকশাকারের মাথাব্যথা না। কিন্তু **রাস্তা, ড্রেন আর বিদ্যুতের লাইন** কোথায় যাবে, সেটা আগে না ভাবলে পরে পুরো শহর খুঁড়তে হয়।',
-    a: ['Frontend architecture হলো সেই সিদ্ধান্তগুলো, যেগুলো **পরে বদলানো কঠিন** আর পুরো টিমকে প্রভাবিত করে: কোড কীভাবে ভাগ হবে, state কোথায় থাকবে, পাতা কোথায় রেন্ডার হবে, API এর সাথে কথা কোন পথে, টিমগুলো কীভাবে একে অন্যকে না আটকে কাজ করবে।',
+    a: ['Frontend architecture হলো সেই সিদ্ধান্তগুলো, যেগুলো **পরে বদলানো কঠিন** আর যেগুলোর ফল পুরো টিমকে ভোগ করতে হয়: কোড কীভাবে ভাগ হবে, state কোথায় থাকবে, পাতা কোথায় রেন্ডার হবে, API এর সাথে কথা কোন পথে, টিমগুলো কীভাবে একে অন্যকে না আটকে কাজ করবে।',
       'বাটনের নাম বা কোন icon লাইব্রেরি, এগুলো architecture না। সহজ পরীক্ষা: “ছয় মাস পর এটা বদলাতে হলে কত ফাইলে হাত দিতে হবে?” উত্তর যত বড়, সিদ্ধান্তটা তত বেশি architecture এর।'],
     ex: ['**একই app, দুই ধরনের সিদ্ধান্ত।** “তারিখ দেখাতে কোন লাইব্রেরি?” যদি সব জায়গায় সরাসরি import করা থাকে, বদলাতে ১৪০টা ফাইল। যদি `lib/date.js` এর ভেতরে থাকে, বদলাতে একটা ফাইল।',
       'লাইব্রেরি বাছাটা ছোট সিদ্ধান্ত। **সেটাকে এক দরজার পেছনে রাখাটাই** architecture।'],
@@ -17,7 +17,7 @@ console.log(formatDate(new Date(Date.UTC(2027, 0, 5)))); // 5 Jan 2027
     follow: 'তোমার শেষ প্রজেক্টে সবচেয়ে কঠিন architecture সিদ্ধান্ত কোনটা ছিল?' },
   { lv: 2, q: 'নতুন একটা frontend প্রজেক্ট শুরু করার আগে কোন প্রশ্নগুলোর উত্তর জানতে চাইবে?',
     eg: 'বাড়ি বানানোর আগে মিস্ত্রি জিজ্ঞেস করে: **কয়জন থাকবে? পরে দোতলা হবে? বন্যা হয় এখানে?** যে মিস্ত্রি প্রথমেই টাইলসের রঙ জিজ্ঞেস করে, তাকে দিয়ে বাড়ি বানিও না।',
-    a: ['Framework বাছার আগে পরিস্থিতি বুঝতে হয়:',
+    a: ['Framework বাছার আগে এগুলো জেনে নাও:',
       '- **ইউজার**: কারা, কোন ফোনে, কেমন নেটে? অফিসের ল্যাপটপ আর গ্রামের সস্তা ফোন এক জিনিস না',
       '- **খুঁজে পাওয়া**: Google থেকে মানুষ আসবে (SEO), নাকি লগইনের পেছনে?',
       '- **ডেটা**: কত ঘন ঘন বদলায়? সবার জন্য এক, নাকি প্রত্যেকের আলাদা?',
@@ -38,7 +38,7 @@ console.log(suggest({ seo: false, perUser: true, team: 4, months: 60 }).render);
   { lv: 3, q: 'সহজ রাখা আর ভবিষ্যতের জন্য তৈরি থাকা, এই দুইয়ের মধ্যে ভারসাম্য কীভাবে রাখো?',
     eg: 'দুজনের সংসারে **বিশজনের ডাইনিং টেবিল** কিনলে ঘরে হাঁটা যায় না। আবার এমন ঘরও নিও না যেখানে কখনো একটা চেয়ারও বাড়ানো যাবে না।',
     a: ['দুই দিকেই ভুল হয়। একদিকে তিনটা পাতার app এ micro-frontend, পাঁচ স্তরের folder, plugin system। অন্যদিকে সব কোড এক ফাইলে, যেটা কেউ ছুঁতে সাহস পায় না।',
-      'আমি ভাগ করি এভাবে: যে সিদ্ধান্ত **সহজে ফেরানো যায়** সেটা দ্রুত নিই, সবচেয়ে সহজটা দিয়ে। যেটা **ফেরানো কঠিন** (URL এর গঠন, auth, ডেটার আকার, কোন framework), সেটায় সময় দিই আর লিখে রাখি।',
+      'আমি ভাগ করি এভাবে: যে সিদ্ধান্ত **সহজে ফেরানো যায়** সেটা দ্রুত নিই, সবচেয়ে সহজটা দিয়ে। যেটা **ফেরানো কঠিন** (URL কেমন হবে, auth, ডেটা দেখতে কেমন, কোন framework), সেটায় সময় দিই আর লিখে রাখি।',
       'ভবিষ্যতের feature আগে বানিয়ে রাখি না, শুধু **পরে যোগ করার জায়গাটা** খোলা রাখি।'],
     code: `// বেশি আগে ভাবা: একটাই পেমেন্ট উপায়, তবু plugin system
 registry.register('payment', new PaymentPluginFactory().withStrategy(new CardStrategy()));
@@ -84,7 +84,7 @@ QA.add('fe-arch', 'structure', [
     eg: 'রান্নাঘরে সব ঢাকনা এক আলমারিতে, সব হাঁড়ি আরেকটায়। চা বানাতে **পাঁচটা আলমারি** খুলতে হয়। তার চেয়ে “চায়ের তাক” বানাও: কেটলি, পাতা, চিনি, কাপ একসাথে।',
     a: ['**Type ধরে** (`components/`, `hooks/`, `utils/`): ছোট app এ ঠিক আছে। বড় হলে `components/` এ ২০০ ফাইল, আর একটা feature বদলাতে পাঁচ ফোল্ডারে ছোটাছুটি।',
       '**Feature ধরে** (`features/cart/`, `features/search/`): যেগুলো একসাথে বদলায় সেগুলো একসাথে থাকে। নতুন লোক ফোল্ডারের নাম দেখেই বোঝে app টা কী করে। একটা feature বাদ দিতে একটা ফোল্ডার মুছলেই চলে।',
-      'সত্যিকারের ভাগাভাগি করা জিনিস (Button, formatDate) আলাদা `shared/` এ।'],
+      'যেগুলো সত্যিই সবাই ব্যবহার করে (Button, formatDate) সেগুলো আলাদা `shared/` এ।'],
     code: `# আগে: "ছাড়ের নিয়ম বদলাও" মানে চার জায়গায় খোঁজা
 src/components/CartItem.jsx   src/hooks/useCart.js
 src/utils/discount.js         src/api/cartApi.js
@@ -130,7 +130,7 @@ export default [{
   { lv: 2, q: 'Dependency এর দিক কেন একমুখী হওয়া উচিত? Circular import হলে কী হয়?',
     eg: 'বাড়ির ভিত্তি **ছাদের উপর ভর দেয় না**। ছাদ দেয়ালের উপর, দেয়াল ভিত্তির উপর। আর “তুমি আগে বলো, না তুমি আগে বলো” চললে কেউই কথা শুরু করতে পারে না, এটাই circular import।',
     a: ['সাধারণ নিয়ম: `app` চেনে `features` কে, `features` চেনে `shared` কে, উল্টোটা কখনো না। তাহলে `shared/Button` বদলাতে গিয়ে cart এর কথা ভাবতে হয় না, আর Button অন্য প্রজেক্টেও নেওয়া যায়।',
-      'Circular import এ দুই ফাইল একে অন্যের অপেক্ষায় থাকে। একটা পুরো তৈরি হওয়ার আগেই অন্যটা ওকে ব্যবহার করতে চায়, ফলে কোনো কোনো ক্রমে `undefined` বা `Cannot access before initialization`। খুঁজে পাওয়া কঠিন, কারণ import এর ক্রম বদলালে ভুলটা উধাও হয়।'],
+      'Circular import এ দুই ফাইল একে অন্যের অপেক্ষায় থাকে। একটা পুরো তৈরি হওয়ার আগেই অন্যটা ওকে ব্যবহার করতে চায়, তাই কখনো কখনো `undefined` বা `Cannot access before initialization`। খুঁজে পাওয়া কঠিন, কারণ import এর ক্রম বদলালে ভুলটা উধাও হয়।'],
     flow: 'app > features > shared',
     code: `// কে কাকে import করে, আর কোনটা নিয়ম ভাঙে
 const imports = {
@@ -221,9 +221,9 @@ const Page2 = () => <><SearchBox /><HeavyChart /></>;   // টাইপ কর�
     pts: ['ভালো নাম দিতে পারছ না? হয়তো ভাঙার জায়গাটা ভুল'] },
   { lv: 2, q: 'Logic আর UI আলাদা রাখবে কেন, আর এখন কীভাবে রাখে?',
     eg: 'পুতুলনাচে **সুতা যে টানে** আর পুতুল আলাদা। একই নাচ অন্য পুতুলেও হয়, আর পুতুল ছাড়াও সুতা টানার চর্চা করা যায়।',
-    a: ['আগে বলতো container / presentational component। এখন একই ধারণা, তবে **custom hook** আর সাধারণ function দিয়ে:',
+    a: ['আগে বলতো container / presentational component। এখনও idea টা একই, তবে **custom hook** আর সাধারণ function দিয়ে:',
       '- **নিয়ম** (কত ছাড়, ফর্ম ঠিক আছে কি না): সাধারণ JavaScript function, React লাগে না',
-      '- **চলাচল** (fetch, state, timer): custom hook',
+      '- **কাজ চালানো** (fetch, state, timer): custom hook',
       '- **চেহারা**: component, শুধু prop পেয়ে আঁকে',
       'লাভ: নিয়মটা মিলিসেকেন্ডে টেস্ট হয়, আর চেহারা বদলালে নিয়মে হাত পড়ে না।'],
     code: `// discount.js : React এর নামও জানে না
@@ -237,11 +237,11 @@ console.log(cartTotal([{ price: 50, qty: 1 }], { type: 'flat', value: 80 })); //
 
 /* useCart.js   : const { data: items } = useQuery(...); return { items, total: cartTotal(items, coupon) };
    CartView.jsx : ({ items, total }) => <ul>…</ul>   শুধু আঁকে */`,
-    pts: ['নিয়ম: function। চলাচল: hook। চেহারা: component'],
+    pts: ['নিয়ম: function। কাজ চালানো: hook। চেহারা: component'],
     follow: 'Custom hook আর সাধারণ function এর পার্থক্য কী?' },
   { lv: 2, q: 'একটা component এ ১৫টা boolean prop জমে গেছে। কীভাবে ঠিক করবে?',
     eg: 'রিমোটে ৬০টা বোতাম, আর কেউ জানে না **তিনটা একসাথে চাপলে** কী হয়। তার চেয়ে লেগোর টুকরো দাও, যার যেমন দরকার জুড়ে নিক।',
-    a: ['`isLarge`, `hasIcon`, `isLoading`, `noBorder`… ৫টা boolean মানেই ৩২টা সম্ভাব্য চেহারা, যার বেশিরভাগ কেউ কখনো টেস্ট করেনি, আর কিছু একেবারে অসম্ভব (`isPrimary` আর `isDanger` একসাথে)।',
+    a: ['`isLarge`, `hasIcon`, `isLoading`, `noBorder`… ৫টা boolean মানেই ৩২ রকম চেহারা হতে পারে, যার বেশিরভাগ কেউ কখনো টেস্ট করেনি, আর কিছু একেবারে অসম্ভব (`isPrimary` আর `isDanger` একসাথে)।',
       '- যেগুলো একে অন্যের বিকল্প, সেগুলো **একটা prop** এ: `variant="danger"`',
       '- যেগুলো ভেতরের জিনিস, সেগুলো **children বা compound component** এ',
       '- যেগুলো আসলে আলাদা জিনিস, সেগুলো **আলাদা component**'],
@@ -260,7 +260,7 @@ console.log(cartTotal([{ price: 50, qty: 1 }], { type: 'flat', value: 80 })); //
     pts: ['“আরেকটা boolean দাও” শুনলেই থামো, আগে জিজ্ঞেস করো এটা কি আসলে একটা variant?'] },
   { lv: 2, q: 'Headless component কী? কখন নেবে?',
     eg: 'গাড়ির **ইঞ্জিন আর চ্যাসিস** কিনলে, বডি বানালে নিজের মতো। চলার কঠিন অংশটা পরীক্ষিত, চেহারাটা পুরো তোমার।',
-    a: ['Headless component আচরণ দেয় (কিবোর্ডে চলা, focus, ARIA, খোলা-বন্ধ), কিন্তু **কোনো স্টাইল দেয় না**। যেমন Radix, React Aria, Headless UI, TanStack Table। shadcn/ui এমন জিনিসের উপরেই স্টাইল বসিয়ে কোডটা তোমার প্রজেক্টে কপি করে দেয়।',
+    a: ['Headless component কঠিন কাজগুলো করে দেয় (কিবোর্ডে চলা, focus, ARIA, খোলা-বন্ধ), কিন্তু **কোনো স্টাইল দেয় না**। যেমন Radix, React Aria, Headless UI, TanStack Table। shadcn/ui এমন জিনিসের উপরেই স্টাইল বসিয়ে কোডটা তোমার প্রজেক্টে কপি করে দেয়।',
       'নিজের ডিজাইন থাকলে headless ভালো, কারণ তৈরি স্টাইল ভাঙতে যুদ্ধ করতে হয় না। দ্রুত একটা admin panel চাইলে MUI বা Ant Design এর মতো তৈরি চেহারাই ভালো। Dropdown, dialog, combobox পুরো নিজে বানিও না, accessibility ঠিক করতে সপ্তাহ লেগে যায়।'],
     code: `// headless এর মূল বুদ্ধি: আচরণ আর state দেয়, HTML তোমার
 const createMenu = (items) => {
@@ -282,13 +282,13 @@ m.key('ArrowDown');
 console.log(m.get().active); // কপি
 m.key('Escape');
 console.log(m.get().open); // false`,
-    pts: ['কঠিন আচরণ ধার করো, চেহারা নিজের রাখো'] },
+    pts: ['কঠিন কাজটা ধার করো, চেহারা নিজের রাখো'] },
   { lv: 2, q: 'Design token কী, আর architecture এ এর জায়গা কোথায়?',
     eg: 'রঙের দোকানে “আকাশি ৪২” বললে সব মিস্ত্রি একই রঙ আনে। কিন্তু নকশায় লেখো “**দরজার রঙ**”, নম্বর না। তাহলে দরজা সবুজ করতে এক লাইন বদলালেই চলে।',
-    a: ['Token হলো ডিজাইনের সিদ্ধান্তের নাম: রঙ, ফাঁক, অক্ষরের মাপ। দুই স্তরে রাখো:',
-      '- **মূল মান**: `--blue-600: #2563eb`',
-      '- **মানে ধরে নাম**: `--color-action: var(--blue-600)`',
-      'Component শুধু দ্বিতীয় স্তরটা চেনে। তাই dark mode, নতুন ব্র্যান্ড বা আরেক কাস্টমারের theme শুধু মান বদলে হয়, component এ হাত পড়ে না। Figma, web আর mobile একই token ফাইল থেকে নিতে পারে।'],
+    a: ['Token হলো ডিজাইনের সিদ্ধান্তের নাম: রঙ, ফাঁক, অক্ষরের মাপ। দুই ধাপে রাখো:',
+      '- **আসল রঙ**: `--blue-600: #2563eb`',
+      '- **কাজ ধরে নাম**: `--color-action: var(--blue-600)`',
+      'Component শুধু দ্বিতীয় নামটা চেনে। তাই dark mode, নতুন ব্র্যান্ড বা আরেক কাস্টমারের theme বানাতে শুধু value বদলালেই হয়, component এ হাত পড়ে না। Figma, web আর mobile একই token ফাইল থেকে নিতে পারে।'],
     code: `/* ১. মূল মান: কেউ সরাসরি ব্যবহার করবে না */
 :root { --blue-600: #2563eb; --blue-300: #93c5fd; --gray-900: #111827; --white: #ffffff; }
 
@@ -315,7 +315,7 @@ QA.add('fe-arch', 'state', [
   s.fromServer ? 'query cache'
   : s.shareable ? 'URL'
   : s.usedBy === 1 ? 'useState'
-  : s.usedBy <= 3 ? 'কাছের বাবা component'
+  : s.usedBy <= 3 ? 'কাছের parent component'
   : 'global store';
 
 console.log(whereTo({ fromServer: true })); // query cache
@@ -354,9 +354,9 @@ console.log(calls); // 2`,
     pts: ['Server state এর মালিক তুমি না, তোমার কাছে শুধু ধার নেওয়া কপি'] },
   { lv: 2, q: 'API layer কেন আলাদা রাখবে? Component এ সরাসরি fetch করলে ক্ষতি কী?',
     eg: 'বিদেশি অতিথির সাথে কথা বলতে একজন **দোভাষী** রাখো। অতিথি ভাষা বদলালে শুধু দোভাষী শিখবে। না হলে বাড়ির সবাইকে নতুন ভাষা শিখতে হবে।',
-    a: ['Component এ `fetch(\'/api/v1/usr_dtl\')` আর `data.usr_nm` লিখলে backend এর নাম আর গঠন পুরো UI তে ছড়িয়ে যায়। একটা field বদলালে ৪০ ফাইল।',
-      'API layer তিনটা কাজ করে: **কথা বলা** (base URL, token, error), **যাচাই** (আসলেই এই আকার এসেছে?), আর **অনুবাদ** (backend এর আকার থেকে UI এর আকার)।'],
-    flow: 'Backend > API layer (যাচাই + অনুবাদ) > hook > component',
+    a: ['Component এ `fetch(\'/api/v1/usr_dtl\')` আর `data.usr_nm` লিখলে backend এর দেওয়া নাম পুরো UI তে ছড়িয়ে যায়। একটা field বদলালে ৪০টা ফাইলে হাত দিতে হয়।',
+      'API layer তিনটা কাজ করে: **কথা বলা** (base URL, token, error), **check করা** (যা আসার কথা তা-ই এসেছে?), আর **অনুবাদ** (backend এর ডেটাকে UI এর মতো করে সাজানো)।'],
+    flow: 'Backend > API layer (validate + অনুবাদ) > hook > component',
     code: `const toUser = (raw) => {                       // একমাত্র জায়গা যেটা backend এর নাম চেনে
   if (typeof raw?.usr_id !== 'number') throw new Error('user এর আকার ঠিক নেই');
   return { id: raw.usr_id, name: raw.usr_nm?.trim() || 'নাম নেই', joined: new Date(raw.crt_dt * 1000), isActive: raw.sts === 'A' };
@@ -370,11 +370,11 @@ console.log(user.joined.toISOString().slice(0, 10)); // 2027-01-01
 
 try { toUser({ id: 7 }); } catch (e) { console.log(e.message); } // user এর আকার ঠিক নেই`,
     pts: ['Backend এর নাম যেন এক ফাইলের বাইরে না যায়',
-      'সীমানায় যাচাই করলে ভুলটা উৎসেই ধরা পড়ে, তিন component পরে না'],
+      'ডেটা ঢোকার সময়ই check করলে ভুলটা ওখানেই ধরা পড়ে, তিন component পরে না'],
     follow: 'OpenAPI বা GraphQL থেকে type নিজে থেকে বানালে কি এই layer লাগবে?' },
   { lv: 3, q: 'BFF (Backend for Frontend) কী? কখন বানাবে?',
     eg: 'দাওয়াতে ভাত এক দোকানে, মাংস আরেকটায়, মিষ্টি তৃতীয়টায়। প্রতি অতিথিকে তিন দোকানে না পাঠিয়ে **একজন ওয়েটার** সব এনে এক প্লেটে সাজিয়ে দেয়।',
-    a: ['BFF হলো frontend টিমের নিজের একটা পাতলা সার্ভার (Next.js route handler, Node), যেটা কয়েকটা backend service কে ডেকে **ঠিক এই পর্দার জন্য** ডেটা সাজিয়ে দেয়।',
+    a: ['BFF হলো frontend টিমের নিজের একটা পাতলা সার্ভার (Next.js route handler, Node), যেটা কয়েকটা backend service থেকে ডেটা এনে **ঠিক এই স্ক্রিনের জন্য** ডেটা সাজিয়ে দেয়।',
       '**ভালো যখন**: এক পাতায় ৫টা service, mobile আর web এর চাহিদা আলাদা, token ব্রাউজারে রাখতে চাও না, বা backend ধীরে বদলায়।',
       '**দরকার নেই যখন**: একটাই backend আর সেটা তোমাদের কথা শোনে। তখন BFF মানে শুধু আরেকটা জিনিস deploy আর পাহারা দেওয়া। আর ব্যবসার নিয়ম (ছাড় কত) BFF এ রেখো না, ওটা backend এর।'],
     flow: 'Browser > BFF > Orders | Users | Reviews',
@@ -398,8 +398,8 @@ console.log(await productPage()); // { title: 'বই', price: 100, inStock: tru
     pts: ['BFF এর মালিক frontend টিম, আর ওতে সাজানো থাকে, ব্যবসার নিয়ম না'] },
   { lv: 3, link: 'fe-reducer', q: 'জটিল UI flow এ (checkout, upload) অনেকগুলো boolean এর বদলে state machine কেন?',
     eg: 'ট্রাফিক বাতি একসাথে **লাল আর সবুজ** হতে পারে না, কারণ ওটা তিনটা সুইচ না, একটাই অবস্থা। তিনটা আলাদা সুইচ দিলে একদিন কেউ দুটো জ্বালাবেই।',
-    a: ['`isLoading`, `isError`, `isSuccess` তিনটা boolean মানে ৮টা সম্ভাবনা, যার ৪টা অর্থহীন (loading আর error একসাথে)। বাগগুলো ঠিক ওখানেই জন্মায়।',
-      'একটা `status` রাখো, আর কোন অবস্থা থেকে কোথায় যাওয়া যায় সেটা লিখে রাখো। তাহলে টাকা কাটার সময় দ্বিতীয়বার “Pay” চাপা এমনিতেই কিছু করবে না। খুব জটিল হলে XState, নইলে `useReducer` ই যথেষ্ট।'],
+    a: ['`isLoading`, `isError`, `isSuccess` তিনটা boolean মানে ৮টা সম্ভাবনা, যার ৪টার কোনো মানেই হয় না (loading আর error একসাথে)। বাগগুলো ঠিক ওখান থেকেই আসে।',
+      'একটা `status` রাখো, আর কোন state থেকে কোথায় যাওয়া যায় সেটা লিখে রাখো। তাহলে টাকা কাটার সময় দ্বিতীয়বার “Pay” চাপা এমনিতেই কিছু করবে না। খুব জটিল হলে XState, নইলে `useReducer` ই যথেষ্ট।'],
     code: `const flow = {
   idle: { SUBMIT: 'paying' },
   paying: { OK: 'done', FAIL: 'failed' },     // এখানে SUBMIT নেই, তাই দুইবার টাকা কাটবে না
@@ -413,7 +413,7 @@ s = next(s, 'SUBMIT'); console.log(s); // paying
 s = next(s, 'SUBMIT'); console.log(s); // paying
 s = next(s, 'FAIL'); console.log(s); // failed
 s = next(s, 'RETRY'); s = next(s, 'OK'); console.log(s); // done`,
-    pts: ['অসম্ভব অবস্থা যেন লেখাই না যায়'] },
+    pts: ['যে state হওয়ার কথা না, সেটা যেন লেখাই না যায়'] },
 ]);
 QA.add('fe-arch', 'rendering', [
   { lv: 2, link: 'fe-render-modes', q: 'একই app এর আলাদা পাতায় আলাদা rendering কৌশল কীভাবে বাছবে?',
@@ -444,7 +444,7 @@ for (const [url, p] of Object.entries(pages)) console.log(url, pick(p));
   { lv: 3, q: 'Server Component আর Client Component এর সীমানা কোথায় টানবে?',
     eg: 'নাটকের বেশিরভাগ সাজ **আগে থেকেই মঞ্চে বসানো**। শুধু যে পুতুল নড়বে তার গায়ে সুতা লাগে। পুরো মঞ্চে সুতা বাঁধলে টানতেই হাত ব্যথা।',
     a: ['Server Component এর JavaScript ব্রাউজারে যায় না। তাই নিয়ম: সব server এ রাখো, আর **যেটুকু ছোঁয়া যায়** (click, টাইপ, state) শুধু সেটুকু client।',
-      'সাধারণ ভুল: পাতার একদম উপরে `\'use client\'` দেওয়া, তাতে নিচের import করা সব ব্রাউজারে চলে যায়। সীমানাটা গাছের **পাতার দিকে** ঠেলে দাও।',
+      'সাধারণ ভুল: পাতার একদম উপরে `\'use client\'` দেওয়া, তাতে নিচের import করা সব ব্রাউজারে চলে যায়। এই লাইনটা component tree এর যত **নিচের দিকে** পারো নামিয়ে দাও।',
       'Client এর ভেতরে server এর জিনিস দেখাতে চাইলে import না করে `children` হিসেবে দাও। আর সীমানা পেরিয়ে যা যায় সেটা ব্রাউজারে দেখা যায়, তাই পুরো user object পাঠিও না।'],
     code: `// page.jsx : server, JavaScript পাঠায় না
 export default async function ProductPage({ params }) {
@@ -465,8 +465,8 @@ export function AddToCart({ id, price }) { /* useState, onClick */ }`,
     pts: ['`\'use client\'` যত নিচে, ব্রাউজারে JavaScript তত কম'] },
   { lv: 2, q: 'Islands architecture কী? Astro এর মতো টুল কী আলাদা করে?',
     eg: 'শান্ত পুকুরে কয়েকটা **ছোট দ্বীপ**, শুধু দ্বীপেই আলো জ্বলে। পুরো পুকুরে বাতি লাগানোর দরকার নেই।',
-    a: ['বেশিরভাগ content পাতা (ব্লগ, docs, marketing) আসলে স্থির HTML, মাঝে দু-একটা জীবন্ত অংশ (search, carousel)। Islands এ পুরো পাতা HTML হিসেবে যায়, আর শুধু ওই অংশগুলোর JavaScript যায়, তাও দরকার হলে (দেখা গেলে)।',
-      'SPA তে উল্টো: পুরো পাতার JavaScript এসে সবকিছু আবার জীবন্ত করে (hydration)। তাই content সাইটে islands, আর যেখানে প্রায় সবই নড়ে (editor, dashboard) সেখানে SPA ভালো।'],
+    a: ['বেশিরভাগ content পাতা (ব্লগ, docs, marketing) আসলে সাধারণ HTML, মাঝে দু-একটা interactive অংশ (search, carousel)। Islands এ পুরো পাতা HTML হিসেবে যায়, আর শুধু ওই অংশগুলোর JavaScript যায়, তাও দরকার হলে (দেখা গেলে)।',
+      'SPA তে উল্টো: পুরো পাতার JavaScript এসে সবকিছু আবার চালু করে (hydration)। তাই content সাইটে islands, আর যেখানে প্রায় সবই নড়ে (editor, dashboard) সেখানে SPA ভালো।'],
     code: `<!-- সাধারণ HTML, JavaScript শূন্য -->
 <article><h1>চা বানানোর নিয়ম</h1><p>প্রথমে পানি…</p></article>
 
@@ -500,5 +500,5 @@ export function AddToCart({ id, price }) { /* useState, onClick */ }`,
 
 # URL বদলাতেই হলে পুরনোটা ফেলে দিও না
 # next.config.js:  redirects: [{ source: '/item/:id', destination: '/products/:id', permanent: true }]`,
-    pts: ['URL একটা প্রতিশ্রুতি, বদলালে redirect দাও'] },
+    pts: ['URL মানে মানুষকে দেওয়া কথা, বদলালে redirect দাও'] },
 ]);

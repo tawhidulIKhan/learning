@@ -119,7 +119,7 @@ D('unique-paths', { ch: 23, t: 'Grid পথ: কতভাবে যাওয়�
   } });
 
 D('lcs', { ch: 23, t: 'LCS: দুই শব্দের মিল', fn: 'longestCommonSubsequence', big: ['O(m·n)', 'O(m·n)'], lc: 'longest-common-subsequence',
-  story: '🧬 একই লেখার দুইটা সংস্করণ, কোন অংশটুকু দুটোতেই একই ক্রমে আছে? “abcde” আর “ace” এর মিল “ace”: অক্ষরগুলো পাশাপাশি না হলেও চলে, ক্রম ঠিক থাকলেই হয়। একটা ছক বানাও, প্রতিটা ঘর একটা ছোট প্রশ্ন: দুই শব্দের **এই পর্যন্ত** অংশে মিল কত?',
+  story: '🧬 একই লেখার দুইটা version, কোন অংশটুকু দুটোতেই একই ক্রমে আছে? “abcde” আর “ace” এর মিল “ace”: অক্ষরগুলো পাশাপাশি না হলেও চলে, ক্রম ঠিক থাকলেই হয়। একটা ছক বানাও, প্রতিটা ঘর একটা ছোট প্রশ্ন: দুই শব্দের **এই পর্যন্ত** অংশে মিল কত?',
   tip: 'শেষ দুই অক্ষর মিললে দুটোকেই নাও: কোণার ঘর + ১। না মিললে একটাকে ছাড়তে হবে, কোনটা ছাড়লে ভালো তা দেখতে উপর আর বামের বড়টা নাও। `git diff` যে বলে দেয় কোন লাইন বদলেছে, তার মূল বুদ্ধি এটাই।',
   code: `function longestCommonSubsequence(a, b) {
   const dp = Array.from({ length: a.length + 1 },
@@ -141,7 +141,7 @@ D('lcs', { ch: 23, t: 'LCS: দুই শব্দের মিল', fn: 'longes
       T.s(y ? 'y' : 'n', y ? `“${a[i - 1]}” = “${b[j - 1]}” মিলেছে! কোণার ${dp[i - 1][j - 1]} + ১ = **${v}**` : `“${a[i - 1]}” ≠ “${b[j - 1]}”। উপর ${dp[i - 1][j]}, বাম ${dp[i][j - 1]}, বড়টা **${v}**।`);
     }
     i = a.length; j = b.length; path.add('-'); while (i && j) if (a[i - 1] === b[j - 1]) { path.add(i + ',' + j); w = a[i - 1] + w; i--; j--; } else if (dp[i - 1][j] >= dp[i][j - 1]) i--; else j--;
-    i = a.length; j = b.length; T.s('r', `মিল **“${w}”**, দৈর্ঘ্য ${bn(dp[i][j])}। সবুজ ঘরগুলোতে অক্ষর মিলেছিল।`); return dp[i][j];
+    i = a.length; j = b.length; T.s('r', `মিল **“${w}”**, length ${bn(dp[i][j])}। সবুজ ঘরগুলোতে অক্ষর মিলেছিল।`); return dp[i][j];
   } });
 
 D('edit-distance', { ch: 23, t: 'Edit Distance: কয়টা বদলে এক শব্দ আরেকটা', fn: 'minDistance', big: ['O(m·n)', 'O(m·n)'], lc: 'edit-distance',
@@ -205,7 +205,7 @@ D('lps-interval', { ch: 23, t: 'Interval DP: লুকানো palindrome', fn:
     const n = s.length, dp = Array.from({ length: n }, () => Array(n).fill(0)); let L = n - 1, R = n - 1, y;
     T.show(() => ({ L, R }), () => [Arr('s', [...s], { win: [L, R], p: { L, R }, c: { [L]: 'on', [R]: 'on' } }), Grid('g', dp.map((r, a) => r.map((v, b) => b < a ? '' : v || '')), { cell: 42, ch: [...s], rh: [...s], c: (r, c) => r === L && c === R ? 'on' : c < r ? 'dim' : y === true && r === L + 1 && c === R - 1 ? 'ok' : y === false && ((r === L + 1 && c === R) || (r === L && c === R - 1)) ? 'a' : '' })]);
     for (L = n - 1; L >= 0; L--) {
-      dp[L][L] = 1; R = L; y = undefined; T.s('a', `একা “${s[L]}” নিজেই palindrome, দৈর্ঘ্য ১।`);
+      dp[L][L] = 1; R = L; y = undefined; T.s('a', `একা “${s[L]}” নিজেই palindrome, length ১।`);
       for (R = L + 1; R < n; R++) { y = s[L] === s[R]; dp[L][R] = y ? dp[L + 1][R - 1] + 2 : Math.max(dp[L + 1][R], dp[L][R - 1]); T.s(y ? 'y' : 'n', y ? `দুই মাথা “${s[L]}” মিলেছে: ভেতরের ${dp[L + 1][R - 1]} + ২ = **${dp[L][R]}**` : `“${s[L]}” ≠ “${s[R]}”। এক মাথা ফেলে যেটা বড়: **${dp[L][R]}**`); }
     }
     L = 0; R = n - 1; y = undefined; T.s('r', `উত্তর ${bn(dp[0][n - 1])}।`); return dp[0][n - 1];

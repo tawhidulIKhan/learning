@@ -39,7 +39,7 @@ function readInput(d, k, text) {
   const def = d.in[k]; text = text.trim();
   if (typeof def === 'string') { if (!text) throw `${k} খালি রাখা যাবে না।`; const mx = d.max ?? 12; if (text.length > mx && !d.opts?.[k]) throw `${k} সর্বোচ্চ ${bn(mx)} অক্ষর।`; return text; }
   let v; try { v = JSON.parse(Array.isArray(def) && !text.startsWith('[') ? `[${text}]` : text); } catch { throw `${k} ঠিকমতো লেখা হয়নি। উদাহরণ: ${toText(def)}`; }
-  const num = (x) => { if (!Number.isInteger(x) || Math.abs(x) > 9999) throw `${k}: পূর্ণসংখ্যা দাও (−৯৯৯৯ থেকে ৯৯৯৯)।`; };
+  const num = (x) => { if (!Number.isInteger(x) || Math.abs(x) > 9999) throw `${k}: দশমিক ছাড়া সংখ্যা দাও (−৯৯৯৯ থেকে ৯৯৯৯)।`; };
   if (typeof def === 'boolean') { if (typeof v !== 'boolean') throw `${k}: true বা false দাও।`; return v; }
   if (typeof def === 'number') { num(v); return v; }
   if (isFree(d, k)) return v;
@@ -153,11 +153,11 @@ function landing(scrollAll) {
 
 /* ---------- প্লেয়ার ---------- */
 const NEED = {
-  list: '<p class="need"><code>toList([...])</code> অ্যারে থেকে linked list বানায়। প্রতি নোডে <code>v</code> = মান, <code>next</code> = পরের জন।</p>',
+  list: '<p class="need"><code>toList([...])</code> অ্যারে থেকে linked list বানায়। প্রতি নোডে <code>v</code> = value, <code>next</code> = পরের জন।</p>',
   clock: '<p class="need"><code>now()</code> = এখন কত সময়। <code>at(ms, fn)</code> = ঠিক ওই সময়ে ইউজার কিছু করলো। ঘড়িটা এখানে দ্রুত চলে।</p>',
   heap: '<p class="need"><code>Heap</code> এর ভেতরে কী হয়: <a href="#/heap-push">push</a>, <a href="#/heap-pop">pop</a></p>',
   node: '<p class="need"><code>ListNode(val, next)</code> মানে একটা মান আর পরের জনের ঠিকানা।</p>',
-  tree: '<p class="need"><code>TreeNode(val, left, right)</code> মানে একটা মান আর দুই বাচ্চা।</p>',
+  tree: '<p class="need"><code>TreeNode(val, left, right)</code> মানে একটা মান আর দুইটা child।</p>',
 };
 /* শুধু অপশন থাকলে ছবির উপরেই বোতাম */
 const optBar = (d) => `<form class="inp opt">${Object.entries(d.opts).map(([k, os]) => os.length > 4 ? `<label class="os"><span>${k}</span><select name="${k}">${os.map((o) => `<option ${o === d.in[k] ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>` : `<fieldset><legend>${k}</legend>${os.map((o) => `<label class="seg"><input type="radio" name="${k}" value="${esc(o)}" ${o === d.in[k] ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</fieldset>`).join('')}</form>`;
@@ -237,7 +237,7 @@ function demo(d, base = d, opt = {}) {
 }
 
 /* ---------- debounce / throttle: হাতে-কলমে ---------- */
-const livePad = (d) => `<h2 style="margin-top:14px">হাতে পরীক্ষা করো</h2><button type="button" class="pad" id="pad"><span>এখানে মাউস বা আঙুল ঘোরাও, অথবা দ্রুত চাপো<br>(wait = ৫০০ms)</span></button><p>ডাক: <b id="nc">০</b></p><div class="track" id="tc"></div><p style="margin-top:8px">${d.live} এর পর fn চললো: <b id="nf">০</b></p><div class="track f" id="tf"></div>`;
+const livePad = (d) => `<h2 style="margin-top:14px">হাতে পরীক্ষা করো</h2><button type="button" class="pad" id="pad"><span>এখানে মাউস বা আঙুল ঘোরাও, অথবা দ্রুত চাপো<br>(wait = ৫০০ms)</span></button><p>call হলো: <b id="nc">০</b></p><div class="track" id="tc"></div><p style="margin-top:8px">${d.live} এর পর fn চললো: <b id="nf">০</b></p><div class="track f" id="tf"></div>`;
 function wireLive(d) {
   let a = 0, b = 0, t0 = 0; const tick = (el) => { const x = ((performance.now() - t0) / 6000) * 100; const m = document.createElement('i'); m.style.left = x + '%'; el.append(m); };
   const fn = () => { $('#nf').textContent = bn(++b); tick($('#tf')); }, W = 500; let t = null, last = -Infinity;

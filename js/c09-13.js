@@ -202,7 +202,7 @@ D('reverse-list', { ch: 11, t: 'Linked List উল্টানো', fn: 'reverse
 
 D('merge-lists', { ch: 11, t: 'দুই লিস্ট জোড়া: dummy নোড', fn: 'mergeTwoLists', pre: 'node', big: ['O(n+m)', 'O(1)'], lc: 'merge-two-sorted-lists', call: (f, i, H) => H.toArray(f(H.fromArray(i.a), H.fromArray(i.b))),
   story: '🧵 ছোট থেকে বড় সাজানো দুইটা পুঁতির মালা মিলিয়ে একটা মালা গাঁথবে। প্রতিবার দুই মালার সামনের ছোট পুঁতিটা নাও। ঝামেলা শুধু একদম শুরুতে: নতুন মালা তো খালি, প্রথম পুঁতিটা কার পেছনে লাগাবে? তাই আগে একটা **নকল পুঁতি (dummy)** গেঁথে নাও। এখন সবারই একজন “আগের জন” আছে।',
-  tip: '“মাথা যদি খালি হয়” ধরনের আলাদা if লিখতে লিখতে বিরক্ত হলে dummy নোড বসাও। সব নোডের জন্য একই নিয়ম চলে, শেষে `dummy.next` ফেরত দিলেই আসল মালা। Linked list এর বেশিরভাগ প্রশ্নে এই কৌশল বাগ কমায়।',
+  tip: '“মাথা যদি খালি হয়” ধরনের আলাদা if লিখতে লিখতে বিরক্ত হলে dummy নোড বসাও। সব নোডের জন্য একই নিয়ম চলে, শেষে `dummy.next` return করলেই আসল মালা। Linked list এর বেশিরভাগ প্রশ্নে এই কৌশল বাগ কমায়।',
   code: `function mergeTwoLists(a, b) {
   const dummy = new ListNode(0); //@d
   let t = dummy;
@@ -226,7 +226,7 @@ D('merge-lists', { ch: 11, t: 'দুই লিস্ট জোড়া: dummy 
 
 D('middle', { ch: 11, t: 'খরগোশ আর কচ্ছপ: মাঝের নোড', fn: 'middleNode', big: ['O(n)', 'O(1)'], lc: 'middle-of-the-linked-list', call: (f, i, H) => f(H.fromArray(i.list))?.val ?? null,
   story: '🐢🐇 অচেনা একটা রাস্তার ঠিক মাঝখানটা চাই, কিন্তু রাস্তা কত লম্বা জানো না। আগে পুরোটা মেপে আবার অর্ধেক হাঁটা যায়, তবে আরও মজার উপায় আছে: কচ্ছপ আর খরগোশকে একসাথে ছাড়ো, খরগোশ **দ্বিগুণ গতিতে**। খরগোশ যখন শেষ মাথায়, কচ্ছপ তখন ঠিক মাঝখানে।',
-  tip: 'slow এক ধাপ, fast দুই ধাপ। দৈর্ঘ্য না গুনে এক হাঁটাতেই মাঝখান। Linked list এ পেছনে ফেরা যায় না বলে এই কৌশলটা এত দামি। তালিকাকে দুই ভাগ করা বা palindrome যাচাইয়ের প্রথম ধাপও এটা।',
+  tip: 'slow এক ধাপ, fast দুই ধাপ। length না গুনে এক হাঁটাতেই মাঝখান। Linked list এ পেছনে ফেরা যায় না বলে এই কৌশলটা এত দামি। তালিকাকে দুই ভাগ করা বা palindrome যাচাইয়ের প্রথম ধাপও এটা।',
   code: `function middleNode(head) {
   let slow = head, fast = head; //@a
   while (fast && fast.next) { //@q
@@ -240,7 +240,7 @@ D('middle', { ch: 11, t: 'খরগোশ আর কচ্ছপ: মাঝে�
     T.s('a', 'দুজনেই শুরুতে।'); while (f < N.length && f + 1 < N.length) { s++; f += 2; T.s('m', `🐢 এক ঘর → ${N[s].v}, 🐇 দুই ঘর → ${N[f]?.v ?? 'শেষ পার'}`); } T.s('q', '🐇 আর এগোতে পারবে না।'); e = true; T.s('r', `মাঝের নোড **${N[s].v}**! 🎉`); return N[s].v;
   } });
 
-D('has-cycle', { ch: 11, t: 'লিস্টে চক্কর আছে কি না', fn: 'hasCycle', big: ['O(n)', 'O(1)'], lc: 'linked-list-cycle', call: (f, i, H) => { const n = i.list.map((v) => ({ val: v, next: null })); n.forEach((x, q) => x.next = n[q + 1] || null); if (i.back >= 0 && n.length) n.at(-1).next = n[i.back]; return f(n[0] || null); },
+D('has-cycle', { ch: 11, t: 'লিস্টে cycle আছে কি না', fn: 'hasCycle', big: ['O(n)', 'O(1)'], lc: 'linked-list-cycle', call: (f, i, H) => { const n = i.list.map((v) => ({ val: v, next: null })); n.forEach((x, q) => x.next = n[q + 1] || null); if (i.back >= 0 && n.length) n.at(-1).next = n[i.back]; return f(n[0] || null); },
   story: '🏟️ রাতে অচেনা রাস্তায় দুই বন্ধু দৌড়াচ্ছে, একজন দ্বিগুণ জোরে। রাস্তা সোজা হলে দ্রুতজন একসময় শেষ মাথায় পৌঁছে যাবে, আর দেখা হবে না। কিন্তু রাস্তাটা যদি কোথাও **গোল হয়ে ঘুরে আসে**, দ্রুতজন ঘুরে এসে একসময় ধীরজনকে পেছন থেকে ধরবেই। দেখা হওয়া মানেই রাস্তায় চক্কর আছে।',
   tip: 'চক্করে ঢোকার পর দুজনের ফাঁক প্রতি ধাপে ঠিক ১ করে কমে, তাই টপকে যাওয়ার উপায় নেই, দেখা হবেই। Set এ সব নোড লিখেও ধরা যেত, কিন্তু এভাবে বাড়তি জায়গা লাগে না। (ইনপুটের back = শেষের নোড কোন ঘরে ফিরে যায়, −1 মানে কোথাও ফেরে না।)',
   code: `function hasCycle(head) {
@@ -269,7 +269,7 @@ D('remove-nth', { ch: 11, t: 'শেষ থেকে n নম্বর মোছ
   }
   s.next = s.next.next; //@x
   return dummy.next; //@r
-}`, in: { list: [1, 2, 3, 4, 5], n: 2 }, max: 8, min: 1, fix: (i) => (i.n < 1 || i.n > i.list.length) && 'n ১ থেকে দৈর্ঘ্যের মধ্যে দাও।',
+}`, in: { list: [1, 2, 3, 4, 5], n: 2 }, max: 8, min: 1, fix: (i) => (i.n < 1 || i.n > i.list.length) && 'n ১ থেকে length এর মধ্যে দাও।',
   go(T, { list, n }) {
     const N = [{ k: 'd', v: 'D', next: list.length ? 'n0' : null, col: 0 }, ...lnodes(list, 'n', 0, 1)]; let f = 0, s = 0, x; const K = (i) => N[i]?.k ?? null; T.show(() => ({ n }), () => [List('l', N, { p: { s: K(s), f: K(f) }, c: (k) => k === x ? 'no' : k === 'd' ? 'ghost' : k === K(s) ? 'a' : k === K(f) ? 'on' : '' })]); T.s('a', 'সামনে নকল নোড D রাখলাম। প্রথমটা মুছতে হলেও ঝামেলা হবে না।');
     for (let i = 0; i <= n; i++) { f++; T.s('g', `f একা এগোচ্ছে: ${bn(i + 1)} ধাপ।`); } while (f < N.length) { f++; s++; T.s('m', 'দূরত্ব একই রেখে দুজন একসাথে এগোলো।'); } x = K(s + 1); T.s('x', `f শেষ। s এর পরের **${N[s + 1].v}** কেই মুছতে হবে।`); N[s].next = N[s + 1].next; N[s + 1].next = null; N[s + 1].hide = true; T.s('x', `${N[s].v === 'D' ? 'D' : N[s].v} এখন ওকে টপকে পরের জনকে ধরলো।`); N.splice(s + 1, 1); T.s('r', 'মোছা শেষ! 🎉'); return N.slice(1).map((q) => q.v);
@@ -277,7 +277,7 @@ D('remove-nth', { ch: 11, t: 'শেষ থেকে n নম্বর মোছ
 
 D('valid-paren', { ch: 12, t: 'ব্র্যাকেট মেলানো', fn: 'isValid', big: ['O(n)', 'O(n)'], lc: 'valid-parentheses',
   story: '🍽️ হোটেলে ধোয়া প্লেটের স্তূপ: যেটা **সবশেষে** রাখা হয়েছে, সেটাই **সবার আগে** উঠবে। ব্র্যাকেটও এই নিয়ম মানে। `([` লিখলে আগে `]` দিয়ে বন্ধ করতে হবে, তারপর `)`। সংখ্যা সমান হলেই চলে না: `([)]` তে সব জোড়া আছে, তবু ভুল। তাই গোনা যথেষ্ট না, স্তূপ লাগবে।',
-  tip: 'খোলা ব্র্যাকেট পেলে স্তূপে রাখো। বন্ধ পেলে উপরেরটার সাথে মেলাও, না মিললে সেখানেই ভুল। শেষে স্তূপ খালি কি না দেখতে ভুলো না, কিছু পড়ে থাকলে মানে কেউ বন্ধই হয়নি। তোমার কোড editor ব্র্যাকেটের ভুল এভাবেই ধরে।',
+  tip: 'খোলা ব্র্যাকেট পেলে stack এ রাখো। বন্ধ পেলে উপরেরটার সাথে মেলাও, না মিললে সেখানেই ভুল। শেষে stack খালি কি না দেখতে ভুলো না, কিছু পড়ে থাকলে মানে কেউ বন্ধই হয়নি। তোমার কোড editor ব্র্যাকেটের ভুল এভাবেই ধরে।',
   code: `function isValid(s) {
   const pair = { ")": "(", "]": "[", "}": "{" };
   const st = []; //@a
@@ -289,13 +289,13 @@ D('valid-paren', { ch: 12, t: 'ব্র্যাকেট মেলানো', 
   return st.length === 0; //@r
 }`, in: { s: '({[]})' }, max: 14, fix: (i) => !/^[()[\]{}]*$/.test(i.s) && 'শুধু ব্র্যাকেট দাও: ( ) [ ] { }',
   go(T, { s }) {
-    const pair = { ')': '(', ']': '[', '}': '{' }, st = []; let i = -1, c = {}; T.show(() => ({ c: s[i] }), () => [Row(Arr('a', [...s], { c: (q) => c[q] || (q < i ? 'dim' : ''), p: { i } }), Stk('s', st, { label: 'stack' }))]); T.s('a', 'স্তূপ খালি।');
-    for (i = 0; i < s.length; i++) { const q = s[i]; if (q in pair) { const t = st.at(-1), ok = t === pair[q]; c = { [i]: ok ? 'ok' : 'no' }; T.ask(`“${q}” এলো। উপরে আছে “${t ?? 'কিছু না'}”। মিলবে?`, ['মিলবে', 'মিলবে না'], ok ? 0 : 1); st.pop(); T.s('c', ok ? `“${q}” এর জোড়া “${t}” উপরেই ছিল। মিলে গেলো, তুলে ফেললাম।` : `“${q}” এর জোড়া উপরে নেই। **ভুল!**`); if (!ok) return false; } else { st.push(q); c = { [i]: 'on' }; T.s('p', `“${q}” খুললো, স্তূপে রাখলাম।`); } }
-    T.s('r', st.length ? 'স্তূপে এখনো খোলা ব্র্যাকেট আছে, তাই **ভুল**।' : 'স্তূপ খালি, সব মিলেছে! 🎉'); return !st.length;
+    const pair = { ')': '(', ']': '[', '}': '{' }, st = []; let i = -1, c = {}; T.show(() => ({ c: s[i] }), () => [Row(Arr('a', [...s], { c: (q) => c[q] || (q < i ? 'dim' : ''), p: { i } }), Stk('s', st, { label: 'stack' }))]); T.s('a', 'stack খালি।');
+    for (i = 0; i < s.length; i++) { const q = s[i]; if (q in pair) { const t = st.at(-1), ok = t === pair[q]; c = { [i]: ok ? 'ok' : 'no' }; T.ask(`“${q}” এলো। উপরে আছে “${t ?? 'কিছু না'}”। মিলবে?`, ['মিলবে', 'মিলবে না'], ok ? 0 : 1); st.pop(); T.s('c', ok ? `“${q}” এর জোড়া “${t}” উপরেই ছিল। মিলে গেলো, তুলে ফেললাম।` : `“${q}” এর জোড়া উপরে নেই। **ভুল!**`); if (!ok) return false; } else { st.push(q); c = { [i]: 'on' }; T.s('p', `“${q}” খুললো, stack এ রাখলাম।`); } }
+    T.s('r', st.length ? 'stack এ এখনো খোলা ব্র্যাকেট আছে, তাই **ভুল**।' : 'stack খালি, সব মিলেছে! 🎉'); return !st.length;
   } });
 
 D('rpn', { ch: 12, t: 'উল্টো অঙ্ক (RPN)', fn: 'evalRPN', big: ['O(n)', 'O(n)'], lc: 'evaluate-reverse-polish-notation',
-  story: '🧮 `(2+1)×3` লিখতে ব্র্যাকেট লাগে, নইলে কোনটা আগে করবে বোঝা যায় না। অথচ `2 1 + 3 *` এভাবে লিখলে ব্র্যাকেটের দরকারই নেই! নিয়ম: সংখ্যা পেলে স্তূপে রাখো, চিহ্ন পেলে উপরের **দুইটা** তুলে হিসাব করো, ফলটা আবার স্তূপে। পুরনো ক্যালকুলেটর এভাবেই চলতো।',
+  story: '🧮 `(2+1)×3` লিখতে ব্র্যাকেট লাগে, নইলে কোনটা আগে করবে বোঝা যায় না। অথচ `2 1 + 3 *` এভাবে লিখলে ব্র্যাকেটের দরকারই নেই! নিয়ম: সংখ্যা পেলে stack এ রাখো, চিহ্ন পেলে উপরের **দুইটা** তুলে হিসাব করো, ফলটা আবার stack এ। পুরনো ক্যালকুলেটর এভাবেই চলতো।',
   tip: 'চিহ্ন পেলে প্রথমে যেটা ওঠে সেটা **ডানের** সংখ্যা (b), পরেরটা **বামের** (a)। যোগ আর গুণে উল্টো হলেও চলে, কিন্তু 5 − 2 আর 2 − 5 এক না। তাই বিয়োগ আর ভাগে এই ক্রমটা গুলিয়ে ফেললেই উত্তর ভুল।',
   code: `function evalRPN(tokens) {
   const st = [];
@@ -313,7 +313,7 @@ D('rpn', { ch: 12, t: 'উল্টো অঙ্ক (RPN)', fn: 'evalRPN', big: 
 }`, in: { tokens: ['2', '1', '+', '3', '*'] }, max: 12, fix: (i) => { let n = 0; for (const t of i.tokens) { if ('+-*/'.includes(t)) { if (n < 2) return 'চিহ্নের আগে দুইটা সংখ্যা লাগবে।'; n--; } else if (isNaN(Number(t)) || t === '') return 'শুধু সংখ্যা আর + - * / দাও।'; else n++; } return n !== 1 && 'শেষে একটাই সংখ্যা থাকতে হবে।'; },
   go(T, { tokens }) {
     const st = [], ops = { '+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b, '/': (a, b) => Math.trunc(a / b) }; let i = -1, a, b; T.show(() => ({ a, b }), () => [Row(Arr('a', tokens, { idx: false, c: (q) => q === i ? 'on' : q < i ? 'dim' : '' }), Stk('s', st, { cap: 4, label: 'stack' }))]);
-    for (i = 0; i < tokens.length; i++) { const t = tokens[i]; if (t in ops) { b = st.pop(); a = st.pop(); T.s('o', `চিহ্ন **${t}**: উপরের দুইটা তুললাম। b=${b}, a=${a}।`); st.push(ops[t](a, b)); T.s('q', `${a} ${t} ${b} = **${st.at(-1)}**, ফলটা আবার স্তূপে।`); a = b = undefined; } else { st.push(Number(t)); T.s('p', `সংখ্যা ${t}, স্তূপে রাখলাম।`); } } T.s('r', `স্তূপে একটাই আছে: **${st[0]}**। এটাই উত্তর।`); return st[0];
+    for (i = 0; i < tokens.length; i++) { const t = tokens[i]; if (t in ops) { b = st.pop(); a = st.pop(); T.s('o', `চিহ্ন **${t}**: উপরের দুইটা তুললাম। b=${b}, a=${a}।`); st.push(ops[t](a, b)); T.s('q', `${a} ${t} ${b} = **${st.at(-1)}**, ফলটা আবার stack এ।`); a = b = undefined; } else { st.push(Number(t)); T.s('p', `সংখ্যা ${t}, stack এ রাখলাম।`); } } T.s('r', `stack এ একটাই আছে: **${st[0]}**। এটাই উত্তর।`); return st[0];
   } });
 
 D('min-stack', { ch: 12, t: 'Min Stack: সবচেয়ে ছোটটা সবসময় জানা', fn: 'runMinStack', big: ['সব O(1)', 'O(n)'], lc: 'min-stack',
@@ -336,7 +336,7 @@ function runMinStack(ops) {
     mins.push(s.st.length ? s.getMin() : null);
   }
   return mins;
-}`, in: { ops: [5, 3, 7, 2, 'pop', 'pop', 'pop'] }, max: 12, fix: (i) => { let n = 0; for (const o of i.ops) { if (o === 'pop') { if (--n < 0) return 'খালি স্তূপ থেকে তোলা যায় না।'; } else if (typeof o !== 'number') return 'সংখ্যা বা "pop" দাও।'; else n++; } },
+}`, in: { ops: [5, 3, 7, 2, 'pop', 'pop', 'pop'] }, max: 12, fix: (i) => { let n = 0; for (const o of i.ops) { if (o === 'pop') { if (--n < 0) return 'খালি stack থেকে তোলা যায় না।'; } else if (typeof o !== 'number') return 'সংখ্যা বা "pop" দাও।'; else n++; } },
   go(T, { ops }) {
     const st = [], r = []; let i; T.show(() => ({}), () => [Arr('o', ops, { idx: false, c: (q) => q === i ? 'on' : q < i ? 'dim' : '', label: 'কাজের তালিকা' }), Row(Stk('a', st.map((x) => x[0]), { label: 'মান' }), Stk('b', st.map((x) => x[1]), { label: 'স্টিকার: min', c: (q) => q === st.length - 1 ? 'ok' : 'b' }))]);
     for (i = 0; i < ops.length; i++) { const o = ops[i]; if (o === 'pop') { const x = st.pop(); T.s('o', `উপরের **${x[0]}** তুললাম, ওর স্টিকারও গেলো।`); } else { const m = st.length ? Math.min(o, st.at(-1)[1]) : o; st.push([o, m]); T.s('p', `**${o}** রাখলাম। স্টিকারে লিখলাম: এখন সবচেয়ে ছোট ${m}।`); } r.push(st.length ? st.at(-1)[1] : null); if (o === 'pop' && st.length) T.s('g', `সবচেয়ে ছোট কে? উপরের স্টিকার দেখলেই হয়: **${st.at(-1)[1]}**।`); } return r;
@@ -344,7 +344,7 @@ function runMinStack(ops) {
 
 D('daily-temps', { ch: 12, t: 'Monotonic Stack: কবে আরও গরম পড়বে?', fn: 'dailyTemperatures', big: ['O(n)', 'O(n)'], lc: 'daily-temperatures',
   story: '🌡️ প্রতিটা দিন জানতে চায়: “আমার চেয়ে গরম দিন আসতে আর কয়দিন?” উত্তর তো ভবিষ্যতে, তাই দিনগুলো **অপেক্ষার স্তূপে** বসে থাকে। হঠাৎ একটা গরম দিন এলো! তার চেয়ে ঠান্ডা যারা বসে ছিল, তারা একে একে উত্তর পেয়ে উঠে গেলো। বেশি গরম যারা, তারা বসেই রইলো।',
-  tip: 'স্তূপে নিচ থেকে উপরে তাপমাত্রা কমতে থাকে, তাই নতুন গরম দিনকে শুধু উপর থেকে মেলালেই চলে। প্রতিটা দিন একবার ঢোকে, একবার বেরোয়, তাই মোট O(n)। “আমার পরে প্রথম বড় কে?” শুনলেই এই Monotonic Stack।',
+  tip: 'stack এ নিচ থেকে উপরে তাপমাত্রা কমতে থাকে, তাই নতুন গরম দিনকে শুধু উপর থেকে মেলালেই চলে। প্রতিটা দিন একবার ঢোকে, একবার বেরোয়, তাই মোট O(n)। “আমার পরে প্রথম বড় কে?” শুনলেই এই Monotonic Stack।',
   code: `function dailyTemperatures(t) {
   const ans = new Array(t.length).fill(0);
   const st = []; // অপেক্ষায় থাকা দিনের index //@a
@@ -358,14 +358,14 @@ D('daily-temps', { ch: 12, t: 'Monotonic Stack: কবে আরও গরম �
   return ans; //@r
 }`, in: { t: [73, 74, 75, 71, 69, 72, 76, 73] }, max: 10,
   go(T, { t }) {
-    const ans = t.map(() => 0), st = []; let i = -1, j, dn = {}; T.show(() => ({ i, j }), () => [Row({ ...(() => { const a = Arr('t', t, { label: 'তাপমাত্রা', c: (q) => q === i ? 'on' : q === j ? 'ok' : st.includes(q) ? 'a' : q < i ? 'dim' : '' }), b = Arr('n', ans, { label: 'ans: কয়দিন পরে', idx: false, c: dn }); b.p.forEach((q) => { q.y += a.h + 10; if (q.y2 !== undefined) q.y2 += a.h + 10; }); return { id: 'z', w: a.w, h: a.h + b.h + 10, p: [...a.p.map((q) => ({ ...q, k: 't' + q.k })), ...b.p.map((q) => ({ ...q, k: 'n' + q.k }))] }; })() }, Stk('s', st.map((q) => t[q] + '°'), { keys: st, label: 'অপেক্ষায়', cap: 5 }))]); T.s('a', 'অপেক্ষার স্তূপ খালি।');
+    const ans = t.map(() => 0), st = []; let i = -1, j, dn = {}; T.show(() => ({ i, j }), () => [Row({ ...(() => { const a = Arr('t', t, { label: 'তাপমাত্রা', c: (q) => q === i ? 'on' : q === j ? 'ok' : st.includes(q) ? 'a' : q < i ? 'dim' : '' }), b = Arr('n', ans, { label: 'ans: কয়দিন পরে', idx: false, c: dn }); b.p.forEach((q) => { q.y += a.h + 10; if (q.y2 !== undefined) q.y2 += a.h + 10; }); return { id: 'z', w: a.w, h: a.h + b.h + 10, p: [...a.p.map((q) => ({ ...q, k: 't' + q.k })), ...b.p.map((q) => ({ ...q, k: 'n' + q.k }))] }; })() }, Stk('s', st.map((q) => t[q] + '°'), { keys: st, label: 'অপেক্ষায়', cap: 5 }))]); T.s('a', 'অপেক্ষার stack খালি।');
     for (i = 0; i < t.length; i++) { while (st.length && t[i] > t[st.at(-1)]) { j = st.pop(); ans[j] = i - j; dn[j] = 'ok'; T.s('o', `${t[i]}° > ${t[j]}°! দিন ${j} এর অপেক্ষা শেষ: **${bn(i - j)} দিন**।`); } j = undefined; st.push(i); T.s('p', `দিন ${i} (${t[i]}°) এবার নিজে অপেক্ষায় বসলো।`); }
-    i = -1; T.s('r', 'স্তূপে যারা রয়ে গেলো, তাদের আর গরম দিন আসেনি: 0।'); return ans;
+    i = -1; T.s('r', 'stack এ যারা রয়ে গেলো, তাদের আর গরম দিন আসেনি: 0।'); return ans;
   } });
 
-D('undo-redo', { ch: 12, t: 'Undo / Redo: দুই স্তূপ', fn: 'runHistory', big: ['প্রতি কাজ O(1)', 'O(n)'],
-  story: '↩️ লিখতে লিখতে ভুল হলো, Ctrl+Z চাপলে। কোন কাজটা আগে ফিরবে? সবার শেষেরটা। শেষে যা এসেছে তা আগে ফেরে, মানে এটা একটা **stack**। ফেরানো কাজটা ফেলে দেওয়া হয় না, পাশের আরেকটা স্তূপে যায়, যাতে মন বদলালে redo করা যায়।',
-  tip: 'দুইটা স্তূপ: undo আর redo, এক স্তূপ থেকে তুলে আরেকটায় রাখা। সূক্ষ্ম জায়গা: undo করার পর **নতুন কিছু লিখলে redo স্তূপ মুছে যায়**, কারণ তুমি এখন অন্য পথে হাঁটছ, পুরনো ভবিষ্যৎটা আর নেই।',
+D('undo-redo', { ch: 12, t: 'Undo / Redo: দুই stack', fn: 'runHistory', big: ['প্রতি কাজ O(1)', 'O(n)'],
+  story: '↩️ লিখতে লিখতে ভুল হলো, Ctrl+Z চাপলে। কোন কাজটা আগে ফিরবে? সবার শেষেরটা। শেষে যা এসেছে তা আগে ফেরে, মানে এটা একটা **stack**। ফেরানো কাজটা ফেলে দেওয়া হয় না, পাশের আরেকটা stack এ যায়, যাতে মন বদলালে redo করা যায়।',
+  tip: 'দুইটা stack: undo আর redo, এক stack থেকে তুলে আরেকটায় রাখা। সূক্ষ্ম জায়গা: undo করার পর **নতুন কিছু লিখলে redo stack মুছে যায়**, কারণ তুমি এখন অন্য পথে হাঁটছ, পুরনো ভবিষ্যৎটা আর নেই।',
   code: `function runHistory(ops) {
   let undoSt = [], redoSt = [];
   for (const o of ops) {
@@ -381,13 +381,13 @@ D('undo-redo', { ch: 12, t: 'Undo / Redo: দুই স্তূপ', fn: 'runHi
   return undoSt; //@e
 }`, in: { ops: ['ক', 'খ', 'গ', 'undo', 'undo', 'redo', 'ঘ'] }, max: 12,
   go(T, { ops }) {
-    let u = [], r = [], i; T.show(() => ({}), () => [Arr('o', ops, { idx: false, c: (q) => q === i ? 'on' : q < i ? 'dim' : '' }), Row(Stk('u', u, { label: 'undo স্তূপ' }), Txt('x', '📝 ' + (u.join('') || '…'), 'say', 26), Stk('r', r, { label: 'redo স্তূপ' }))]);
-    for (i = 0; i < ops.length; i++) { const o = ops[i]; if (o === 'undo') { const h = u.length; if (h) r.push(u.pop()); T.s('u', h ? `“${r.at(-1)}” ফিরিয়ে নিলাম, redo স্তূপে রাখলাম।` : 'ফেরানোর কিছু নেই।'); } else if (o === 'redo') { const h = r.length; if (h) u.push(r.pop()); T.s('r', h ? `“${u.at(-1)}” আবার করলাম।` : 'redo করার কিছু নেই।'); } else { const had = r.length; u.push(o); r = []; T.s('d', `নতুন লেখা **“${o}”**।${had ? ' redo স্তূপ মুছে গেলো!' : ''}`); } } i = -1; T.s('e', `লেখাটা এখন: ${u.join('') || 'খালি'}`); return u;
+    let u = [], r = [], i; T.show(() => ({}), () => [Arr('o', ops, { idx: false, c: (q) => q === i ? 'on' : q < i ? 'dim' : '' }), Row(Stk('u', u, { label: 'undo stack' }), Txt('x', '📝 ' + (u.join('') || '…'), 'say', 26), Stk('r', r, { label: 'redo stack' }))]);
+    for (i = 0; i < ops.length; i++) { const o = ops[i]; if (o === 'undo') { const h = u.length; if (h) r.push(u.pop()); T.s('u', h ? `“${r.at(-1)}” ফিরিয়ে নিলাম, redo stack এ রাখলাম।` : 'ফেরানোর কিছু নেই।'); } else if (o === 'redo') { const h = r.length; if (h) u.push(r.pop()); T.s('r', h ? `“${u.at(-1)}” আবার করলাম।` : 'redo করার কিছু নেই।'); } else { const had = r.length; u.push(o); r = []; T.s('d', `নতুন লেখা **“${o}”**।${had ? ' redo stack মুছে গেলো!' : ''}`); } } i = -1; T.s('e', `লেখাটা এখন: ${u.join('') || 'খালি'}`); return u;
   } });
 
-D('histogram', { ch: 12, t: 'হিস্টোগ্রামে সবচেয়ে বড় আয়তক্ষেত্র', fn: 'largestRectangleArea', big: ['O(n)', 'O(n)'], lc: 'largest-rectangle-in-histogram',
+D('histogram', { ch: 12, t: 'হিস্টোগ্রামে সবচেয়ে বড় rectangle', fn: 'largestRectangleArea', big: ['O(n)', 'O(n)'], lc: 'largest-rectangle-in-histogram',
   story: '🏙️ নানা উচ্চতার বিল্ডিং গায়ে গায়ে দাঁড়ানো। এদের গায়ে সবচেয়ে বড় আয়তাকার পোস্টার লাগাবে। প্রতিটা বিল্ডিং ভাবে: “পোস্টার আমার উচ্চতার হলে দুই পাশে কতদূর যাবে?” উঁচু প্রতিবেশী থাকলে সমস্যা নেই, কিন্তু **নিচু কেউ** এলেই পোস্টার থামে। তাই প্রত্যেকের জানা চাই: দুই পাশে প্রথম নিচু বিল্ডিং কোথায়?',
-  tip: 'স্তূপে উচ্চতা নিচ থেকে উপরে বাড়তে থাকে। নিচু একজন এলে উপরের জনের ডান সীমা জানা হয়ে গেলো (এই নতুন জন), বাম সীমা হলো স্তূপে তার ঠিক নিচের জন। তাকে তুলে এখনই মাপো। প্রতিটা বিল্ডিং একবার ঢোকে আর একবার বেরোয়: O(n)।',
+  tip: 'stack এ উচ্চতা নিচ থেকে উপরে বাড়তে থাকে। নিচু একজন এলে উপরের জনের ডান সীমা জানা হয়ে গেলো (এই নতুন জন), বাম সীমা হলো stack এ তার ঠিক নিচের জন। তাকে তুলে এখনই মাপো। প্রতিটা বিল্ডিং একবার ঢোকে আর একবার বেরোয়: O(n)।',
   code: `function largestRectangleArea(h) {
   const st = [];
   let best = 0;
@@ -401,10 +401,10 @@ D('histogram', { ch: 12, t: 'হিস্টোগ্রামে সবচে�
     st.push(i); //@p
   }
   return best; //@r
-}`, in: { h: [2, 1, 5, 6, 2, 3] }, max: 10, min: 1, fix: (i) => i.h.some((x) => x < 0) && 'উচ্চতা ঋণাত্মক হয় না।',
+}`, in: { h: [2, 1, 5, 6, 2, 3] }, max: 10, min: 1, fix: (i) => i.h.some((x) => x < 0) && 'উচ্চতা negative হয় না।',
   go(T, { h }) {
     const st = []; let best = 0, i, rc, br; T.show(() => ({ i, best }), () => { const A = Arr('a', h, { bars: true, c: (q) => q === i ? 'on' : st.includes(q) ? 'a' : '', p: { i } }), R = rc || (i === undefined && br); if (R && R[2]) { const cw = clamp(660 / h.length, 25, 50), H = (R[2] / Math.max(...h, 1)) * 112; A.p.push(box('rc', ((R[0] + R[1]) / 2 - (h.length - 1) / 2) * cw, 122 - H / 2, (R[1] - R[0] + 1) * cw - 2, H, '', 'poster', { z: 1, r: 3 })); } return [Row(A, Stk('s', st.map((q) => q === h.length ? 'শেষ' : h[q]), { keys: st, label: 'stack (উচ্চতা)' }))]; });
-    for (i = 0; i <= h.length; i++) { const cur = i === h.length ? 0 : h[i]; while (st.length && cur < h[st.at(-1)]) { const H = h[st.pop()], l = st.length ? st.at(-1) + 1 : 0, a = H * (i - l); rc = [l, i - 1, H]; if (a > best) { best = a; br = rc; } T.s('o', `${cur} ছোট, তাই ${H} উচ্চতা আর ডানে যাবে না। ${H} × ${i - l} = **${a}**। রেকর্ড ${best}।`); rc = null; } st.push(i); if (i < h.length) T.s('p', `${cur} স্তূপে গেলো, এখনো জানে না কতদূর যাবে।`); }
+    for (i = 0; i <= h.length; i++) { const cur = i === h.length ? 0 : h[i]; while (st.length && cur < h[st.at(-1)]) { const H = h[st.pop()], l = st.length ? st.at(-1) + 1 : 0, a = H * (i - l); rc = [l, i - 1, H]; if (a > best) { best = a; br = rc; } T.s('o', `${cur} ছোট, তাই ${H} উচ্চতা আর ডানে যাবে না। ${H} × ${i - l} = **${a}**। রেকর্ড ${best}।`); rc = null; } st.push(i); if (i < h.length) T.s('p', `${cur} stack এ গেলো, এখনো জানে না কতদূর যাবে।`); }
     i = undefined; T.s('r', `সবচেয়ে বড় পোস্টার **${best}**।`); return best;
   } });
 
@@ -442,7 +442,7 @@ D('window-max', { ch: 13, t: 'Monotonic Deque: জানালার সবচ�
     if (i >= k - 1) out.push(nums[dq[head]]); //@w
   }
   return out; //@r
-}`, in: { nums: [1, 3, -1, -3, 5, 3, 6, 7], k: 3 }, fix: (i) => (i.k < 1 || i.k > i.nums.length) && 'k ১ থেকে দৈর্ঘ্যের মধ্যে দাও।',
+}`, in: { nums: [1, 3, -1, -3, 5, 3, 6, 7], k: 3 }, fix: (i) => (i.k < 1 || i.k > i.nums.length) && 'k ১ থেকে length এর মধ্যে দাও।',
   go(T, { nums, k }) {
     const dq = [], out = []; let i = 0; T.show(() => ({ i, k }), () => [Arr('a', nums, { win: [Math.max(0, i - k + 1), i], c: { [i]: 'on' } }), Arr('d', dq.map((q) => nums[q]), { keys: dq, label: 'deque (সামনে সেরা জন)', slots: k, il: dq.map((q) => '#' + q), c: (q) => q ? 'a' : 'ok' }), Arr('o', out, { label: 'out', idx: false, slots: nums.length - k + 1 })]);
     for (i = 0; i < nums.length; i++) { while (dq.length && nums[dq.at(-1)] <= nums[i]) { const x = nums[dq.pop()]; T.s('o', `${nums[i]} এসে গেছে, পেছনের ${x} আর কখনো সেরা হবে না। বাদ।`); } dq.push(i); T.s('p', `${nums[i]} পেছনে দাঁড়ালো।`); if (dq[0] <= i - k) { const x = nums[dq.shift()]; T.s('h', `${x} জানালার বাইরে চলে গেছে, সামনে থেকে বাদ।`); } if (i >= k - 1) { out.push(nums[dq[0]]); T.s('w', `এই জানালার সবচেয়ে বড় = সামনের জন = **${nums[dq[0]]}**`); } } i = nums.length - 1; T.s('r', `উত্তর [${out}]।`); return out;

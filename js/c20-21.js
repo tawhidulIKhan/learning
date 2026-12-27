@@ -1,5 +1,5 @@
 /* চ্যাপ্টার ২০–২১ : Backtracking, Greedy */
-const pos = (k) => (i) => i[k].some((x) => x < 0) && 'ঋণাত্মক সংখ্যা দিও না।';
+const pos = (k) => (i) => i[k].some((x) => x < 0) && 'negative সংখ্যা দিও না।';
 const uniq = (k, m) => (i) => (new Set(i[k]).size < i[k].length || i[k].length > m) && `আলাদা আলাদা, সর্বোচ্চ ${bn(m)}টা দাও।`;
 const fixIv = (k) => (i) => i[k].some((v) => v.length !== 2 || !(v[0] < v[1])) && 'প্রতিটা [শুরু, শেষ], শুরু < শেষ।';
 
@@ -70,7 +70,7 @@ D('permute', { ch: 20, t: 'Permutations: কতভাবে লাইনে দ�
     bt(root); T.s('r', `মোট ${bn(res.length)} ভাবে।`); return res;
   } });
 
-D('combination-sum', { ch: 20, t: 'Combination Sum: ডাল ছাঁটাই', fn: 'combinationSum', big: ['শাখার সংখ্যা অনুযায়ী', 'O(target)'], lc: 'combination-sum',
+D('combination-sum', { ch: 20, t: 'Combination Sum: branch ছাঁটাই', fn: 'combinationSum', big: ['শাখার সংখ্যা অনুযায়ী', 'O(target)'], lc: 'combination-sum',
   story: '🪙 ২, ৩, ৬, ৭ টাকার নোট, একই নোট যতবার খুশি নেওয়া যায়। কত রকমে ঠিক ৭ টাকা বানানো যায়? ২ + ২ নেওয়ার পর বাকি ৩ টাকা। এখন ৬ টাকার নোট দেখে লাভ আছে? না, আর ৬ না চললে ৭ ও চলবে না। নোট সাজানো থাকলে এক দেখাতেই বাকি সব ডাল **ছেঁটে** ফেলা যায়।',
   tip: 'একই নোট আবার নেওয়া যায় বলে `bt(i, …)`, একবারই নেওয়া গেলে হতো `bt(i + 1, …)`। এই একটা অক্ষরের পার্থক্যে পুরো প্রশ্ন বদলে যায়। আগে সাজিয়ে নিয়ে “এখান থেকে সব বাদ” বলতে পারাটাই ছাঁটাই, এতেই backtracking বাস্তবে দ্রুত হয়।',
   code: `function combinationSum(cands, target) {
@@ -95,13 +95,13 @@ D('combination-sum', { ch: 20, t: 'Combination Sum: ডাল ছাঁটাই
     cands.sort((a, b) => a - b); const res = [], path = [], root = { k: 'r', t: target, ch: [] }; let cur = root, id = 0;
     T.show(() => ({ path }), () => [Arr('c', cands, { idx: false, label: 'নোট' }), NTree('t', root, { bw: 40, gap: 10, round: true }), Dict('r', res.map((x) => [x]), { label: 'পাওয়া উত্তর', c: () => 'ok' })]);
     const set = (n) => { if (cur !== n && cur.c === 'on') cur.c = 'a'; cur = n; if (n.c !== 'ok') n.c = 'on'; };
-    set(root); T.s('a', `গাছের প্রতি ঘরে লেখা: আর কত টাকা **বাকি**। শুরু ${target}।`);
+    set(root); T.s('a', `tree এর প্রতি ঘরে লেখা: আর কত টাকা **বাকি**। শুরু ${target}।`);
     const bt = (st, rem, nd) => {
       if (!rem) { res.push([...path]); nd.c = 'ok'; T.s('s', `বাকি ০! **${path.join(' + ')}** 🎉`); return; }
       for (let i = st; i < cands.length; i++) {
         if (cands[i] > rem) { set(nd); T.s('x', `${cands[i]} > বাকি ${rem}। এটা আর এর পরের সব বড় নোট বাদ ✂️`); break; }
         path.push(cands[i]); const c = { k: 'x' + ++id, t: rem - cands[i], ch: [], el: '−' + cands[i] }; nd.ch.push(c); set(c);
-        T.s('p', `${cands[i]} টাকার নোট নিলাম, বাকি **${rem - cands[i]}**।`); bt(i, rem - cands[i], c); path.pop(); set(nd); T.s('o', `${cands[i]} ফেরত নিলাম।`);
+        T.s('p', `${cands[i]} টাকার নোট নিলাম, বাকি **${rem - cands[i]}**।`); bt(i, rem - cands[i], c); path.pop(); set(nd); T.s('o', `${cands[i]} তুলে নিলাম।`);
       }
     };
     bt(0, target, root); T.s('r', `মোট ${bn(res.length)} ভাবে।`); return res;
@@ -200,7 +200,7 @@ D('can-jump', { ch: 21, t: 'Jump Game: শেষ পর্যন্ত যাও
   } });
 
 D('jump-min', { ch: 21, t: 'Jump Game II: সবচেয়ে কম লাফ', fn: 'jump', big: ['O(n)', 'O(1)'], lc: 'jump-game-ii',
-  fix: (i) => { let r = 0; if (i.nums.some((x) => x < 0)) return 'ঋণাত্মক দিও না।'; for (let q = 0; q < i.nums.length; q++) { if (q > r) return 'শেষ পর্যন্ত পৌঁছানো যায় এমন ইনপুট দাও।'; r = Math.max(r, q + i.nums[q]); } },
+  fix: (i) => { let r = 0; if (i.nums.some((x) => x < 0)) return 'negative দিও না।'; for (let q = 0; q < i.nums.length; q++) { if (q > r) return 'শেষ পর্যন্ত পৌঁছানো যায় এমন ইনপুট দাও।'; r = Math.max(r, q + i.nums[q]); } },
   story: '🐸 এবার শুধু পার হলেই হবে না, সবচেয়ে **কম লাফে** পার হতে হবে। একটা একটা লাফ না ভেবে এলাকা ধরে ভাবো: ১ লাফে কোন কোন পাথরে যাওয়া যায়, সেখান থেকে ২ লাফে কোথায় কোথায়। এখনকার এলাকার শেষ মাথায় এলে তবেই একটা লাফ গোনো, আর পরের এলাকা যত দূর পারা যায় তত দূর নাও।',
   tip: 'curEnd = এই কয় লাফে সবচেয়ে দূরে যেখানে যাওয়া যায়, far = আর একটা লাফ পেলে সবচেয়ে দূরে কোথায়। curEnd এ পৌঁছালেই লাফ +১ আর curEnd হয়ে যায় far। খেয়াল করো, এটা আসলে লুকানো BFS: প্রতিটা এলাকা একটা ঢেউ।',
   code: `function jump(nums) {
@@ -258,7 +258,7 @@ D('gas-station', { ch: 21, t: 'Gas Station: কোথা থেকে শুর�
     }
   }
   return total < 0 ? -1 : start; //@r
-}`, in: { gas: [1, 2, 3, 4, 5], cost: [3, 4, 5, 1, 2] }, fix: (i) => (i.gas.length !== i.cost.length || [...i.gas, ...i.cost].some((x) => x < 0)) && 'gas আর cost সমান লম্বা, ঋণাত্মক ছাড়া।',
+}`, in: { gas: [1, 2, 3, 4, 5], cost: [3, 4, 5, 1, 2] }, fix: (i) => (i.gas.length !== i.cost.length || [...i.gas, ...i.cost].some((x) => x < 0)) && 'gas আর cost সমান লম্বা, negative ছাড়া।',
   go(T, { gas, cost }) {
     let total = 0, tank = 0, start = 0, i = -1;
     T.show(() => ({ tank, total, start }), () => [Arr('g', gas, { label: '⛽ পাম্পে গ্যাস', idx: false, c: (q) => q === i ? 'on' : q === start ? 'ok' : q < start ? 'dim' : '' }), Arr('c', cost, { label: '🛣️ পরের রাস্তায় খরচ', c: (q) => q === i ? 'no' : '', p: { start: start < gas.length ? start : null } }), Txt('t', `ট্যাংক: ${tank}`, tank < 0 ? 'badt' : 'good')]);

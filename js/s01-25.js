@@ -2,13 +2,13 @@
 Q('table', { ch: 1, t: 'টেবিল, row আর column', story: '📒 স্কুলের হাজিরা খাতার কথা ভাবো। প্রতিটা **লাইন** একজন ছাত্র (row), প্রতিটা **ঘরের নাম** একটা তথ্য (column), আর **রোল নম্বর** দিয়ে সবাইকে আলাদা চেনা যায় (primary key)। ডেটাবেস মানে এমন অনেকগুলো খাতা।', tip: 'Row = একটা জিনিস। Column = তার একটা তথ্য। Primary key = যা কখনো দুজনের এক হয় না।', say: 'Relational database এ ডেটা টেবিলে থাকে; row হলো record, column হলো attribute, primary key প্রতিটা row কে আলাদা চেনায়।',
   sql: `SELECT *
 FROM customers;`, n: { from: 'প্রতিটা লাইন একজন মানুষ। `id` হলো তার রোল নম্বর।', select: '`*` মানে “যা আছে সব”।', end: 'যেখানে তথ্য নেই সেখানে লেখা **NULL**।' } });
-Q('relation', { ch: 1, t: 'এক টেবিল থেকে আরেক টেবিলে', story: '🔗 অর্ডারের খাতায় কাস্টমারের পুরো নাম-ঠিকানা লেখা নেই, আছে শুধু তার **নম্বর**। নম্বর ধরে অন্য খাতায় গেলেই মানুষটাকে পাওয়া যায়। এই “নম্বর ধরে যাওয়া”ই সম্পর্ক।', tip: '`orders.customer_id` হলো `customers.id` এর দিকে আঙুল তোলা। একে বলে foreign key।', say: 'Foreign key এক টেবিলের column যা অন্য টেবিলের primary key কে নির্দেশ করে; এতে তথ্য একবারই লেখা থাকে।',
+Q('relation', { ch: 1, t: 'এক টেবিল থেকে আরেক টেবিলে', story: '🔗 অর্ডারের খাতায় কাস্টমারের পুরো নাম-ঠিকানা লেখা নেই, আছে শুধু তার **নম্বর**। নম্বর ধরে অন্য খাতায় গেলেই মানুষটাকে পাওয়া যায়। এই “নম্বর ধরে যাওয়া”ই সম্পর্ক।', tip: '`orders.customer_id` হলো `customers.id` এর দিকে আঙুল তোলা। একে বলে foreign key।', say: 'Foreign key এক টেবিলের এমন column, যেটা অন্য টেবিলের primary key কে দেখিয়ে দেয়। তাই একই তথ্য বারবার লিখতে হয় না।',
   sql: `SELECT name, city
 FROM customers
 WHERE id = (SELECT customer_id
             FROM orders
             WHERE id = 5);`, n: { sub: '৫ নম্বর অর্ডার কার? খাতায় লেখা শুধু তার নম্বর।', end: '৫ নম্বর অর্ডারটা **Tanvir** এর!' } });
-Q('request', { ch: 1, t: 'বাটন চাপলে ডেটা আসে কীভাবে?', concept: true, story: '🍽️ রেস্টুরেন্টে তুমি ওয়েটারকে বলো (browser → API), ওয়েটার রান্নাঘরে যায় (API → database)। তুমি **সোজা রান্নাঘরে ঢোকো না**! ওয়েটার ঠিক করে কে কী চাইতে পারে।', tip: 'Browser কখনো সরাসরি ডেটাবেসের সাথে কথা বলে না। মাঝে সবসময় backend থাকে, পাসওয়ার্ড সেখানেই।', say: 'Client → API server → DB; server যাচাই, অনুমতি ও query করে, DB credential কখনো client এ যায় না।',
+Q('request', { ch: 1, t: 'বাটন চাপলে ডেটা আসে কীভাবে?', concept: true, story: '🍽️ রেস্টুরেন্টে তুমি ওয়েটারকে বলো (browser → API), ওয়েটার রান্নাঘরে যায় (API → database)। তুমি **সোজা রান্নাঘরে ঢোকো না**! ওয়েটার ঠিক করে কে কী চাইতে পারে।', tip: 'Browser কখনো সরাসরি ডেটাবেসের সাথে কথা বলে না। মাঝে সবসময় backend থাকে, পাসওয়ার্ড সেখানেই।', say: 'Client → API server → DB; server আগে দেখে কে চাইছে, তার permission আছে কি না, তারপর query করে। DB credential কখনো client এ যায় না।',
   code: `// browser
 fetch("/api/orders") //@a
 // server (Node.js)
@@ -16,8 +16,8 @@ const userId = checkLogin(req); //@b
 db.execute("SELECT * FROM orders WHERE customer_id = ?", [userId]) //@c
 // MySQL: index দেখে ডিস্ক/মেমোরি থেকে আনে //@d
 // server → JSON → browser //@e`,
-  go(T) { let at = 0, pk = '👆 ক্লিক', ok; T.show(() => ({}), () => [Flow('f', ['📱 Browser', '🧑‍🍳 API server', '🗄️ MySQL', '💾 ডিস্ক'], at, pk, { sp: 150 }), Win('w', 260, 50, [{ k: 's', x: 14, y: 8, w: 232, h: 34, s: ok ? '🧾 ২টা অর্ডার' : '⏳ লোডিং…', c: ok ? 'ok' : 'dim' }], 'পর্দা')]); T.s('a', '“আমার অর্ডার” চাপলে।'); at = 1; pk = 'GET /orders'; T.s('b', 'সার্ভার আগে দেখে **তুমি কে**। অন্যের অর্ডার দেখতে দেবে না।'); at = 2; pk = 'SELECT …'; T.s('c', 'সার্ভার SQL এ প্রশ্ন করলো।'); at = 3; pk = 'খুঁজছে'; T.s('d', 'MySQL index দেখে ঠিক পাতাটা আনলো।'); at = 1; pk = '২টা row'; T.s('e', 'Row গুলো JSON হলো।'); at = 0; pk = 'JSON'; ok = true; T.s('e', 'পর্দায় তালিকা! পুরোটা হলো চোখের পলকে।'); } });
-Q('money-type', { ch: 4, t: 'টাকা কেন FLOAT এ রাখবে না', concept: true, in: { type: 'FLOAT' }, opts: { type: ['FLOAT', 'DECIMAL(10,2)'] }, story: '💸 ০.১ + ০.২ কত? তুমি বলবে ০.৩। কম্পিউটারের FLOAT বলে **০.৩০০০০০০০০০০০০০০০৪**! লাখ লাখ লেনদেনে এই ছোট ভুল জমে টাকা “হারিয়ে” যায়।', tip: 'টাকা → `DECIMAL(10,2)`, অথবা পয়সা হিসেবে `BIGINT`। `FLOAT` শুধু ওজন, তাপমাত্রার মতো আনুমানিক জিনিসে।', say: 'FLOAT binary approximation, তাই টাকার জন্য DECIMAL; সঠিক data type জায়গা বাঁচায় ও ভুল ঠেকায়।',
+  go(T) { let at = 0, pk = '👆 ক্লিক', ok; T.show(() => ({}), () => [Flow('f', ['📱 Browser', '🧑‍🍳 API server', '🗄️ MySQL', '💾 ডিস্ক'], at, pk, { sp: 150 }), Win('w', 260, 50, [{ k: 's', x: 14, y: 8, w: 232, h: 34, s: ok ? '🧾 ২টা অর্ডার' : '⏳ লোডিং…', c: ok ? 'ok' : 'dim' }], 'স্ক্রিন')]); T.s('a', '“আমার অর্ডার” চাপলে।'); at = 1; pk = 'GET /orders'; T.s('b', 'সার্ভার আগে দেখে **তুমি কে**। অন্যের অর্ডার দেখতে দেবে না।'); at = 2; pk = 'SELECT …'; T.s('c', 'সার্ভার SQL এ প্রশ্ন করলো।'); at = 3; pk = 'খুঁজছে'; T.s('d', 'MySQL index দেখে ঠিক পাতাটা আনলো।'); at = 1; pk = '২টা row'; T.s('e', 'Row গুলো JSON হলো।'); at = 0; pk = 'JSON'; ok = true; T.s('e', 'স্ক্রিনে তালিকা! পুরোটা হলো চোখের পলকে।'); } });
+Q('money-type', { ch: 4, t: 'টাকা কেন FLOAT এ রাখবে না', concept: true, in: { type: 'FLOAT' }, opts: { type: ['FLOAT', 'DECIMAL(10,2)'] }, story: '💸 ০.১ + ০.২ কত? তুমি বলবে ০.৩। কম্পিউটারের FLOAT বলে **০.৩০০০০০০০০০০০০০০০৪**! লাখ লাখ লেনদেনে এই ছোট ভুল জমে টাকা “হারিয়ে” যায়।', tip: 'টাকা → `DECIMAL(10,2)`, অথবা পয়সা হিসেবে `BIGINT`। `FLOAT` শুধু ওজন, তাপমাত্রার মতো আনুমানিক জিনিসে।', say: 'FLOAT binary approximation, তাই টাকার জন্য DECIMAL; ঠিক data type দিলে জায়গা কম লাগে, ভুলও কম হয়।',
   code: ({ type }) => `CREATE TABLE wallet (balance ${type}); //@a
 INSERT INTO wallet VALUES (0.1); //@b
 UPDATE wallet SET balance = balance + 0.2; //@c
@@ -33,7 +33,7 @@ Q('pick-type', { ch: 4, t: 'কোন তথ্য কোন ঘরে?', concep
   is_active  BOOLEAN //@6
 ) CHARACTER SET utf8mb4; //@7`,
   go(T) { const D0 = [['id', '1, 2, 3…', 'INT'], ['name', '"রিমি 🐱"', 'VARCHAR'], ['phone', '"01711…"', 'VARCHAR'], ['balance', '250.75', 'DECIMAL'], ['birthday', '2012-05-04', 'DATE'], ['is_active', '1 / 0', 'BOOLEAN']], M = ['গোনার নম্বর, শুধু বাড়ে: **INT**।', 'ছোট-বড় লেখা: **VARCHAR(সর্বোচ্চ)**। যতটুকু লেখা ততটুকুই জায়গা।', 'ফোন INT এ রাখলে `01711` হয়ে যায় `1711`! তাই **VARCHAR**।', 'টাকা হুবহু চাই: **DECIMAL**।', 'তারিখ লেখা হিসেবে রাখলে সাজানো আর বিয়োগ করা যায় না। তাই **DATE**।', 'হ্যাঁ/না: **BOOLEAN** (ভেতরে ১/০)।']; let n = 0; T.show(() => ({}), () => [Tbl('t', ['তথ্য', 'উদাহরণ', 'ঘরের ধরন'].map((c) => ({ c })), D0.slice(0, n).map((d, i) => ({ k: i, d })), { c: (r, i) => i === n - 1 ? 'on' : 'ok' })]); M.forEach((m, i) => { n = i + 1; T.s(String(n), m); }); T.s('7', '`utf8mb4` না দিলে বাংলার কিছু অক্ষর আর 🐱 ইমোজি **???** হয়ে যায়।'); } });
-Q('create-alter', { ch: 5, t: 'টেবিল বানানো আর বদলানো', story: '🏗️ আগে খাতার **ঘর আঁকো** (CREATE TABLE), তারপর লেখো। পরে মনে হলো আরেকটা ঘর দরকার? পুরো খাতা ফেলতে হবে না, পাশে **নতুন কলাম জুড়ে** দাও (ALTER)।', tip: 'প্রতিটা টেবিলে primary key দাও। নতুন কলামে DEFAULT দিলে পুরোনো row ও একটা মান পায়।', say: 'CREATE/ALTER/DROP হলো DDL (কাঠামো); INSERT/UPDATE/DELETE হলো DML (ডেটা)।',
+Q('create-alter', { ch: 5, t: 'টেবিল বানানো আর বদলানো', story: '🏗️ আগে খাতার **ঘর আঁকো** (CREATE TABLE), তারপর লেখো। পরে মনে হলো আরেকটা ঘর দরকার? পুরো খাতা ফেলতে হবে না, পাশে **নতুন কলাম জুড়ে** দাও (ALTER)।', tip: 'প্রতিটা টেবিলে primary key দাও। নতুন কলামে DEFAULT দিলে পুরোনো row ও একটা মান পায়।', say: 'CREATE/ALTER/DROP হলো DDL (structure); INSERT/UPDATE/DELETE হলো DML (ডেটা)।',
   sql: `CREATE TABLE todos (
   id INT PRIMARY KEY AUTO_INCREMENT,
   title VARCHAR(100) NOT NULL
@@ -57,7 +57,7 @@ Q('upsert', { ch: 6, t: 'Upsert: থাকলে বদলাও, না থা�
 VALUES (2, 1), (3, 1)
 ON DUPLICATE KEY UPDATE
   total = total + 1;`, n: { insert: 'এই পোস্টে আগে কেউ লাইক দেয়নি।' } });
-Q('select', { ch: 7, t: 'SELECT: শুধু যা দরকার', story: '🛒 বাজারের পুরো তালিকা চাই না, শুধু **নাম আর দাম** বলো। আর দামের সাথে ভ্যাট যোগ করে **নতুন একটা ঘর** বানিয়ে দাও।', tip: 'অ্যাপে `SELECT *` লিখো না। যেটা দরকার সেটাই চাও: কম ডেটা, দ্রুত পেজ।', say: 'প্রয়োজনীয় column বাছলে network কমে ও covering index কাজে লাগে; AS দিয়ে alias।',
+Q('select', { ch: 7, t: 'SELECT: শুধু যা দরকার', story: '🛒 বাজারের পুরো তালিকা চাই না, শুধু **নাম আর দাম** বলো। আর দামের সাথে ভ্যাট যোগ করে **নতুন একটা ঘর** বানিয়ে দাও।', tip: 'অ্যাপে `SELECT *` লিখো না। যেটা দরকার সেটাই চাও: কম ডেটা, দ্রুত পেজ।', say: 'যেটুকু লাগে শুধু সেই column নিলে network কমে ও covering index কাজে লাগে; AS দিয়ে alias।',
   sql: `SELECT name,
        price,
        price * 1.05 AS with_vat
@@ -77,7 +77,7 @@ Q('where', { ch: 8, t: 'WHERE: ছাঁকনি', story: '🕵️ দারো
   sql: `SELECT name, price
 FROM products
 WHERE price < 5000;` });
-Q('and-or', { ch: 8, t: 'AND আর OR: ব্র্যাকেট না দিলে বিপদ', in: { br: 'ব্র্যাকেট ছাড়া' }, opts: { br: ['ব্র্যাকেট ছাড়া', 'ব্র্যাকেটসহ'] }, concept: true, story: '🍨 “আইসক্রিম অথবা কেক, আর ঠান্ডা কিছু।” মানে কি কেকও ঠান্ডা? SQL আগে **AND** জোড়া লাগায়, তারপর OR। তাই ব্র্যাকেট না দিলে সে **অন্য মানে** বোঝে!', tip: 'AND আর OR একসাথে থাকলে **সবসময় ব্র্যাকেট**।', say: 'AND এর precedence OR এর চেয়ে বেশি; মিশ্র শর্তে parentheses দাও।',
+Q('and-or', { ch: 8, t: 'AND আর OR: ব্র্যাকেট না দিলে বিপদ', in: { br: 'ব্র্যাকেট ছাড়া' }, opts: { br: ['ব্র্যাকেট ছাড়া', 'ব্র্যাকেটসহ'] }, concept: true, story: '🍨 “আইসক্রিম অথবা কেক, আর ঠান্ডা কিছু।” মানে কি কেকও ঠান্ডা? SQL আগে **AND** জোড়া লাগায়, তারপর OR। তাই ব্র্যাকেট না দিলে সে **অন্য মানে** বোঝে!', tip: 'AND আর OR একসাথে থাকলে **সবসময় ব্র্যাকেট**।', say: 'AND এর precedence OR এর চেয়ে বেশি; দুটো একসাথে থাকলে parentheses দাও।',
   code: ({ br }) => (br === 'ব্র্যাকেটসহ' ? `SELECT name, category, stock //@L0
 FROM products //@L1
 WHERE (category = 'Phone' OR category = 'Laptop') //@L2
@@ -99,12 +99,12 @@ Q('order-by', { ch: 9, t: 'ORDER BY: কার পরে কে', story: '🏆 �
   sql: `SELECT name, category, price
 FROM products
 ORDER BY category, price DESC;`, n: { order: 'category সমান হলে তবেই দাম দেখা হয়।' } });
-Q('limit', { ch: 9, t: 'LIMIT ও OFFSET: পাতায় পাতায়', story: '📄 প্রতি পাতায় ৩টা পণ্য। ২ নম্বর পাতা মানে: প্রথম ৩টা **টপকে যাও**, তারপর ৩টা দাও।', tip: 'OFFSET = (পাতা − ১) × প্রতি পাতায় কয়টা। সাথে ORDER BY না থাকলে একই জিনিস দুই পাতায় আসতে পারে।', say: 'Pagination এ deterministic ORDER BY (শেষে id) দাও; গভীর পাতায় OFFSET ধীর।',
+Q('limit', { ch: 9, t: 'LIMIT ও OFFSET: পাতায় পাতায়', story: '📄 প্রতি পাতায় ৩টা পণ্য। ২ নম্বর পাতা মানে: প্রথম ৩টা **টপকে যাও**, তারপর ৩টা দাও।', tip: 'OFFSET = (পাতা − ১) × প্রতি পাতায় কয়টা। সাথে ORDER BY না থাকলে একই জিনিস দুই পাতায় আসতে পারে।', say: 'Pagination এ deterministic ORDER BY (শেষে id) দাও; অনেক পেছনের পাতায় OFFSET ধীর।',
   sql: `SELECT id, name, price
 FROM products
 ORDER BY price DESC, id
 LIMIT 3 OFFSET 3;` });
-Q('keyset', { ch: 9, t: 'গভীর পাতা দ্রুত: keyset', concept: true, in: { how: 'OFFSET' }, opts: { how: ['OFFSET', 'keyset'] }, story: '📚 ৯০ পাতা পড়া শেষ, আবার বই খুললে। **OFFSET**: প্রথম পাতা থেকে গুনে গুনে ৯০ পর্যন্ত যাও। **Keyset**: বুকমার্ক রাখা আছে, **সোজা সেখানে**!', tip: 'Infinite scroll এ keyset: শেষ দেখা id মনে রাখো। “৫ নম্বর পাতায় যাও” বোতাম লাগলে OFFSET।', say: 'OFFSET আগের সব row পড়ে ফেলে দেয়, O(offset); keyset index এ seek করে, সবসময় দ্রুত।',
+Q('keyset', { ch: 9, t: 'অনেক পেছনের পাতাও দ্রুত: keyset', concept: true, in: { how: 'OFFSET' }, opts: { how: ['OFFSET', 'keyset'] }, story: '📚 ৯০ পাতা পড়া শেষ, আবার বই খুললে। **OFFSET**: প্রথম পাতা থেকে গুনে গুনে ৯০ পর্যন্ত যাও। **Keyset**: বুকমার্ক রাখা আছে, **সোজা সেখানে**!', tip: 'Infinite scroll এ keyset: শেষ দেখা id মনে রাখো। “৫ নম্বর পাতায় যাও” বোতাম লাগলে OFFSET।', say: 'OFFSET আগের সব row পড়ে ফেলে দেয়, O(offset); keyset index এ seek করে, সবসময় দ্রুত।',
   code: ({ how }) => how === 'OFFSET' ? `SELECT * FROM posts
 ORDER BY id
 LIMIT 3 OFFSET 12; //@a` : `SELECT * FROM posts
@@ -148,7 +148,7 @@ Q('not-in-null', { ch: 11, t: 'NOT IN এর গোপন ফাঁদ', story: 
 FROM employees
 WHERE id NOT IN (SELECT manager_id
                  FROM employees);`, n: { sub: 'এই তালিকায় Ayesha র জন্য একটা **NULL** আছে!', end: 'একজনও না! 😱 ভেতরের query তে `WHERE manager_id IS NOT NULL` যোগ করে আবার চালাও।' } });
-Q('text-fn', { ch: 12, t: 'লেখা সাজানোর যন্ত্রপাতি', story: '✂️ ডেটা যেমন আছে পর্দায় তেমন দেখাতে হয় না। নাম বড় হাতের করো, জোড়া লাগাও, লম্বা মাপো। **আসল ডেটা বদলায় না**, শুধু দেখার রূপ।', tip: '`LENGTH` byte গোনে, `CHAR_LENGTH` অক্ষর গোনে। বাংলায় দুটো আলাদা!', say: 'CONCAT, UPPER, SUBSTRING, TRIM; বাংলা/emoji তে CHAR_LENGTH ব্যবহার করো, LENGTH byte।',
+Q('text-fn', { ch: 12, t: 'লেখা সাজানোর যন্ত্রপাতি', story: '✂️ ডেটা যেমন আছে স্ক্রিনে তেমন দেখাতে হয় না। নাম বড় হাতের করো, জোড়া লাগাও, লম্বা মাপো। **আসল ডেটা বদলায় না**, শুধু দেখার রূপ।', tip: '`LENGTH` byte গোনে, `CHAR_LENGTH` অক্ষর গোনে। বাংলায় দুটো আলাদা!', say: 'CONCAT, UPPER, SUBSTRING, TRIM; বাংলা/emoji তে CHAR_LENGTH ব্যবহার করো, LENGTH byte।',
   sql: `SELECT name,
        UPPER(LEFT(name, 3)) AS code,
        CHAR_LENGTH(name) AS letters,
@@ -173,7 +173,7 @@ Q('group-by', { ch: 13, t: 'GROUP BY: দলে দলে ভাগ', story: '�
        AVG(salary) AS avg_salary
 FROM employees
 GROUP BY dept;`, n: { group: 'এখনো সবাই আছে, শুধু পাশাপাশি বসেছে।' } });
-Q('having', { ch: 13, t: 'WHERE আর HAVING: কে আগে, কে পরে', story: '🧺 **WHERE**: ঝুড়িতে দেওয়ার **আগে** ছেঁড়া কাপড় ফেলে দাও। **HAVING**: ঝুড়ি ভরার **পরে** যে ঝুড়িতে কম কাপড় সেটাই ফেলে দাও।', tip: 'শর্তে COUNT/SUM আছে? → HAVING। নেই? → WHERE (আগে ছাঁকলে কাজ কম)।', say: 'WHERE row ছাঁকে grouping এর আগে, HAVING group ছাঁকে পরে; aggregate শুধু HAVING এ।',
+Q('having', { ch: 13, t: 'WHERE আর HAVING: কে আগে, কে পরে', story: '🧺 **WHERE**: ঝুড়িতে দেওয়ার **আগে** ছেঁড়া কাপড় ফেলে দাও। **HAVING**: ঝুড়ি ভরার **পরে** যে ঝুড়িতে কম কাপড় সেটাই ফেলে দাও।', tip: 'condition এ COUNT/SUM আছে? → HAVING। নেই? → WHERE (আগে ছাঁকলে কাজ কম)।', say: 'WHERE row ছাঁকে grouping এর আগে, HAVING group ছাঁকে পরে; aggregate শুধু HAVING এ।',
   sql: `SELECT customer_id,
        SUM(amount) AS spent
 FROM orders
@@ -181,16 +181,16 @@ WHERE status <> 'cancelled'
 GROUP BY customer_id
 HAVING SUM(amount) > 5000
 ORDER BY spent DESC;`, n: { where: 'বাতিল অর্ডার দল বানানোর **আগেই** বাদ।' } });
-Q('constraints', { ch: 14, t: 'Constraint: ডেটাবেসের দারোয়ান', in: { row: "একই ফোন" }, opts: { row: ['একই ফোন', 'নাম নেই', 'দাম ঋণাত্মক', 'ভূতুড়ে কাস্টমার'] }, concept: true, story: '💂 অ্যাপের কোডে যাচাই আছে, কিন্তু কোডে ভুল হতে পারে। ডেটাবেসের **নিজের দারোয়ান** থাকলে ভুল ডেটা কোনোভাবেই ঢুকতে পারে না।', tip: 'NOT NULL, UNIQUE, CHECK, FOREIGN KEY: চারজন দারোয়ান। শেষ ভরসা সবসময় ডেটাবেস।', say: 'Constraint ডেটার শুদ্ধতা নিশ্চিত করে, race condition এও; app validation শুধু ভালো error দেখানোর জন্য।',
-  code: ({ row }) => CONS[row].split('\n').map((l, i) => l + ' //@L' + i).join('\n'), go(T, { row }) { sqlRun(CONS[row], T, { n: { err: { 'একই ফোন': '**UNIQUE**: এই নম্বর Rahim এর। দুজনের এক হতে পারে না।', 'নাম নেই': '**NOT NULL**: নাম ছাড়া মানুষ হয় না।', 'দাম ঋণাত্মক': '**CHECK**: দাম শূন্যের কম হতে পারে না।', 'ভূতুড়ে কাস্টমার': '**FOREIGN KEY**: ৯৯ নম্বর কাস্টমার **নেই**, তার নামে অর্ডারও হবে না।' }[row] } }); } });
-const CONS = { 'একই ফোন': "INSERT INTO customers (name, phone)\nVALUES ('Sadia', '01711');", 'নাম নেই': "INSERT INTO customers (name, city)\nVALUES (NULL, 'Dhaka');", 'দাম ঋণাত্মক': "INSERT INTO products (name, price)\nVALUES ('ভুল পণ্য', -50);", 'ভূতুড়ে কাস্টমার': 'INSERT INTO orders (customer_id, amount)\nVALUES (99, 500);' };
-Q('fk-actions', { ch: 14, t: 'বাবা মুছলে বাচ্চাদের কী হবে?', in: { action: 'RESTRICT' }, opts: { action: ['RESTRICT', 'CASCADE', 'SET NULL'] }, concept: true, story: '👨‍👧 পোস্ট মুছবে, কিন্তু তার কমেন্ট আছে। **RESTRICT**: “আগে কমেন্ট সরাও!” **CASCADE**: পোস্টের সাথে কমেন্টও যায়। **SET NULL**: কমেন্ট থাকে, কিন্তু এতিম।', tip: 'পোস্ট-কমেন্ট → CASCADE। কাস্টমার-অর্ডার → RESTRICT (হিসাব হারানো যাবে না!)।', say: 'ON DELETE RESTRICT/CASCADE/SET NULL; আর্থিক ডেটায় RESTRICT, নির্ভরশীল ডেটায় CASCADE।',
+Q('constraints', { ch: 14, t: 'Constraint: ডেটাবেসের দারোয়ান', in: { row: "একই ফোন" }, opts: { row: ['একই ফোন', 'নাম নেই', 'দাম negative', 'ভূতুড়ে কাস্টমার'] }, concept: true, story: '💂 অ্যাপের কোডে validation আছে, কিন্তু কোডে ভুল হতে পারে। ডেটাবেসের **নিজের দারোয়ান** থাকলে ভুল ডেটা কোনোভাবেই ঢুকতে পারে না।', tip: 'NOT NULL, UNIQUE, CHECK, FOREIGN KEY: চারজন দারোয়ান। শেষ ভরসা সবসময় ডেটাবেস।', say: 'Constraint থাকলে ভুল ডেটা ঢুকতেই পারে না, race condition হলেও না; app validation শুধু ভালো error দেখানোর জন্য।',
+  code: ({ row }) => CONS[row].split('\n').map((l, i) => l + ' //@L' + i).join('\n'), go(T, { row }) { sqlRun(CONS[row], T, { n: { err: { 'একই ফোন': '**UNIQUE**: এই নম্বর Rahim এর। দুজনের এক হতে পারে না।', 'নাম নেই': '**NOT NULL**: নাম ছাড়া মানুষ হয় না।', 'দাম negative': '**CHECK**: দাম শূন্যের কম হতে পারে না।', 'ভূতুড়ে কাস্টমার': '**FOREIGN KEY**: ৯৯ নম্বর কাস্টমার **নেই**, তার নামে অর্ডারও হবে না।' }[row] } }); } });
+const CONS = { 'একই ফোন': "INSERT INTO customers (name, phone)\nVALUES ('Sadia', '01711');", 'নাম নেই': "INSERT INTO customers (name, city)\nVALUES (NULL, 'Dhaka');", 'দাম negative': "INSERT INTO products (name, price)\nVALUES ('ভুল পণ্য', -50);", 'ভূতুড়ে কাস্টমার': 'INSERT INTO orders (customer_id, amount)\nVALUES (99, 500);' };
+Q('fk-actions', { ch: 14, t: 'Parent row মুছলে child row এর কী হবে?', in: { action: 'RESTRICT' }, opts: { action: ['RESTRICT', 'CASCADE', 'SET NULL'] }, concept: true, story: '🧵 পোস্ট মুছবে, কিন্তু তার কমেন্ট আছে। **RESTRICT**: “আগে কমেন্ট সরাও!” **CASCADE**: পোস্টের সাথে কমেন্টও যায়। **SET NULL**: কমেন্ট থাকে, কিন্তু কোন পোস্টের ছিল সেটা আর লেখা থাকে না।', tip: 'পোস্ট-কমেন্ট → CASCADE। কাস্টমার-অর্ডার → RESTRICT (হিসাব হারানো যাবে না!)।', say: 'ON DELETE RESTRICT/CASCADE/SET NULL; টাকার হিসাবে RESTRICT, আর parent ছাড়া যার মানে নেই সেখানে CASCADE।',
   code: ({ action }) => `-- comments.post_id → posts.id
 -- ON DELETE ${action}
 DELETE FROM posts //@L0
 WHERE id = 1; //@L1`,
-  go(T, { action }) { sqlRun('DELETE FROM posts\nWHERE id = 1;', T, { db: () => ({ posts: tbl('id title', [[1, 'আমার বিড়াল'], [2, 'SQL শিখি']]), comments: tbl('id post_id body', [[1, 1, 'কী সুন্দর!'], [2, 1, 'নাম কী?'], [3, 2, 'ধন্যবাদ']], { fk: { post_id: ['posts', action] } }) }), n: { err: 'বাচ্চা row আছে বলে বাবাকে মোছা **গেলো না**।' } }); } });
-Q('relationships', { ch: 15, t: 'এক-অনেক, অনেক-অনেক', concept: true, in: { kind: 'এক-অনেক' }, opts: { kind: ['এক-অনেক', 'এক-এক', 'অনেক-অনেক'] }, story: '🏫 একজন মায়ের অনেক সন্তান: **এক-অনেক**। একজনের একটাই পাসপোর্ট: **এক-এক**। একজন ছাত্র অনেক কোর্স করে, একটা কোর্সে অনেক ছাত্র: **অনেক-অনেক**, এর জন্য মাঝে **ভর্তির খাতা** লাগে।', tip: 'এক-অনেক: foreign key থাকে “অনেক” এর দিকে। অনেক-অনেক: মাঝে তৃতীয় টেবিল।', say: '1:N এ FK many side এ; 1:1 এ FK + UNIQUE; M:N এ junction table, composite primary key।',
+  go(T, { action }) { sqlRun('DELETE FROM posts\nWHERE id = 1;', T, { db: () => ({ posts: tbl('id title', [[1, 'আমার বিড়াল'], [2, 'SQL শিখি']]), comments: tbl('id post_id body', [[1, 1, 'কী সুন্দর!'], [2, 1, 'নাম কী?'], [3, 2, 'ধন্যবাদ']], { fk: { post_id: ['posts', action] } }) }), n: { err: 'child row আছে বলে parent row মোছা **গেলো না**।' } }); } });
+Q('relationships', { ch: 15, t: 'এক-অনেক, অনেক-অনেক', concept: true, in: { kind: 'এক-অনেক' }, opts: { kind: ['এক-অনেক', 'এক-এক', 'অনেক-অনেক'] }, story: '🏫 একজন কাস্টমারের অনেক অর্ডার: **এক-অনেক**। একজনের একটাই পাসপোর্ট: **এক-এক**। একজন ছাত্র অনেক কোর্স করে, একটা কোর্সে অনেক ছাত্র: **অনেক-অনেক**, এর জন্য মাঝে **ভর্তির খাতা** লাগে।', tip: 'এক-অনেক: foreign key থাকে “অনেক” এর দিকে। অনেক-অনেক: মাঝে তৃতীয় টেবিল।', say: '1:N এ FK many side এ; 1:1 এ FK + UNIQUE; M:N এ junction table, composite primary key।',
   code: ({ kind }) => ({ 'এক-অনেক': `CREATE TABLE orders (
   id INT PRIMARY KEY, //@a
   customer_id INT REFERENCES customers(id) //@b
@@ -219,7 +219,7 @@ FROM customers AS c
 LEFT JOIN orders AS o
   ON o.customer_id = c.id
 WHERE o.id IS NULL;` });
-Q('on-vs-where', { ch: 16, t: 'শর্তটা ON এ, না WHERE এ?', in: { place: 'WHERE এ' }, opts: { place: ['WHERE এ', 'ON এ'] }, concept: true, story: '🪤 “সব কাস্টমার দেখাও, সাথে তাদের **paid** অর্ডার।” শর্তটা WHERE এ দিলে যাদের paid অর্ডার নেই তারা **হারিয়ে যায়**! LEFT JOIN আর LEFT থাকে না।', tip: 'ডান টেবিলের শর্ত → `ON` এ। বাম টেবিলের শর্ত → `WHERE` এ।', say: 'LEFT JOIN এ ডান টেবিলের filter WHERE এ দিলে NULL row বাদ গিয়ে INNER JOIN হয়ে যায়; ON এ দাও।',
+Q('on-vs-where', { ch: 16, t: 'Condition টা ON এ, না WHERE এ?', in: { place: 'WHERE এ' }, opts: { place: ['WHERE এ', 'ON এ'] }, concept: true, story: '🪤 “সব কাস্টমার দেখাও, সাথে তাদের **paid** অর্ডার।” condition টা WHERE এ দিলে যাদের paid অর্ডার নেই তারা **হারিয়ে যায়**! LEFT JOIN আর LEFT থাকে না।', tip: 'ডান টেবিলের condition → `ON` এ। বাম টেবিলের condition → `WHERE` এ।', say: 'LEFT JOIN এ ডান টেবিলের filter WHERE এ দিলে NULL row বাদ গিয়ে INNER JOIN হয়ে যায়; ON এ দাও।',
   code: ({ place }) => ONW(place).split('\n').map((l, i) => l + ' //@L' + i).join('\n'), go(T, { place }) { sqlRun(ONW(place), T, { n: { end: place === 'WHERE এ' ? 'মাত্র দুজন! বাকি কাস্টমাররা কোথায়? WHERE তাদের **NULL** দেখে ফেলে দিয়েছে। 🐛' : 'ছয়জনই আছে। যাদের paid অর্ডার নেই তাদের পাশে NULL। ✅' } }); } });
 const ONW = (p) => p === 'WHERE এ' ? `SELECT c.name, o.amount\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\nWHERE o.status = 'paid';` : `SELECT c.name, o.amount\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\n  AND o.status = 'paid';`;
 Q('join3', { ch: 16, t: 'তিন টেবিলের শিকল', story: '🧾 রসিদে লাগবে পণ্যের **নাম**। অর্ডার → অর্ডারের লাইন → পণ্য, তিন খাতা পরপর জোড়া। প্রতিবার আগের ফলের সাথে **আরেকটা** জোড়ে।', tip: 'এক JOIN, এক ON। একটা একটা করে জোড়ো আর দেখো row সংখ্যা ঠিক আছে কি না।', say: 'M:N সম্পর্ক পড়তে junction table সহ দুইটা JOIN লাগে।',
@@ -228,7 +228,7 @@ FROM orders AS o
 JOIN order_items AS i ON i.order_id = o.id
 JOIN products AS p ON p.id = i.product_id
 WHERE o.status = 'paid';` });
-Q('self-join', { ch: 16, t: 'Self join: নিজের সাথে নিজে', story: '🪞 কর্মচারী আর তার বস দুজনেই **একই খাতায়**। খাতাটা ফটোকপি করে দুই নামে ভাবো: একটায় কর্মচারী (e), আরেকটায় বস (m)।', tip: 'একই টেবিল দুইবার, তাই **দুইটা আলাদা নাম** (alias) দিতেই হবে।', say: 'Self join এ একই টেবিল দুই alias এ; hierarchy এর এক ধাপ, পুরো গাছের জন্য recursive CTE।',
+Q('self-join', { ch: 16, t: 'Self join: নিজের সাথে নিজে', story: '🪞 কর্মচারী আর তার বস দুজনেই **একই খাতায়**। খাতাটা ফটোকপি করে দুই নামে ভাবো: একটায় কর্মচারী (e), আরেকটায় বস (m)।', tip: 'একই টেবিল দুইবার, তাই **দুইটা আলাদা নাম** (alias) দিতেই হবে।', say: 'Self join এ একই টেবিল দুই alias এ; hierarchy এর এক ধাপ, পুরো tree এর জন্য recursive CTE।',
   sql: `SELECT e.name AS employee,
        m.name AS boss
 FROM employees AS e
@@ -244,7 +244,7 @@ Q('subquery', { ch: 17, t: 'Query র ভেতরে query', story: '🪆 “�
 FROM products
 WHERE price > (SELECT AVG(price)
                FROM products);` });
-Q('correlated', { ch: 17, t: 'Correlated: প্রতি row তে আলাদা প্রশ্ন', story: '🏅 “**নিজের বিভাগে** সবচেয়ে বেশি বেতন কার?” বিভাগ বদলালে উত্তরও বদলায়। তাই ভেতরের query **প্রতিটা row এর জন্য আবার** চলে।', tip: 'ভেতরের query বাইরের টেবিলের নাম (`e.dept`) ব্যবহার করলেই সেটা correlated। ছোট টেবিলে ঠিক আছে, বড় টেবিলে window function ভালো।', say: 'Correlated subquery outer row এর উপর নির্ভর করে, যৌক্তিকভাবে প্রতি row এ চলে; JOIN বা window এ বদলানো যায়।',
+Q('correlated', { ch: 17, t: 'Correlated: প্রতি row তে আলাদা প্রশ্ন', story: '🏅 “**নিজের বিভাগে** সবচেয়ে বেশি বেতন কার?” বিভাগ বদলালে উত্তরও বদলায়। তাই ভেতরের query **প্রতিটা row এর জন্য আবার** চলে।', tip: 'ভেতরের query বাইরের টেবিলের নাম (`e.dept`) ব্যবহার করলেই সেটা correlated। ছোট টেবিলে ঠিক আছে, বড় টেবিলে window function ভালো।', say: 'Correlated subquery outer row এর উপর নির্ভর করে, তাই ধরে নাও প্রতি row এ একবার চলে; JOIN বা window এ বদলানো যায়।',
   sql: `SELECT e.name, e.dept, e.salary
 FROM employees AS e
 WHERE e.salary = (SELECT MAX(x.salary)
@@ -268,7 +268,7 @@ Q('except', { ch: 18, t: 'INTERSECT ও EXCEPT', in: { op: 'EXCEPT' }, opts: { o
 SELECT id FROM products //@L0
 ${op} //@L1
 SELECT product_id FROM order_items; //@L2`, go(T, { op }) { sqlRun(`SELECT id FROM products\n${op}\nSELECT product_id FROM order_items;`, T, { n: { end: op === 'EXCEPT' ? 'এই পণ্যগুলো **একবারও বিক্রি হয়নি**। অফার দাও!' : 'এগুলো অন্তত একবার বিক্রি হয়েছে।' } }); } });
-Q('case', { ch: 19, t: 'CASE: SQL এর if-else', story: '🏷️ দাম দেখে নিজে নিজে লেবেল: ২০০০ এর নিচে “সস্তা”, ৫০ হাজারের নিচে “মাঝারি”, নইলে “দামি”। উপর থেকে দেখে, **প্রথম যেটা সত্যি** সেটাই।', tip: 'ELSE না দিলে বাকিরা NULL পায়। শর্তগুলোর **ক্রম** জরুরি!', say: 'CASE WHEN উপর থেকে প্রথম TRUE শাখা নেয়; SELECT, ORDER BY, UPDATE, aggregate সব জায়গায় চলে।',
+Q('case', { ch: 19, t: 'CASE: SQL এর if-else', story: '🏷️ দাম দেখে নিজে নিজে লেবেল: ২০০০ এর নিচে “সস্তা”, ৫০ হাজারের নিচে “মাঝারি”, নইলে “দামি”। উপর থেকে দেখে, **প্রথম যেটা সত্যি** সেটাই।', tip: 'ELSE না দিলে বাকিরা NULL পায়। কোনটা আগে লিখলে, সেটা জরুরি!', say: 'CASE WHEN উপর থেকে প্রথম যেটা TRUE সেটাই নেয়; SELECT, ORDER BY, UPDATE, aggregate সব জায়গায় চলে।',
   sql: `SELECT name, price,
        CASE
          WHEN price < 2000 THEN 'সস্তা'
@@ -297,7 +297,7 @@ Q('er', { ch: 21, t: 'ER diagram: আগে নকশা, পরে টেবি
 অর্ডার অনেক >──< অনেক পণ্য //@d
 মাঝে লাগবে: order_items (qty, unit_price) //@e`,
   go(T) { let n = 0; T.show(() => ({}), () => [Sc('er', 660, 150, [n > 0 ? [ob('c', -250, 20, 'customers', [['id 🔑'], ['name']], { w: 120 }), ob('o', -80, 20, 'orders', n > 1 ? [['id 🔑'], ['customer_id 🔗', undefined, 'on']] : [['id 🔑']], { w: 130 }), ob('p', 260, 20, 'products', [['id 🔑'], ['name']], { w: 120 })] : [bx('s', 0, 60, 420, 50, '“কাস্টমার অর্ডার দেয়, অর্ডারে পণ্য থাকে”', 'b')], n > 1 ? ar('1', -146, 82, -190, 60, 'good') : null, n === 3 ? line('mm', -14, 60, 198, 60, 'edge bad', { s: 'অনেক : অনেক ?' }) : null, n > 3 ? [ob('i', 92, 20, 'order_items', [['order_id 🔗', undefined, 'on'], ['product_id 🔗', undefined, 'on'], ['qty, unit_price']], { w: 140 }), ar('2', 22, 78, -14, 78, 'good'), ar('3', 162, 78, 200, 78, 'good')] : null])]); T.s('a', 'গল্পটা মন দিয়ে পড়ো।'); n = 1; T.s('b', 'বিশেষ্যগুলো হলো **টেবিল**।'); n = 2; T.s('c', 'একজন কাস্টমারের অনেক অর্ডার, তাই নম্বরটা **অর্ডারের** ভেতরে।'); n = 3; T.s('d', 'অর্ডার আর পণ্য: দুই দিকেই অনেক। সরাসরি জোড়া **যায় না**!'); n = 4; T.s('e', 'মাঝে নতুন টেবিল। কয়টা কিনলো, কত দামে, সেটাও এখানেই থাকে।'); } });
-Q('normalize', { ch: 22, t: 'Normalization: এক কথা এক জায়গায়', concept: true, story: '📇 প্রতিটা অর্ডারের লাইনে কাস্টমারের শহর লেখা। Rahim বাসা বদলালো: ৫০ জায়গায় কাটাকাটি, একটা ভুলে গেলে **দুই রকম শহর**! সমাধান: কথাটা **একবারই** লেখো, বাকিরা নম্বর দিয়ে দেখিয়ে দিক।', tip: '১NF: এক ঘরে এক মান। ২NF: পুরো চাবির উপর নির্ভর। ৩NF: **শুধু** চাবির উপর নির্ভর, অন্য কলামের উপর না।', say: 'Every non-key depends on the key, the whole key, and nothing but the key; update anomaly দূর হয়।',
+Q('normalize', { ch: 22, t: 'Normalization: এক কথা এক জায়গায়', concept: true, story: '📇 প্রতিটা অর্ডারের লাইনে কাস্টমারের শহর লেখা। Rahim বাসা বদলালো: ৫০ জায়গায় কাটাকাটি, একটা ভুলে গেলে **দুই রকম শহর**! সমাধান: কথাটা **একবারই** লেখো, বাকিরা নম্বর দিয়ে দেখিয়ে দিক।', tip: '১NF: এক ঘরে এক মান। ২NF: প্রতিটা তথ্য পুরো key এর কথা বলবে, আধা key এর না। ৩NF: **শুধু** key এর কথাই বলবে, অন্য কলামের না।', say: 'Every non-key depends on the key, the whole key, and nothing but the key; update anomaly দূর হয়।',
   code: `-- সব এক টেবিলে
 orders(id, customer, city, items) //@a
 -- সমস্যা: city বারবার, items এ কমা //@b
@@ -307,7 +307,7 @@ orders(id, customer_id)
 customers(id, name, city)
 -- শহর বদলাও: এক জায়গায় //@u`,
   go(T) { let s = 0; const big = [[1, 'Rahim', 'Dhaka', 'Phone, Book'], [2, 'Karim', 'Sylhet', 'Book'], [3, 'Rahim', 'Dhaka', 'Laptop']], one = [[1, 'Rahim', 'Dhaka', 'Phone'], [1, 'Rahim', 'Dhaka', 'Book'], [2, 'Karim', 'Sylhet', 'Book'], [3, 'Rahim', 'Dhaka', 'Laptop']], R0 = (a) => a.map((d, i) => ({ k: i, d })), H = (a) => a.split(' ').map((c) => ({ c })); T.show(() => ({}), () => s < 2 ? [Tbl('T', H('id customer city items'), R0(big), { cc: (r, i) => s === 1 && (i === 3 && r.k === 0 || i === 2 && r.k !== 1) ? 'no' : '' })] : s === 2 ? [Tbl('T', H('id customer city item'), R0(one), { cc: (r, i) => i === 3 ? 'ok' : i === 2 && r.k !== 2 ? 'no' : '' })] : [Row(Tbl('O', H('id customer_id'), R0([[1, 1], [2, 2], [3, 1]]), { label: 'orders', max: 180, cc: (r, i) => i ? 'a' : '' }), Tbl('I', H('order_id item'), R0([[1, 'Phone'], [1, 'Book'], [2, 'Book'], [3, 'Laptop']]), { label: 'order_items', max: 200 }), Tbl('C', H('id name city'), R0([[1, 'Rahim', s === 4 ? 'Khulna' : 'Dhaka'], [2, 'Karim', 'Sylhet']]), { label: 'customers', max: 230, cc: (r, i) => i === 2 && r.k === 0 ? (s === 4 ? 'ok' : 'on') : '' }))]); T.s('a', 'সব এক টেবিলে। দেখতে সহজ, কিন্তু…'); s = 1; T.s('b', 'লাল দেখো: “Dhaka” বারবার লেখা, আর এক ঘরে **দুইটা** জিনিস।'); s = 2; T.s('1', '**1NF**: প্রতি ঘরে একটাই মান। কিন্তু শহর এখন আরও বেশিবার!'); s = 3; T.s('3', '**3NF**: শহর নির্ভর করে কাস্টমারের উপর, অর্ডারের উপর না। তাই তাকে **নিজের টেবিলে** পাঠালাম।'); s = 4; T.s('u', 'Rahim বাসা বদলালো: **এক ঘর** বদলালেই সব ঠিক। 🎉'); } });
-Q('price-snapshot', { ch: 23, t: 'রসিদের দাম কেন আলাদা রাখি?', in: { price: 'products থেকে' }, opts: { price: ['products থেকে', 'unit_price কলাম'] }, concept: true, story: '🧾 গত মাসে ৳১০০০ এ কিনলে। আজ দাম ৳১৫০০। পুরোনো রসিদ খুললে কি ১৫০০ দেখাবে?! রসিদ হলো **তখনকার ছবি**, তাই দামটা কপি করে রাখতে হয়।', tip: 'এটা ভুল করে রিপিট না, **ইচ্ছে করে** কপি (denormalization)। ইতিহাস বদলাতে নেই।', say: 'Order line এ unit_price snapshot রাখো; historical fact ও denormalized counter ইচ্ছাকৃত redundancy।',
+Q('price-snapshot', { ch: 23, t: 'রসিদের দাম কেন আলাদা রাখি?', in: { price: 'products থেকে' }, opts: { price: ['products থেকে', 'unit_price কলাম'] }, concept: true, story: '🧾 গত মাসে ৳১০০০ এ কিনলে। আজ দাম ৳১৫০০। পুরোনো রসিদ খুললে কি ১৫০০ দেখাবে?! রসিদ হলো **তখনকার ছবি**, তাই দামটা কপি করে রাখতে হয়।', tip: 'এটা ভুল করে রিপিট না, **ইচ্ছে করে** কপি (denormalization)। ইতিহাস বদলাতে নেই।', say: 'Order line এ unit_price snapshot রাখো; historical fact ও denormalized counter ইচ্ছে করে রাখা redundancy।',
   code: ({ price }) => PSN(price).split('\n').map((l, i) => l + ' //@L' + i).join('\n'), go(T, { price }) { sqlRun(PSN(price), T, { db: () => ({ products: tbl('id name price', [[1, 'Bag', 1000]]), receipts: tbl('id product_id unit_price', [[1, 1, 1000]]) }), n: { end: price === 'products থেকে' ? 'পুরোনো রসিদে আজকের দাম! কাস্টমার রেগে যাবে। 😡' : 'রসিদ যেমন ছিল তেমনই আছে। ✅' } }); } });
 const PSN = (p) => `UPDATE products SET price = 1500\nWHERE id = 1;\nSELECT p.name, ${p === 'products থেকে' ? 'p.price' : 'r.unit_price'} AS paid\nFROM receipts r\nJOIN products p ON p.id = r.product_id;`;
 Q('cte', { ch: 24, t: 'CTE: ধাপে ধাপে নাম দিয়ে', story: '🧱 বড় অঙ্ক এক লাইনে না করে **খাতায় ধাপে ধাপে** করো: আগে প্রতি কাস্টমারের মোট, তার নাম দাও `spent`। তারপর `spent` কে সাধারণ টেবিলের মতো ব্যবহার করো।', tip: 'Subquery র ভেতরে subquery হলে CTE দিয়ে লেখো। উপর থেকে নিচে গল্পের মতো পড়া যায়।', say: 'CTE একটা statement এর জন্য named result; readability বাড়ায়, recursive হতে পারে।',
@@ -320,7 +320,7 @@ SELECT c.name, s.total
 FROM spent AS s
 JOIN customers AS c ON c.id = s.customer_id
 WHERE s.total > 20000;` });
-Q('recursive', { ch: 24, t: 'Recursive CTE: পুরো বংশতালিকা', story: '🌳 CEO থেকে শুরু। প্রতি পাকে আগের পাকের লোকদের **নিচে কারা** আছে তাদের যোগ করো। নতুন কেউ না এলে থামো। কয় ধাপ গভীর, আগে জানার দরকার নেই!', tip: 'দুই ভাগ: **শুরু** (anchor) UNION ALL **পরের ধাপ** (নিজের নাম ব্যবহার করে)।', say: 'Recursive CTE: anchor + recursive member; নতুন row না এলে থামে; org chart, category tree, comment thread।',
+Q('recursive', { ch: 24, t: 'Recursive CTE: কার নিচে কে কে, পুরোটা', story: '🌳 CEO থেকে শুরু। প্রতি পাকে আগের পাকের লোকদের **নিচে কারা** আছে তাদের যোগ করো। নতুন কেউ না এলে থামো। কয় ধাপ নিচে যেতে হবে, আগে জানার দরকার নেই!', tip: 'দুই ভাগ: **শুরু** (anchor) UNION ALL **পরের ধাপ** (নিজের নাম ব্যবহার করে)।', say: 'Recursive CTE: anchor + recursive member; নতুন row না এলে থামে; org chart, category tree, comment thread।',
   sql: `WITH RECURSIVE org AS (
   SELECT id, name, 1 AS level
   FROM employees
@@ -331,7 +331,7 @@ Q('recursive', { ch: 24, t: 'Recursive CTE: পুরো বংশতালি�
   JOIN org ON e.manager_id = org.id
 )
 SELECT name, level FROM org;` });
-Q('numbers', { ch: 24, t: 'শূন্য থেকে ক্যালেন্ডার বানানো', story: '📅 চার্টে যেদিন কোনো বিক্রি নেই সেদিনও **০** দেখাতে হবে। কিন্তু টেবিলে তো ওই দিনের row ই নেই! তাই আগে নিজেই **সব মাসের তালিকা** বানাও, তারপর LEFT JOIN।', tip: 'রিপোর্টে “ফাঁকা দিন” দেখানোর মানক কৌশল: ক্যালেন্ডার + LEFT JOIN + COALESCE।', say: 'Recursive CTE দিয়ে date/number series বানিয়ে LEFT JOIN করলে gap fill হয়।',
+Q('numbers', { ch: 24, t: 'শূন্য থেকে ক্যালেন্ডার বানানো', story: '📅 চার্টে যেদিন কোনো বিক্রি নেই সেদিনও **০** দেখাতে হবে। কিন্তু টেবিলে তো ওই দিনের row ই নেই! তাই আগে নিজেই **সব মাসের তালিকা** বানাও, তারপর LEFT JOIN।', tip: 'রিপোর্টে “ফাঁকা দিন” দেখানোর চেনা কৌশল: ক্যালেন্ডার + LEFT JOIN + COALESCE।', say: 'Recursive CTE দিয়ে date/number series বানিয়ে LEFT JOIN করলে gap fill হয়।',
   sql: `WITH RECURSIVE months AS (
   SELECT 7 AS m
   UNION ALL

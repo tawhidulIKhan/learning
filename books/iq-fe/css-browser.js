@@ -3,12 +3,12 @@ QA.add('iq-fe', 'css', [
   { lv: 1, link: 'fe-specificity', q: 'CSS specificity কীভাবে হিসাব হয়? Cascade layer (`@layer`) কী বদলেছে?',
     eg: 'অলিম্পিকের পদক তালিকা: ১০০টা রুপা (class) নিয়েও একটা সোনার (id) কাছে হার। `@layer` হলো **আলাদা টুর্নামেন্ট**: পরের টুর্নামেন্টের যে কেউ আগেরটার চ্যাম্পিয়নকেও হারায়।',
     a: ['Specificity তিন ঘরের সংখ্যা: (id, class/attribute/pseudo-class, element)। বড়টা জেতে, সমান হলে পরে লেখাটা। `!important` সবার উপরে।',
-      '`@layer` এখন specificity এর আগেও একটা স্তর যোগ করেছে: পরে ঘোষণা করা layer জেতে, ভেতরের selector যত শক্তিশালীই হোক। তাই reset, library, component আর utility আলাদা layer এ রাখলে specificity এর যুদ্ধ আর হয় না।'],
+      '`@layer` এখন specificity এর আগেও আরেকটা ধাপ এনেছে: যে layer পরে লেখা সে-ই জেতে, আগেরটার selector যত জোরালোই হোক। তাই reset, library, component আর utility আলাদা layer এ রাখলে specificity এর যুদ্ধ আর হয় না।'],
     code: '@layer reset, base, components, utilities;\n@layer utilities { .mt-0 { margin-top: 0; } }' },
   { lv: 1, link: 'fe-grid-fill', q: 'Flexbox আর Grid এর পার্থক্য কী? কখন কোনটা?',
     eg: 'Flexbox হলো মালার পুঁতি: এক সুতায় সাজানো। Grid হলো দাবার ছক: **আগে ঘর**, তারপর গুটি। দুটো মিলিয়েও চলে: পাতাটা Grid, ভেতরের menu Flex।',
     a: ['Flexbox এক দিকে সাজায় (সারি বা কলাম), ভেতরের জিনিসের মাপ দেখে জায়গা ভাগ করে। Navbar, বাটনের সারি, এক লাইনের জিনিসে ভালো।',
-      'Grid দুই দিকে একসাথে সাজায়, layout আগে ঠিক করে তারপর জিনিস বসায়। পুরো পাতার layout, card এর গ্রিড, dashboard এ ভালো।',
+      'Grid দুই দিকে একসাথে সাজায়, আগে ঘরগুলো ঠিক করে, তারপর জিনিস বসায়। পুরো পাতার layout, card এর গ্রিড, dashboard এ ভালো।',
       'সহজ নিয়ম: content থেকে layout হলে Flex, layout থেকে content হলে Grid।'],
     code: `.navbar {              /* এক সারি: Flex */
   display: flex;
@@ -29,7 +29,7 @@ QA.add('iq-fe', 'css', [
   .card { display: grid; grid-template-columns: 120px 1fr; }
 }` },
   { lv: 2, q: '`:has()` selector কেন এত গুরুত্বপূর্ণ?',
-    eg: 'এতদিন CSS এ বাবা বাচ্চাকে বলতে পারতো “এমন সাজো”। `:has()` এ প্রথমবার বাবা বলতে পারে: “আমার **ভেতরে কে আছে** দেখে আমি সাজবো”।',
+    eg: 'এতদিন CSS এ parent এর উপর ভরসা করে child কে সাজানো যেত, উল্টোটা যেত না। `:has()` এ প্রথমবার parent বলতে পারে: “আমার **ভেতরে কে আছে** দেখে আমি সাজবো”।',
     a: ['এটা “parent selector”: ভেতরে কী আছে দেখে বাইরের element কে style দেওয়া যায়। আগে এর জন্য JavaScript লাগতো।'],
     code: `/* ছবি থাকলে card অন্যরকম */
 .card:has(img) { padding: 0; }
@@ -38,7 +38,7 @@ form:has(:user-invalid) { border-color: red; }` },
   { lv: 2, q: 'CSS এ এখন আর কী কী নতুন জিনিস আছে যা আগে JS লাগতো?',
     eg: 'একসময় tooltip, মেনু আর animation এর জন্য একেকটা লাইব্রেরি নামাতে হতো। এখন ব্রাউজারেই **তৈরি** আছে। যে কোড লেখোনি, তাতে bug ও নেই।',
     a: ['- **Nesting**: SCSS এর মতো ভেতরে ভেতরে লেখা, এখন সরাসরি CSS এ',
-      '- **View Transitions**: পাতা বা অবস্থা বদলানোর সময় মসৃণ animation, অন্য পাতায় গেলেও (`@view-transition`)',
+      '- **View Transitions**: পাতা বা state বদলানোর সময় সুন্দর animation, অন্য পাতায় গেলেও (`@view-transition`)',
       '- **Anchor positioning**: tooltip বা dropdown কে একটা element এর পাশে আটকে রাখা',
       '- **Popover API**: `popover` attribute দিলেই উপরে ভাসা মেনু, বাইরে click এ বন্ধ, Esc এ বন্ধ',
       '- **Scroll-driven animation**: scroll এর সাথে animation',
@@ -60,7 +60,7 @@ form:has(:user-invalid) { border-color: red; }` },
 /* এখন একই .a ঠিক 200px, ভেতরের জায়গা 150px */` },
   { lv: 2, link: 'fe-stacking', q: 'z-index কাজ করছে না কেন? Stacking context কী?',
     eg: 'টিলার নিচের বাড়ির ছাদে উঠেও তুমি টিলার উপরের বাড়ির নিচেই। ৯৯৯৯ তলা উঠলেও হিসাবটা **নিজের বাড়ির ভেতরের**।',
-    a: ['z-index শুধু একই stacking context এর ভেতরে তুলনা হয়। মা element যদি নতুন context বানায়, ভেতরের z-index: 9999 ও মায়ের বাইরের কোনো জিনিসের উপরে যেতে পারবে না।',
+    a: ['z-index শুধু একই stacking context এর ভেতরে তুলনা হয়। Parent element যদি নতুন context বানায়, ভেতরে z-index: 9999 দিলেও সে parent এর বাইরের জিনিসের উপরে উঠতে পারবে না।',
       'নতুন context বানায়: `position` সহ z-index, `opacity < 1`, `transform`, `filter`, `isolation: isolate`, `will-change` ইত্যাদি।',
       'Modal আর tooltip এর জন্য এখন `<dialog>` আর popover ভালো, ওরা top layer এ যায়, z-index এর ঝামেলাই নেই।'],
     code: `.card { transform: translateY(-2px); }     /* চুপচাপ নতুন বাড়ি (context) বানালো */
@@ -87,7 +87,7 @@ form:has(:user-invalid) { border-color: red; }` },
   { lv: 2, link: 'fe-tw-dynamic', q: 'Tailwind এর সুবিধা-অসুবিধা কী? v4 এ কী বদলেছে?',
     eg: 'সেলাই করা জামা না কিনে **লেগো** দিয়ে জামা বানানো: ছোট ছোট তৈরি টুকরা জুড়ে দাও। দ্রুত, আর সবার জামা একই মাপে মেলে। তবে টুকরার গাদাটা দেখতে একটু ভিড় লাগে।',
     a: ['সুবিধা: নাম ভাবতে হয় না, style আর markup একসাথে, ব্যবহার না হওয়া CSS বাদ যায়, design token মেনে চলা সহজ। অসুবিধা: HTML ভারী দেখায়, আর ক্লাসের নাম জোড়া লাগিয়ে বানালে (`bg-${color}-500`) কাজ করে না।',
-      'v4 এ config এখন CSS এ (`@theme`), JS ফাইল লাগে না। Engine নতুন করে লেখা, অনেক দ্রুত। আধুনিক CSS (cascade layer, container query) এর উপর দাঁড়ানো।'],
+      'v4 এ config এখন CSS এ (`@theme`), JS ফাইল লাগে না। Engine নতুন করে লেখা, অনেক দ্রুত। আধুনিক CSS (cascade layer, container query) দিয়েই বানানো।'],
     code: `// ভুল: Tailwind কোড চালায় না, শুধু পড়ে। এই নাম সে খুঁজে পায় না
 <p className={\`bg-\${color}-500\`} />
 
@@ -108,11 +108,11 @@ import { style } from '@vanilla-extract/css';
 export const button = style({ color: 'var(--brand)', padding: 8 });` },
   { lv: 1, link: 'fe-position', q: '`position` এর মানগুলোর পার্থক্য কী?',
     eg: '**relative**: বেঞ্চে বসেই একটু কাত হওয়া। **absolute**: বেঞ্চ ছেড়ে দেয়ালে টাঙানো। **fixed**: চশমার কাচের স্টিকার, যেদিকে তাকাও সাথে যায়। **sticky**: বসাই আছে, ছাদে ঠেকলে আটকে যায়।',
-    a: ['- `static`: স্বাভাবিক প্রবাহ',
-      '- `relative`: নিজের জায়গা থেকে সরে, কিন্তু জায়গাটা রেখে দেয়। ভেতরের absolute এর মা হিসেবে কাজ করে।',
-      '- `absolute`: প্রবাহ থেকে বের হয়, কাছের positioned পূর্বপুরুষ ধরে বসে',
-      '- `fixed`: স্ক্রিন ধরে বসে (তবে মায়ের `transform` থাকলে সেটা ধরে!)',
-      '- `sticky`: scroll করতে করতে একটা জায়গায় আটকে যায়, মায়ের সীমার ভেতরে'],
+    a: ['- `static`: এমনিতে যেখানে বসে সেখানেই (normal flow)',
+      '- `relative`: নিজের জায়গা থেকে সরে, কিন্তু জায়গাটা রেখে দেয়। ভেতরের absolute element এটাকে ধরেই বসে।',
+      '- `absolute`: normal flow থেকে বের হয়ে যায়, কাছের positioned parent ধরে বসে',
+      '- `fixed`: স্ক্রিন ধরে বসে (তবে parent এ `transform` থাকলে সেটা ধরে!)',
+      '- `sticky`: scroll করতে করতে একটা জায়গায় আটকে যায়, তবে parent এর ভেতরেই থাকে'],
     code: `.card { position: relative; }                       /* ভেতরের badge এর ঠিকানা */
 .badge { position: absolute; top: 8px; right: 8px; }/* card এর কোণায় */
 .chat { position: fixed; bottom: 16px; right: 16px; }
@@ -236,7 +236,7 @@ new Intl.DateTimeFormat('bn-BD', { dateStyle: 'long' }).format(new Date());
       '- `no-cache`: রাখো, কিন্তু প্রতিবার সার্ভারে জিজ্ঞেস করো (ETag দিয়ে, না বদলালে 304)। HTML এর জন্য।',
       '- `no-store`: একদম রেখো না। ব্যক্তিগত বা গোপন ডেটা।',
       '- `stale-while-revalidate=60`: পুরনোটা এখনই দাও, পেছনে নতুন আনো',
-      '- `private` বনাম `public`: CDN রাখতে পারবে কিনা'],
+      '- `private` নাকি `public`: CDN রাখতে পারবে কিনা'],
     code: `// Express: দুই ধরনের ফাইলে দুই নিয়ম
 app.use('/assets', express.static('dist/assets', {
   immutable: true, maxAge: '1y',              // app.3f9a.js: বদলালে নামই বদলাবে
@@ -312,7 +312,7 @@ const visible = ({ scrollTop, rowH, boxH, total, extra = 3 }) => {
 console.log(visible({ scrollTop: 4000, rowH: 40, boxH: 400, total: 10000 })); // { from: 97, to: 113, inDom: 16 }` },
   { lv: 3, q: 'bfcache কী? কেন পাতা bfcache এ যায় না?',
     eg: 'ঘর থেকে বেরোলে, ফিরে এসে দেখো চা এখনো গরম, বই খোলা। ব্রাউজার পুরো পাতাটা **জমিয়ে রাখে**। কিন্তু দরজায় “বেরোলেই সব ভাঙো” (`unload`) লেখা থাকলে আর রাখতে পারে না।',
-    a: ['Back/forward cache: পেছনে গেলে ব্রাউজার পুরো পাতাটা memory থেকে সাথে সাথে ফিরিয়ে আনে, JS এর অবস্থা সহ। এর চেয়ে দ্রুত হয় না।',
+    a: ['Back/forward cache: পেছনে গেলে ব্রাউজার পুরো পাতাটা memory থেকে সাথে সাথে ফিরিয়ে আনে, JS এর state সহ। এর চেয়ে দ্রুত হয় না।',
       'যেসব কারণে বাদ পড়ে: `unload` event listener, `Cache-Control: no-store`, খোলা WebSocket বা IndexedDB লেনদেন। DevTools এর Application > Back/forward cache এ কারণ দেখায়। `unload` এর বদলে `pagehide` ব্যবহার করো।'],
     code: `// addEventListener('unload', save);      এই এক লাইনে bfcache নষ্ট
 addEventListener('pagehide', save);       // এটা নিরাপদ

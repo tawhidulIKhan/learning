@@ -1,8 +1,8 @@
 /* ফ্রন্টএন্ড ৭–৮ : JavaScript Core, this, Prototype */
-F('value-ref', { ch: 7, t: 'মান কপি বনাম রেফারেন্স কপি', run: true,
+F('value-ref', { ch: 7, t: 'Value কপি আর reference কপি', run: true,
   story: '🏠 বন্ধুকে একটা **আপেল** দিলে সেটা তার, সে কামড় দিলে তোমারটার কিছু হয় না। কিন্তু যদি তোমার বাড়ির **ঠিকানা** লিখে দাও? সে গিয়ে দেয়ালে রঙ করলো, আর তুমি বাসায় ফিরে দেখলে **তোমার** দেয়ালই লাল! `const b = a` লিখে object “কপি” করলে তুমি আসলে ঠিকানাটাই কপি করেছ।',
-  tip: 'সংখ্যা, লেখা, boolean হলো আপেল: মানটাই কপি হয়। object, array, function হলো ঠিকানা। “আমি তো b বদলালাম, a বদলালো কেন?” বাগের কারণ প্রায় সবসময় এটাই। React এ state সরাসরি না বদলে নতুন object বানানোর কারণও এটা।',
-  say: 'Primitive কপি করলে মানটাই কপি হয়, object কপি করলে শুধু reference কপি হয়। তাই দুইটা variable একই object দেখায়, একটার ভেতর দিয়ে বদলালে অন্যটাতেও দেখা যায়।',
+  tip: 'number, string, boolean হলো আপেল: value টাই কপি হয়। object, array, function হলো ঠিকানা। “আমি তো b বদলালাম, a বদলালো কেন?” বাগের কারণ প্রায় সবসময় এটাই। React এ state সরাসরি না বদলে নতুন object বানানোর কারণও এটা।',
+  say: 'Primitive কপি করলে value টাই কপি হয়, object কপি করলে শুধু reference কপি হয়। তাই দুইটা variable একই object দেখায়, একটার ভেতর দিয়ে বদলালে অন্যটাতেও দেখা যায়।',
   code: `let a = 10;
 let b = a; //@b
 b++; //@c
@@ -19,17 +19,17 @@ console.log(a, b, o1.n); //@r`,
   } });
 
 const EQ = {
-  '0 == ""': [['0', '""', 'বামে number, ডানে string। `==` আগে টাইপ মেলায়।'], ['0', '0', 'খালি string সংখ্যা হলে হয় **0**।']],
+  '0 == ""': [['0', '""', 'বামে number, ডানে string। `==` আগে দুজনের type এক করে নেয়।'], ['0', '0', 'খালি string সংখ্যা হলে হয় **0**।']],
   '"5" == 5': [['"5"', '5', 'string আর number।'], ['5', '5', '"5" কে সংখ্যা বানানো হলো।']],
   '"5" === 5': [['"5"', '5', '`===` কিছুই বদলায় না। টাইপ আলাদা দেখেই থেমে যায়।']],
-  'null == undefined': [['null', 'undefined', 'বিশেষ নিয়ম: এই দুজন শুধু **একে অপরের** সমান।']],
+  'null == undefined': [['null', 'undefined', 'এটা আলাদা একটা নিয়ম: null আর undefined শুধু **একে অপরের** সমান।']],
   'null == 0': [['null', '0', 'null শুধু undefined এর সমান। 0 এ বদলায় না!']],
   '[] == ![]': [['[]', '![]', 'আগে ডান দিক: `[]` truthy, তাই `![]` = false।'], ['[]', 'false', 'false সংখ্যা হলে 0।'], ['""', '0', 'খালি অ্যারে string হলে `""`।'], ['0', '0', '`""` আবার সংখ্যা হলে 0। 😱']],
   'NaN == NaN': [['NaN', 'NaN', 'NaN **কারো সমান না**, নিজেরও না! `Number.isNaN()` ব্যবহার করো।']],
 };
 F('coercion', { ch: 7, t: '== আর === : টাইপ বদলের খেলা', run: true, in: { expr: '0 == ""' }, opts: { expr: Object.keys(EQ) },
   story: '🎭 `0 == ""` সত্যি, `0 == "0"` সত্যি, কিন্তু `"" == "0"` মিথ্যা। মাথা ঘুরছে? `==` এমন এক দারোয়ান যে দুজনকে **একই পোশাক পরিয়ে** তারপর চেহারা মেলায়, আর কোন পোশাক পরাবে তার নিয়ম প্যাঁচানো। `===` দারোয়ান সোজা মানুষ: পোশাক (টাইপ) আলাদা দেখলেই বলে “না”।',
-  tip: 'সবসময় `===`, তাহলে নিয়মগুলো মুখস্থ করতে হয় না। একটাই কাজের ছাড়: `x == null` একসাথে null আর undefined দুটোই ধরে, অন্য কিছু ধরে না। আর NaN নিজের সাথেও সমান না, তাই `Number.isNaN(x)`।', say: '=== টাইপ আর মান দুটোই মেলায়। == টাইপ আলাদা হলে আগে একটাকে বদলে নেয়, তাই অদ্ভুত ফল আসে। আমি সবসময় === ব্যবহার করি, শুধু null আর undefined একসাথে ধরতে == null চলে।',
+  tip: 'সবসময় `===`, তাহলে নিয়মগুলো মুখস্থ করতে হয় না। একটাই কাজের ছাড়: `x == null` একসাথে null আর undefined দুটোই ধরে, অন্য কিছু ধরে না। আর NaN নিজের সাথেও সমান না, তাই `Number.isNaN(x)`।', say: '=== type আর value দুটোই মেলায়। == টাইপ আলাদা হলে আগে একটাকে বদলে নেয়, তাই অদ্ভুত ফল আসে। আমি সবসময় === ব্যবহার করি, শুধু null আর undefined একসাথে ধরতে == null চলে।',
   code: ({ expr }) => `console.log(${expr}); //@a`,
   go(T, { expr }) {
     const st = EQ[expr], log = []; let i = 0, r; const op = expr.includes('===') ? '===' : '=='; T.show(() => ({}), () => [Sc('s', 420, 90, [bx('l', -120, 45, 150, 54, st[i][0], r === undefined ? 'on' : r ? 'ok' : 'no', { fs: 24 }), txt('o', 0, 45, op, 'val', 26), bx('r', 120, 45, 150, 54, st[i][1], r === undefined ? 'on' : r ? 'ok' : 'no', { fs: 24 })]), Con(log)]);
@@ -38,7 +38,7 @@ F('coercion', { ch: 7, t: '== আর === : টাইপ বদলের খে�
 
 F('hoisting', { ch: 7, t: 'Hoisting ও TDZ: আগে নাম লেখা হয়', run: true,
   story: '📋 `console.log(x)` লিখলে `var x = 5` এর **আগের** লাইনে। এরর আসার কথা, আসে undefined! কারণ ক্লাস শুরুর আগেই স্যার **হাজিরা খাতায়** সবার নাম তুলে ফেলেন। `var` এর পাশে লেখেন “এখনো আসেনি” (undefined)। `let` এর পাশে লেখেন “**ডাকা নিষেধ**”। আর function আগে থেকেই পুরোটা হাজির।',
-  tip: 'কোড চলার আগে JavaScript একবার নামগুলো দেখে নেয়, লাইন উপরে উঠে যায় না। let/const এর নাম লেখা থেকে মান পাওয়া পর্যন্ত সময়টাই TDZ, তখন ছুঁলে এরর। এই এরর আসলে উপকার: undefined নিয়ে চুপচাপ এগিয়ে যাওয়ার চেয়ে সাথে সাথে থামা ভালো।', say: 'কোড চলার আগে সব declaration এর নাম লেখা হয়ে যায়। var পায় undefined, function declaration পুরোটাই তৈরি থাকে, আর let ও const মান পাওয়ার আগ পর্যন্ত TDZ এ থাকে, তখন ছুঁলে ReferenceError।',
+  tip: 'কোড চলার আগে JavaScript একবার নামগুলো দেখে নেয়, লাইন উপরে উঠে যায় না। let/const এর নামটা চেনা হয়ে গেছে কিন্তু value এখনো বসেনি, এই মাঝের সময়টাই TDZ, তখন ব্যবহার করলেই error। এই এরর আসলে উপকার: undefined নিয়ে চুপচাপ এগিয়ে যাওয়ার চেয়ে সাথে সাথে থামা ভালো।', say: 'কোড চলার আগে সব declaration এর নাম লেখা হয়ে যায়। var পায় undefined, function declaration পুরোটাই তৈরি থাকে, আর let ও const এ value বসার আগ পর্যন্ত TDZ চলে, তখন ব্যবহার করলে ReferenceError।',
   code: `hello(); //@h
 console.log(a); //@a
 try {
@@ -50,13 +50,13 @@ console.log(a, b); //@r
 function hello() { console.log("hi"); } //@f`,
   go(T) {
     const log = [], m = { hello: 'ƒ', a: 'undefined', b: '⛔ TDZ' }; let h = ''; T.show(() => ({}), () => [Sc('s', 320, 130, [ob('m', 0, 0, 'হাজিরা খাতা (মেমোরি)', Object.entries(m).map(([k, v]) => [k, v, k === h ? 'on' : v === '⛔ TDZ' ? 'no' : v === 'undefined' ? 'dimb' : 'ok']), { w: 240 })]), Con(log)]);
-    T.s('f', 'কোড চালানোর **আগেই** JS পুরোটা পড়ে নামগুলো লিখে ফেললো।'); h = 'hello'; log.push('hi'); T.s('h', 'নিচে লেখা function উপর থেকেই ডাকা গেলো, কারণ পুরোটা আগেই তৈরি।'); h = 'a'; T.ask('var a এর লাইনের আগে a কত?', ['এরর', 'undefined', '1'], 1); log.push('undefined'); T.s('a', 'var a আছে, কিন্তু মান এখনো বসেনি: **undefined**।');
-    h = 'b'; T.s('b', 'let b এর নাম আছে, কিন্তু ছোঁয়া নিষেধ!'); log.push('ReferenceError'); T.s('e', '**ReferenceError**। ঘোষণার আগের এই নিষিদ্ধ সময়টাই TDZ।'); m.a = 1; h = 'a'; T.s('a1', 'এবার a পেলো 1।'); m.b = 2; h = 'b'; T.s('b1', 'ঘোষণার লাইন পার হলো, b এখন ব্যবহার করা যাবে।'); log.push('1 2'); h = ''; T.s('r', 'এখন দুটোই ঠিকঠাক।'); return log;
+    T.s('f', 'কোড চালানোর **আগেই** JS পুরোটা পড়ে নামগুলো লিখে ফেললো।'); h = 'hello'; log.push('hi'); T.s('h', 'নিচে লেখা function উপর থেকেই call করা গেলো, কারণ পুরোটা আগেই তৈরি।'); h = 'a'; T.ask('var a এর লাইনের আগে a কত?', ['এরর', 'undefined', '1'], 1); log.push('undefined'); T.s('a', 'var a আছে, কিন্তু মান এখনো বসেনি: **undefined**।');
+    h = 'b'; T.s('b', 'let b এর নাম JS চেনে, কিন্তু এখনো ব্যবহার করা যাবে না!'); log.push('ReferenceError'); T.s('e', '**ReferenceError**। declare করার আগের এই সময়টাকেই বলে TDZ।'); m.a = 1; h = 'a'; T.s('a1', 'এবার a পেলো 1।'); m.b = 2; h = 'b'; T.s('b1', '`let b` লাইনটা পার হয়েছি, এখন b ব্যবহার করা যাবে।'); log.push('1 2'); h = ''; T.s('r', 'এখন দুটোই ঠিকঠাক।'); return log;
   } });
 
 F('scope-chain', { ch: 7, t: 'Scope chain: ঘরের ভেতর ঘর', run: true,
   story: '🚪 বাড়ির ভেতরে ঘর, ঘরের ভেতরে আরেক ঘর। ভেতরের ঘরে পেন্সিল না পেলে দরজা খুলে বাইরের ঘরে খোঁজো, সেখানেও না থাকলে উঠানে। কিন্তু উঠান থেকে ভেতরের ঘরে **উঁকি দেওয়া যায় না**, দরজা একমুখী। Variable খোঁজাও ঠিক এভাবে ভেতর থেকে বাইরে।',
-  tip: 'ফাংশনটা কোথা থেকে **ডাকা** হলো তাতে কিছু আসে যায় না, কোথায় **লেখা** হয়েছে সেটাই ঠিক করে সে কী কী দেখতে পাবে। এর নাম lexical scope। একই নাম ভেতরে আবার বানালে বাইরেরটা ঢাকা পড়ে যায়, অনেক বাগ এখান থেকেই আসে।', say: 'JavaScript এ scope ঠিক হয় কোড কোথায় লেখা তা দিয়ে। কোনো variable নিজের ঘরে না পেলে বাইরের scope এ খোঁজে, এভাবে global পর্যন্ত। বাইরে থেকে ভেতরেরটা দেখা যায় না।',
+  tip: 'ফাংশনটা কোথা থেকে **call করা** হলো তাতে কিছু আসে যায় না, কোথায় **লেখা** হয়েছে সেটাই ঠিক করে সে কী কী দেখতে পাবে। এর নাম lexical scope। একই নাম ভেতরে আবার বানালে বাইরেরটা ঢাকা পড়ে যায়, অনেক বাগ এখান থেকেই আসে।', say: 'JavaScript এ scope ঠিক হয় কোড কোথায় লেখা তা দিয়ে। কোনো variable নিজের scope এ না পেলে বাইরের scope এ খোঁজে, এভাবে global পর্যন্ত। বাইরে থেকে ভেতরেরটা দেখা যায় না।',
   code: `const x = "global";
 function outer() {
   const x = "outer"; //@o
@@ -70,12 +70,12 @@ const f = outer(); //@c
 f(); //@f`,
   go(T) {
     const log = []; let at = 0, fnd = -1; const w = [420, 300, 180], cl = ['a', 'b', 'on']; T.show(() => ({}), () => [Sc('s', 440, 200, [0, 1, 2].map((i) => [box('r' + i, 0, 100 + i * 8, w[i], 190 - i * 56, '', i === fnd ? 'ok' : i === at ? 'on' : 'frame', { z: 0, r: 14 }), txt('t' + i, 0, 22 + i * 34, ['global: x = "global"', 'outer: x = "outer"', 'inner: y = "inner"'][i], 'val', 14)])), Con(log)]);
-    T.s('c', 'outer() চললো আর inner কে ফেরত দিলো।'); at = 2; T.s('f', 'f() চালালে আমরা **inner** এর ঘরে। y এখানেই আছে।'); T.ask('x এর মান কত আসবে?', ['"global"', '"outer"'], 1); T.s('i', 'x এই ঘরে নেই। এক ঘর **বাইরে** যাই…'); at = 1; fnd = 1; T.s('o', 'outer এর ঘরে x পেলাম! আর বাইরে খুঁজবো না।'); log.push('inner outer'); T.s('i', 'f কে global থেকে ডাকলেও সে তার **জন্মের ঘরেই** খোঁজে।'); return log;
+    T.s('c', 'outer() চললো আর inner কে return করলো।'); at = 2; T.s('f', 'f() চালালে আমরা **inner** এর ভেতরে। y এখানেই আছে।'); T.ask('x এর মান কত আসবে?', ['"global"', '"outer"'], 1); T.s('i', 'x এখানে নেই। এক ধাপ **বাইরে** গিয়ে দেখি…'); at = 1; fnd = 1; T.s('o', 'outer এর ভেতরে x পেলাম! আর বাইরে খুঁজবো না।'); log.push('inner outer'); T.s('i', 'f কে global থেকে call করলেও সে খোঁজে **যেখানে তাকে লেখা হয়েছিল**, সেখানেই।'); return log;
   } });
 
-F('closure', { ch: 7, t: 'Closure: জন্মের ব্যাগ', run: true,
+F('closure', { ch: 7, t: 'Closure: পিঠে করে আনা ব্যাগ', run: true,
   story: '🎒 ফাংশন শেষ হলে তার ভেতরের variable গুলোও শেষ হওয়ার কথা। অথচ `makeCounter()` শেষ হয়ে গেছে, তবু count এখনো বাড়ছে! কীভাবে? ভেতরের ফাংশনটা বাড়ি ছাড়ার সময় দরকারি variable গুলো একটা **ব্যাগে** ভরে নিয়ে এসেছে। বাড়ি ভেঙে গেছে, কিন্তু ব্যাগটা তার কাঁধেই।',
-  tip: 'ব্যাগে থাকে আসল variable টাই, তার ছবি না, তাই মান বদলালে সেটাও দেখা যায়। দুইবার makeCounter() ডাকলে দুইটা আলাদা ব্যাগ। debounce এর টাইমার, memoize এর খাতা, React এর hook, সবাই এই ব্যাগের উপর দাঁড়িয়ে।', say: 'Closure হলো একটা ফাংশন আর তার জন্মের জায়গার variable গুলো একসাথে। বাইরের ফাংশন শেষ হয়ে গেলেও ভেতরেরটা ওই variable দেখতে আর বদলাতে পারে। private data বা debounce বানাতে এটা কাজে লাগে।',
+  tip: 'ব্যাগে থাকে আসল variable টাই, তার ছবি না, তাই মান বদলালে সেটাও দেখা যায়। দুইবার makeCounter() call করলে দুইটা আলাদা ব্যাগ। debounce এর টাইমার, memoize এর খাতা, React এর hook, সবাই এই ব্যাগটাই কাজে লাগায়।', say: 'একটা function যখন তার বাইরের function এর variable ব্যবহার করে, আর বাইরেরটা শেষ হয়ে গেলেও সেগুলো ধরে রাখে, সেটাই closure। ভেতরের function তখনও ওই variable পড়তে আর বদলাতে পারে। private data বা debounce বানাতে এটা কাজে লাগে।',
   code: `function makeCounter() {
   let count = 0; // ব্যাগের ভেতরে //@m
   return () => ++count; //@i
@@ -88,11 +88,11 @@ console.log(c1(), c2()); //@r
 console.log(typeof count); //@t`,
   go(T) {
     const log = [], bag = {}; let h = '', home = false; T.show(() => ({}), () => [Sc('s', 520, 160, [home ? ob('home', 0, 0, 'makeCounter() চলছে', [['count', 0, 'on']], { w: 170 }) : null, ['c1', 'c2'].map((n, i) => bag[n] === undefined ? null : ob(n, i ? 170 : -170, 40, '🎒 ' + n, [['count', bag[n], h === n ? 'on' : 'ok']], { w: 150 }))]), Con(log)]);
-    home = true; T.s('m', 'makeCounter চালু। ভেতরে count = 0।'); home = false; bag.c1 = 0; T.s('a', 'makeCounter **শেষ**, কিন্তু c1 ব্যাগে করে count নিয়ে গেলো।'); bag.c2 = 0; T.s('b', 'আবার ডাকলাম: c2 পেলো **নিজের আলাদা** ব্যাগ।');
+    home = true; T.s('m', 'makeCounter চালু। ভেতরে count = 0।'); home = false; bag.c1 = 0; T.s('a', 'makeCounter **শেষ**, কিন্তু c1 ব্যাগে করে count নিয়ে গেলো।'); bag.c2 = 0; T.s('b', 'আবার call করলাম: c2 পেলো **নিজের আলাদা** ব্যাগ।');
     h = 'c1'; bag.c1 = 1; T.s('i', 'c1(): নিজের ব্যাগের count বাড়লো।'); bag.c1 = 2; T.s('i', 'আবার c1(): 2। ব্যাগ ভোলেনি!'); bag.c1 = 3; T.s('i', 'c1() → 3'); T.ask('এবার c2() কত দেবে?', ['1', '4'], 0); h = 'c2'; bag.c2 = 1; T.s('i', 'c2() → **1**, কারণ ওর ব্যাগ আলাদা।'); log.push('3 1'); h = ''; T.s('r', 'দুই ব্যাগ, দুই হিসাব।'); log.push('undefined'); T.s('t', 'বাইরে থেকে count ছোঁয়াই যায় না। এটাই **private** ডেটা।'); return log;
   } });
 
-F('loop-closure', { ch: 7, t: 'লুপে var না let? 3 3 3 বনাম 0 1 2', run: true, in: { decl: 'var' }, opts: { decl: ['var', 'let'] },
+F('loop-closure', { ch: 7, t: 'লুপে var না let? 3 3 3 নাকি 0 1 2', run: true, in: { decl: 'var' }, opts: { decl: ['var', 'let'] },
   story: '📸 লুপে তিনটা setTimeout দিলে, আশা 0 1 2, ছাপলো **3 3 3**! তিন বন্ধুকে বলেছিলে “একটু পরে এসে বোর্ডের সংখ্যাটা পড়ো”। `var` হলে **বোর্ড একটাই**, ওরা আসতে আসতে তুমি লিখতে লিখতে ৩ এ পৌঁছে গেছ। `let` হলে প্রতি চক্করে **নতুন বোর্ড**, যার যার সংখ্যা তার তার বোর্ডে।',
   tip: 'callback চলে লুপ শেষ হওয়ার **পরে**, আর closure মান কপি করে না, variable টাকেই দেখে। তাই একটাই variable হলে সবাই শেষ মান পায়। এটা ইন্টারভিউর সবচেয়ে পুরনো প্রশ্নগুলোর একটা। (উপরে decl বদলে দুটোই দেখো!)', say: 'var পুরো ফাংশনে একটাই variable, তাই সব callback লুপ শেষের মানটাই দেখে। let প্রতি চক্করে নতুন variable বানায়, তাই প্রতিটা callback নিজের মান ধরে রাখে।',
   code: ({ decl }) => `for (${decl} i = 0; i < 3; i++) { //@l
@@ -106,9 +106,9 @@ F('loop-closure', { ch: 7, t: 'লুপে var না let? 3 3 3 বনাম 0
     if (V) boards[0] = 3; T.s('e', V ? 'লুপ থামলো যখন i = 3। বোর্ডে এখন **3**।' : 'লুপ শেষ। তিনটা বোর্ড তিন রকম।'); T.ask('কী ছাপা হবে?', ['0 1 2', '3 3 3'], V ? 1 : 0); for (let q = 0; q < 3; q++) { ran = q; log.push(String(V ? 3 : q)); T.s('s', `callback ${bn(q + 1)} বোর্ড পড়লো: **${V ? 3 : q}**`); } return log;
   } });
 
-F('call-stack', { ch: 7, t: 'Call stack: কে কাকে ডেকেছে', run: true,
+F('call-stack', { ch: 7, t: 'Call stack: কে কাকে call করেছে', run: true,
   story: '🍽️ তুমি রান্না করছ, মাঝে মনে পড়লো পেঁয়াজ কাটতে হবে, কাটতে গিয়ে ছুরি ধুতে হবে। ছুরি ধোয়া শেষ হলে **ঠিক আগের কাজে** ফেরো, পেঁয়াজে, তারপর রান্নায়। JavaScript ও মনে রাখে কোথায় ফিরতে হবে, প্লেটের উপর প্লেট রেখে। উপরের প্লেট না উঠলে নিচেরটায় হাত পড়ে না।',
-  tip: 'ফাংশন ডাকলে প্লেট ওঠে, return করলে নামে। থামার শর্ত ছাড়া নিজেকে ডাকলে স্তূপ ছাদে ঠেকে: “Maximum call stack size exceeded”। এররের নিচে যে ফাইলের নামের তালিকা (stack trace) আসে সেটা এই স্তূপেরই ছবি, উপর থেকে পড়ো।', say: 'প্রতিটা ফাংশন কলে একটা execution context তৈরি হয়ে stack এর উপরে বসে, return করলে সরে যায়। সবার শেষে যে ঢোকে সে আগে বেরোয়। recursion না থামলে stack overflow হয়।',
+  tip: 'ফাংশন call করলে প্লেট ওঠে, return করলে নামে। থামার শর্ত ছাড়া নিজেকে call করতে থাকলে stack ভরে যায়: “Maximum call stack size exceeded”। এররের নিচে যে ফাইলের নামের তালিকা (stack trace) আসে সেটা এই stack এরই ছবি, উপর থেকে পড়ো।', say: 'প্রতিটা ফাংশন কলে একটা execution context তৈরি হয়ে stack এর উপরে বসে, return করলে সরে যায়। সবার শেষে যে ঢোকে সে আগে বেরোয়। recursion না থামলে stack overflow হয়।',
   code: `function wash() { console.log("wash"); } //@w
 function cook() {
   wash(); //@c
@@ -120,12 +120,12 @@ function dinner() {
 }
 dinner(); //@m`,
   go(T) {
-    const st = ['global'], log = []; T.show(() => ({}), () => [Calls('c', st, { cap: 4, w: 190, label: 'Call Stack' }), Con(log)]); T.s('m', 'প্রথমে global কোড।'); st.push('dinner()'); T.s('m', 'dinner() উপরে উঠলো।'); st.push('cook()'); T.s('d', 'dinner আটকে রইলো, আগে cook()।'); st.push('wash()'); T.s('c', 'cook ও আটকে, আগে wash()।'); log.push('wash'); T.s('w', 'সবার উপরে wash, তাই সে-ই চলছে।'); st.pop(); T.s('c', 'wash শেষ, নেমে গেলো। cook যেখানে থেমেছিল সেখান থেকে চলবে।'); log.push('cook'); T.s('c2', 'cook এর বাকি কাজ।'); st.pop(); log.push('eat'); T.s('d2', 'cook নামলো, এবার dinner এর বাকি কাজ।'); st.pop(); T.s('m', 'স্তূপ প্রায় খালি। এই ফাঁকেই event loop নতুন কাজ আনতে পারে।'); return log;
+    const st = ['global'], log = []; T.show(() => ({}), () => [Calls('c', st, { cap: 4, w: 190, label: 'Call Stack' }), Con(log)]); T.s('m', 'প্রথমে global কোড।'); st.push('dinner()'); T.s('m', 'dinner() উপরে উঠলো।'); st.push('cook()'); T.s('d', 'dinner আটকে রইলো, আগে cook()।'); st.push('wash()'); T.s('c', 'cook ও আটকে, আগে wash()।'); log.push('wash'); T.s('w', 'সবার উপরে wash, তাই সে-ই চলছে।'); st.pop(); T.s('c', 'wash শেষ, নেমে গেলো। cook যেখানে থেমেছিল সেখান থেকে চলবে।'); log.push('cook'); T.s('c2', 'cook এর বাকি কাজ।'); st.pop(); log.push('eat'); T.s('d2', 'cook নামলো, এবার dinner এর বাকি কাজ।'); st.pop(); T.s('m', 'stack প্রায় খালি। এই ফাঁকেই event loop নতুন কাজ আনতে পারে।'); return log;
   } });
 
-F('shallow-deep', { ch: 7, t: 'Shallow বনাম Deep কপি', run: true, in: { how: 'spread' }, opts: { how: ['spread', 'structuredClone'] },
-  story: '📄 `{...user}` দিয়ে কপি করে নিশ্চিন্ত হলে, তারপর কপির শহর বদলাতেই **আসলটার শহরও বদলে গেলো**! ফটোকপি করলে কাগজটা নতুন হয় ঠিকই, কিন্তু কাগজে যদি লেখা থাকে “দলিল ৭ নম্বর ড্রয়ারে”, দুই কাগজই **একই ড্রয়ার** দেখায়। গভীর কপি মানে ড্রয়ারটাও নতুন বানানো।',
-  tip: '`{...x}` আর `[...x]` শুধু উপরের তলা কপি করে, ভেতরের object ভাগাভাগি থাকে। পুরো আলাদা চাইলে `structuredClone(x)`, তবে ওটা ফাংশন কপি করতে পারে না। React এ সাধারণত পুরো কপি লাগে না, যে পথটা বদলাচ্ছ শুধু সেই তলাগুলো spread করলেই হয়।', say: 'Shallow copy তে শুধু প্রথম স্তর নতুন হয়, ভেতরের object গুলো আসলটার সাথে ভাগাভাগি থাকে। spread তাই shallow। পুরোপুরি আলাদা কপি চাইলে structuredClone ব্যবহার করি।',
+F('shallow-deep', { ch: 7, t: 'Shallow copy আর Deep copy', run: true, in: { how: 'spread' }, opts: { how: ['spread', 'structuredClone'] },
+  story: '📄 `{...user}` দিয়ে কপি করে নিশ্চিন্ত হলে, তারপর কপির শহর বদলাতেই **আসলটার শহরও বদলে গেলো**! ফটোকপি করলে কাগজটা নতুন হয় ঠিকই, কিন্তু কাগজে যদি লেখা থাকে “দলিল ৭ নম্বর ড্রয়ারে”, দুই কাগজই **একই ড্রয়ার** দেখায়। Deep copy মানে ড্রয়ারটাও নতুন বানানো।',
+  tip: '`{...x}` আর `[...x]` শুধু উপরের লেভেল কপি করে, ভেতরের object গুলো দুজনে মিলেই ব্যবহার করে। পুরো আলাদা চাইলে `structuredClone(x)`, তবে ওটা ফাংশন কপি করতে পারে না। React এ সাধারণত পুরো কপি লাগে না, যেটুকু বদলাচ্ছ শুধু সেই লেভেলগুলো spread করলেই হয়।', say: 'Shallow copy তে শুধু প্রথম লেভেল নতুন হয়, ভেতরের object গুলো আসলটার সাথে shared থাকে। spread তাই shallow। পুরোপুরি আলাদা কপি চাইলে structuredClone ব্যবহার করি।',
   code: ({ how }) => `const user = { name: "A", address: { city: "Dhaka" } };
 const copy = ${how === 'spread' ? '{ ...user }' : 'structuredClone(user)'}; //@c
 copy.name = "B"; //@n
@@ -138,7 +138,7 @@ console.log(user.name, user.address.city); //@r`,
 
 F('gc', { ch: 7, t: 'Garbage Collector: কাকে ফেলা যাবে?', concept: true,
   story: '🪢 অ্যাপ সারাদিন খোলা, ধীরে ধীরে ভারী হচ্ছে। কেন? মেমোরির সব জিনিস দড়ি দিয়ে একটা খুঁটির (root) সাথে বাঁধা। ঝাড়ুদার খুঁটি থেকে দড়ি ধরে হাঁটে, যাদের কাছে **পৌঁছাতে পারে** তাদের রাখে, বাকিদের ফেলে দেয়। তুমি যদি কোথাও একটা দড়ি খুলতে ভুলে যাও, জিনিসটা চিরকাল থেকে যায়।',
-  tip: 'ঝাড়ুদার বোঝে না জিনিসটা তোমার আর দরকার নেই, সে শুধু দেখে দড়ি আছে কি না। ভোলা দড়ির সাধারণ জায়গা: না মোছা event listener, চলতে থাকা setInterval, আর শুধু বাড়তে থাকা cache। component সরে গেলে cleanup করো, এটাই ওষুধ।', say: 'Garbage collector root থেকে শুরু করে যাদের কাছে পৌঁছানো যায় তাদের চিহ্ন দেয়, বাকিদের মুছে ফেলে। ভুলে থেকে যাওয়া listener, timer বা cache এর reference এর কারণেই memory leak হয়।',
+  tip: 'ঝাড়ুদার বোঝে না জিনিসটা তোমার আর দরকার নেই, সে শুধু দেখে দড়ি আছে কি না। ভোলা দড়ির সাধারণ জায়গা: না মোছা event listener, চলতে থাকা setInterval, আর শুধু বাড়তে থাকা cache। component unmount হলে cleanup করো, তাহলেই সমস্যা শেষ।', say: 'Garbage collector root থেকে শুরু করে যাদের কাছে পৌঁছানো যায় তাদের চিহ্ন দেয়, বাকিদের মুছে ফেলে। ভুলে থেকে যাওয়া listener, timer বা cache এর reference এর কারণেই memory leak হয়।',
   code: `let user = { name: "A", cart: { items: 3 } }; //@a
 const el = document.querySelector("#btn"); //@b
 window.addEventListener("scroll", () => use(el)); //@l
@@ -159,11 +159,11 @@ F('weird', { ch: 7, t: 'অদ্ভুত আউটপুট: কেন এম�
 
 /* ---------- ৮ ---------- */
 const THIS = {
-  'obj.fn()': ['obj', 'ডটের **বামে** কে? obj। তাই this = obj।', 'obj.show();'], 'fn()': ['undefined', 'ডট নেই, কেউ ডাকেনি। strict mode এ this = **undefined**।', 'const f = obj.show;\nf();'],
+  'obj.fn()': ['obj', 'ডটের **বামে** কে? obj। তাই this = obj।', 'obj.show();'], 'fn()': ['undefined', 'ডট নেই, কেউ call করেনি। strict mode এ this = **undefined**।', 'const f = obj.show;\nf();'],
   'call': ['other', '`call` দিয়ে জোর করে বলে দিলাম: this হবে **other**।', 'obj.show.call(other);'], 'new': ['নতুন object', '`new` একটা **একদম নতুন** object বানিয়ে সেটাকেই this করে।', 'new Show();'], 'arrow': ['undefined', 'arrow এর নিজের this নেই। যেখানে **লেখা** হয়েছে সেখানকার this নেয় (এখানে বাইরের, obj নয়!)।', 'obj.arrow();'] };
 F('this-rules', { ch: 8, t: 'this কে? ৫টা নিয়ম', run: true, in: { call: 'obj.fn()' }, opts: { call: Object.keys(THIS) },
-  story: '🗣️ “**আমি**” শব্দটা কাকে বোঝায়? উত্তর নির্ভর করে কে বলছে। রিমি বললে রিমি, তুহিন বললে তুহিন। শব্দ একই, মানুষ বদলে যায়। `this` ঠিক তাই। ফাংশনটা কোথায় লেখা, তাকিয়ে লাভ নেই, দেখো **এই মুহূর্তে কে ডাকছে**।',
-  tip: 'চার প্রশ্ন, এই ক্রমে: `new` দিয়ে ডাকা? call/apply/bind আছে? ডটের বামে কেউ আছে? কেউ নেই? তাহলে undefined (strict mode)। arrow function এর নিজের this নেই, যেখানে **লেখা** সেখানকারটাই নেয়, তাই তার জন্য এই প্রশ্নগুলোই খাটে না।', say: 'this ঠিক হয় ফাংশন কীভাবে ডাকা হলো তা দিয়ে: new, তারপর call বা bind, তারপর ডটের বামের object, কেউ না থাকলে undefined। arrow function ব্যতিক্রম, সে বাইরের this নেয়।',
+  story: '🗣️ “**আমি**” শব্দটা কাকে বোঝায়? উত্তর নির্ভর করে কে বলছে। রিমি বললে রিমি, তুহিন বললে তুহিন। শব্দ একই, মানুষ বদলে যায়। `this` ঠিক তাই। ফাংশনটা কোথায় লেখা, তাকিয়ে লাভ নেই, দেখো **এই মুহূর্তে কে call করছে**।',
+  tip: 'চার প্রশ্ন, এই ক্রমে: `new` দিয়ে call করা? call/apply/bind আছে? ডটের বামে কেউ আছে? কেউ নেই? তাহলে undefined (strict mode)। arrow function এর নিজের this নেই, যেখানে **লেখা** সেখানকারটাই নেয়, তাই তার জন্য এই প্রশ্নগুলোই খাটে না।', say: 'this ঠিক হয় ফাংশন কীভাবে call করা হলো তা দিয়ে: new, তারপর call বা bind, তারপর ডটের বামের object, কেউ না থাকলে undefined। arrow function ব্যতিক্রম, সে বাইরের this নেয়।',
   code: ({ call }) => `"use strict";
 const who = (t) => console.log(t === undefined ? "undefined" : t.name);
 const obj = {
@@ -182,7 +182,7 @@ ${THIS[call][2]} //@c`,
 
 F('lost-this', { ch: 8, t: 'হারিয়ে যাওয়া this', run: true, in: { fix: 'function' }, opts: { fix: ['function', 'arrow', 'bind'] },
   story: '📞 বন্ধুকে চিরকুট দিলে: “বিকেলে **আমাকে** ফোন দিও”। নিজের নামটা লিখলে না। বিকেলে সে চিরকুট পড়ে ভাবে, “আমি” টা আবার কে? `setTimeout(user.greet, 1000)` এ ঠিক এটাই হয়: ফাংশনটা গেলো, কিন্তু **user এর নামটা সাথে গেলো না**।',
-  tip: '`user.greet` লিখে পাঠালে ডটটা এখানেই ফুরিয়ে যায়, পরে ডাকার সময় বামে কেউ থাকে না। দুই সমাধান: `() => user.greet()` (ডটসহ পরে ডাকো) অথবা `user.greet.bind(user)` (নাম লিখে দাও)। চেনার উপায়: “Cannot read properties of undefined”।', say: 'Method কে callback হিসেবে পাঠালে শুধু ফাংশনটা যায়, object টা যায় না, তাই this হারিয়ে যায়। arrow function এ মুড়ে দিলে বা bind করে দিলে this ঠিক থাকে।',
+  tip: '`user.greet` লিখে পাঠালে ডটটা এখানেই ফুরিয়ে যায়, পরে call করার সময় বামে কেউ থাকে না। দুই সমাধান: `() => user.greet()` (ডটসহ পরে call করো) অথবা `user.greet.bind(user)` (নাম লিখে দাও)। চেনার উপায়: “Cannot read properties of undefined”।', say: 'Method কে callback হিসেবে পাঠালে শুধু ফাংশনটা যায়, object টা যায় না, তাই this হারিয়ে যায়। arrow function এ মুড়ে দিলে বা bind করে দিলে this ঠিক থাকে।',
   code: ({ fix }) => `"use strict";
 const user = {
   name: "Tawhid",
@@ -195,16 +195,16 @@ ${{ function: '    setTimeout(function () {', arrow: '    setTimeout(() => {', b
 user.later(); //@c`,
   go(T, { fix }) {
     const ok = fix !== 'function', log = []; let cb = false, run = false, u = true; T.show(() => ({}), () => [Sc('s', 500, 130, [ob('u', -150, 10, 'user', [['name', 'Tawhid', 'ok']]), cb ? bx('cb', 130, 50, 170, 44, 'callback', run ? 'on' : 'b') : null, cb && ok ? ar('r', 44, 50, -72, 50, 'good', { s: 'this' }) : null, run && !ok ? bx('q', 130, 108, 120, 30, 'this = ???', 'no') : null]), Con(log)]);
-    T.s('c', 'user.later() ডাকলাম। ডটের বামে user, তাই later এর ভেতরে this = user।'); cb = true; T.s(fix === 'bind' ? 'b' : 's', { function: 'সাধারণ function টাইমারকে দিলাম। সে this **মনে রাখে না**।', arrow: 'arrow function দিলাম। সে later এর **this ধরে রাখলো**।', bind: '`bind(this)` দিয়ে user এর সাথে **বেঁধে দিলাম**।' }[fix]); run = true; T.ask('পরে কী ছাপা হবে?', ['Tawhid', 'নাম নেই'], ok ? 0 : 1); log.push(ok ? 'Tawhid' : 'নাম নেই'); T.s('l', ok ? 'টাইমার ডাকলো, this এখনো user। ✅' : 'টাইমার ডাকলো, ডটের বামে user নেই! ব্রাউজারে this এখন window, তাই user এর নাম পাওয়া গেলো না। 🐛'); return log;
+    T.s('c', 'user.later() call করলাম। ডটের বামে user, তাই later এর ভেতরে this = user।'); cb = true; T.s(fix === 'bind' ? 'b' : 's', { function: 'সাধারণ function টাইমারকে দিলাম। সে this **মনে রাখে না**।', arrow: 'arrow function দিলাম। সে later এর **this ধরে রাখলো**।', bind: '`bind(this)` দিয়ে user এর সাথে **বেঁধে দিলাম**।' }[fix]); run = true; T.ask('পরে কী ছাপা হবে?', ['Tawhid', 'নাম নেই'], ok ? 0 : 1); log.push(ok ? 'Tawhid' : 'নাম নেই'); T.s('l', ok ? 'টাইমার call করলো, this এখনো user। ✅' : 'টাইমার call করলো, ডটের বামে user নেই! ব্রাউজারে this এখন window, তাই user এর নাম পাওয়া গেলো না। 🐛'); return log;
   } });
 
 F('my-bind', { ch: 8, t: 'নিজে লিখি: call আর bind', run: true,
-  story: '🎁 `call` নিজে লিখতে বলেছে, অথচ this তো হাতে ধরে বসানো যায় না! বুদ্ধিটা মজার: this ঠিক হয় ডটের বামে কে আছে তা দেখে। তাহলে ফাংশনটাকে object এর গায়ে **কিছুক্ষণের জন্য লাগিয়ে দাও**, ডট দিয়ে ডাকো, তারপর খুলে নাও। নিয়ম ভাঙলে না, নিয়মকেই কাজে লাগালে।',
-  tip: 'লাগানোর নামটা `Symbol()` দিলে object এর আসল কোনো নামের সাথে ধাক্কা লাগবে না। call আর apply এখনই চালায়, পার্থক্য শুধু argument এ: call আলাদা আলাদা, apply এক array তে। bind চালায় না, পরে ডাকার মতো নতুন ফাংশন দেয়।', say: 'call ফাংশনটাকে দেওয়া this দিয়ে সাথে সাথে চালায়। bind এখন চালায় না, this আর চাইলে কিছু argument বেঁধে নতুন একটা ফাংশন ফেরত দেয়, যেটা পরে ডাকা যায়।',
+  story: '🎁 `call` নিজে লিখতে বলেছে, অথচ this তো হাতে ধরে বসানো যায় না! বুদ্ধিটা মজার: this ঠিক হয় ডটের বামে কে আছে তা দেখে। তাহলে ফাংশনটাকে object এর গায়ে **কিছুক্ষণের জন্য লাগিয়ে দাও**, ডট দিয়ে call করো, তারপর খুলে নাও। নিয়ম ভাঙলে না, নিয়মকেই কাজে লাগালে।',
+  tip: 'লাগানোর নামটা `Symbol()` দিলে object এর আসল কোনো নামের সাথে ধাক্কা লাগবে না। call আর apply এখনই চালায়, পার্থক্য শুধু argument এ: call আলাদা আলাদা, apply এক array তে। bind চালায় না, পরে call করার মতো নতুন ফাংশন দেয়।', say: 'call ফাংশনটাকে দেওয়া this দিয়ে সাথে সাথে চালায়। bind এখন চালায় না, this আর চাইলে কিছু argument বেঁধে নতুন একটা ফাংশন return করে, যেটা পরে call করা যায়।',
   code: `Function.prototype.myCall = function (ctx, ...args) {
   const key = Symbol();
   ctx[key] = this; // গায়ে লাগাও //@p
-  const result = ctx[key](...args); // ডট দিয়ে ডাকো //@k
+  const result = ctx[key](...args); // ডট দিয়ে call করো //@k
   delete ctx[key]; // খুলে ফেলো //@d
   return result;
 };
@@ -219,24 +219,24 @@ const bound = intro.myBind(p, "Hello"); //@m
 console.log(bound("?")); //@r`,
   go(T) {
     const log = []; let at = false, bd = false, res = ''; T.show(() => ({}), () => [Sc('s', 560, 130, [ob('p', -160, 0, 'p', [['name', 'Rina', 'ok'], ...(at ? [['🔑 intro', undefined, 'on']] : [])], { min: 2 }), at ? null : bx('fn', 60, 50, 110, 40, 'intro()', 'b'), bd ? ob('bd', 200, 0, 'bound 📦', [['this', 'p', 'ok'], ['hi', '"Hello"', 'a']]) : null]), Con(log, { rows: 2 })]);
-    T.s('c', 'intro কে p এর হয়ে চালাতে চাই।'); at = true; T.s('p', 'intro কে p এর গায়ে একটা গোপন চাবি (Symbol) দিয়ে **লাগালাম**।'); log.push('Hi, I am Rina!'); T.s('k', 'এখন `p[key]()`: ডটের বামে p, তাই **this = p**!'); at = false; T.s('d', 'কাজ শেষ, চিহ্ন মুছে ফেললাম।'); bd = true; T.s('m', 'myBind এখন কিছু **চালালো না**। শুধু this আর "Hello" ভরে একটা প্যাকেট দিলো।'); log.push('Hello, I am Rina?'); T.s('r', 'পরে প্যাকেটে "?" দিলাম, সব মিলে চললো।'); return log;
+    T.s('c', 'intro কে p এর হয়ে চালাতে চাই।'); at = true; T.s('p', 'intro কে p এর গায়ে একটা গোপন key (Symbol) দিয়ে **লাগালাম**।'); log.push('Hi, I am Rina!'); T.s('k', 'এখন `p[key]()`: ডটের বামে p, তাই **this = p**!'); at = false; T.s('d', 'কাজ শেষ, চিহ্ন মুছে ফেললাম।'); bd = true; T.s('m', 'myBind এখন কিছু **চালালো না**। শুধু this আর "Hello" ভরে একটা প্যাকেট দিলো।'); log.push('Hello, I am Rina?'); T.s('r', 'পরে প্যাকেটে "?" দিলাম, সব মিলে চললো।'); return log;
   } });
 
-F('proto-chain', { ch: 8, t: 'Prototype chain: বাবার কাছে চাও', run: true, in: { prop: 'eat' }, opts: { prop: ['name', 'eat', 'toString', 'fly'] },
-  story: '👦👨👴 `[1, 2].map` লিখলে কাজ করে, অথচ ওই array এর ভেতরে map নামে কিছু তুমি রাখোনি। এলো কোথা থেকে? ছেলের কাছে সাইকেল না থাকলে সে **বাবার** কাছে চায়, বাবার না থাকলে **দাদার** কাছে। array টাও map চেয়ে নিলো তার বাবার (Array.prototype) কাছ থেকে।',
-  tip: 'খোঁজার পথ: নিজে, তারপর prototype, এভাবে Object.prototype, শেষে null। কোথাও না পেলে undefined। লাভ মেমোরিতে: হাজারটা array থাকলেও map একটাই, সবাই ভাগ করে নেয়। আর লেখা কখনো বাবার গায়ে লাগে না, **নিজের গায়েই** বসে।', say: 'কোনো property নিজের মধ্যে না পেলে JavaScript তার prototype এ খোঁজে, তারপর তার prototype এ, null পর্যন্ত। এই শিকলটাই prototype chain, আর এভাবেই সব array একই map ব্যবহার করে।',
+F('proto-chain', { ch: 8, t: 'Prototype chain: নিজের না থাকলে অন্যের কাছে চাও', run: true, in: { prop: 'eat' }, opts: { prop: ['name', 'eat', 'toString', 'fly'] },
+  story: '🖊️🙋  `[1, 2].map` লিখলে কাজ করে, অথচ ওই array এর ভেতরে map নামে কিছু তুমি রাখোনি। এলো কোথা থেকে? তোমার কাছে কলম না থাকলে তুমি **পাশের বন্ধুর** কাছে চাও, তার কাছেও না থাকলে সে চায় **ক্লাস ক্যাপ্টেনের** কাছে। array টাও map চেয়ে নিলো তার prototype (Array.prototype) এর কাছ থেকে।',
+  tip: 'খোঁজার পথ: নিজে, তারপর prototype, এভাবে Object.prototype, শেষে null। কোথাও না পেলে undefined। লাভ মেমোরিতে: হাজারটা array থাকলেও map একটাই, সবাই ভাগ করে নেয়। আর নতুন মান লিখলে সেটা prototype এ যায় না, **object টার নিজের মধ্যেই** বসে।', say: 'কোনো property নিজের মধ্যে না পেলে JavaScript তার prototype এ খোঁজে, তারপর তার prototype এ, null পর্যন্ত। এই chain টাই prototype chain, আর এভাবেই সব array একই map ব্যবহার করে।',
   code: ({ prop }) => `const animal = { eat() { return "eats"; } };
 const dog = Object.create(animal); // dog → animal
 dog.name = "Rex";
 console.log(typeof dog.${prop}); //@l`,
   go(T, { prop }) {
     const L = [['dog', [['name', '"Rex"']]], ['animal', [['eat', 'ƒ']]], ['Object.prototype', [['toString', 'ƒ']]], ['null', []]], log = []; let at = 0, f = false; T.show(() => ({ 'খুঁজছি': prop }), () => [Sc('s', 680, 100, L.map(([n, r], i) => [i < 3 ? ob('o' + i, (i - 1.5) * 172, 5, n, r.map(([a, b]) => [a, b, f && a === prop ? 'ok' : '']), { w: 140, c: at === i ? f ? 'ok' : 'on' : '' }) : bx('nul', 258, 36, 70, 40, 'null', at === 3 ? 'no' : 'ghost'), i ? ar('a' + i, (i - 1.5) * 172 - 102, 36, (i - 1.5) * 172 - (i === 3 ? 38 : 72), 36, at >= i ? 'good' : '') : null])), Con(log)]);
-    for (at = 0; at < 3; at++) { f = L[at][1].some((r) => r[0] === prop); T.s('l', f ? `**${L[at][0]}** এর কাছে \`${prop}\` আছে! আর উপরে যাবো না।` : `${L[at][0]} এর কাছে \`${prop}\` নেই। তার বাবার কাছে যাই।`); if (f) break; } const r = !f ? 'undefined' : prop === 'name' ? 'string' : 'function'; if (!f) T.s('l', 'null এ পৌঁছে গেছি। কারো কাছেই নেই।'); log.push(r); T.s('l', `typeof → **${r}**`); return log;
+    for (at = 0; at < 3; at++) { f = L[at][1].some((r) => r[0] === prop); T.s('l', f ? `**${L[at][0]}** এর কাছে \`${prop}\` আছে! আর উপরে যাবো না।` : `${L[at][0]} এর কাছে \`${prop}\` নেই। তার prototype এ গিয়ে দেখি।`); if (f) break; } const r = !f ? 'undefined' : prop === 'name' ? 'string' : 'function'; if (!f) T.s('l', 'null এ পৌঁছে গেছি। কারো কাছেই নেই।'); log.push(r); T.s('l', `typeof → **${r}**`); return log;
   } });
 
 F('my-new', { ch: 8, t: 'new আসলে কী করে?', run: true,
-  story: '🏭 `new User("রিমি")` লিখলে একটা আস্ত object চলে আসে, অথচ User এর ভেতরে return ই নেই! `new` আসলে পর্দার আড়ালের ছোট কারখানা: (১) খালি বাক্স বানায়, (২) বাক্সকে **পরিবারের সাথে জোড়ে**, (৩) constructor দিয়ে ভেতরে জিনিস ভরে, (৪) বাক্সটা হাতে দেয়।',
-  tip: '২ নম্বর ধাপটাই আসল জাদু: এই জোড়ার কারণে নতুন object তার class এর method পায়। constructor নিজে কোনো object ফেরত দিলে নতুন বাক্সটা বাদ, সেটাই পাবে; সংখ্যা বা লেখা ফেরত দিলে পাত্তা দেওয়া হয় না। ইন্টারভিউতে এই শেষ নিয়মটা জিজ্ঞেস করে।', say: 'new চারটা কাজ করে: খালি object বানায়, তাকে constructor এর prototype এর সাথে জোড়ে, this হিসেবে সেটা দিয়ে constructor চালায়, আর শেষে object টা ফেরত দেয়।',
+  story: '🏭 `new User("রিমি")` লিখলে একটা আস্ত object চলে আসে, অথচ User এর ভেতরে return ই নেই! `new` আসলে পর্দার আড়ালের ছোট কারখানা: (১) খালি বাক্স বানায়, (২) বাক্সটাকে **prototype এর সাথে জুড়ে দেয়**, (৩) constructor দিয়ে ভেতরে জিনিস ভরে, (৪) বাক্সটা হাতে দেয়।',
+  tip: '২ নম্বর ধাপটাই আসল জাদু: এই জোড়ার কারণে নতুন object তার class এর method পায়। constructor নিজে কোনো object return করলে নতুন বাক্সটা বাদ, সেটাই পাবে; সংখ্যা বা লেখা return করলে পাত্তা দেওয়া হয় না। ইন্টারভিউতে এই শেষ নিয়মটা জিজ্ঞেস করে।', say: 'new চারটা কাজ করে: খালি object বানায়, তাকে constructor এর prototype এর সাথে জোড়ে, this হিসেবে সেটা দিয়ে constructor চালায়, আর শেষে object টা return করে।',
   code: `function myNew(Ctor, ...args) {
   const obj = Object.create(Ctor.prototype); //@1
   const result = Ctor.apply(obj, args); //@2
@@ -249,12 +249,12 @@ const a = myNew(Person, "Rafi"); //@c
 console.log(a.hi(), a instanceof Person); //@r`,
   go(T) {
     const log = []; let o = 0; T.show(() => ({}), () => [Sc('s', 520, 120, [ob('pr', 150, 10, 'Person.prototype', [['hi', 'ƒ', o === 4 ? 'on' : 'a']], { w: 170 }), o ? ob('ob', -140, 10, 'নতুন object', o > 1 ? [['name', '"Rafi"', o === 2 ? 'on' : 'ok']] : [], { min: 1, c: 'on' }) : null, o ? ar('l', -62, 45, 62, 45, 'good', { s: '[[Prototype]]' }) : null]), Con(log)]);
-    T.s('c', 'একটা Person বানাবো, `new` ছাড়াই।'); o = 1; T.s('1', 'ধাপ ১: খালি object, সাথে **prototype এর দড়ি** বাঁধা।'); o = 2; T.s('2', 'ধাপ ২: constructor চললো, this = এই নতুন object। name বসলো।'); o = 3; T.s('3', 'ধাপ ৩: constructor কিছু ফেরত দেয়নি, তাই আমাদের object ই যাবে।'); o = 4; log.push('Hi Rafi true'); T.s('r', '`hi` নিজের কাছে নেই, দড়ি ধরে prototype এ পেলো। 🎉'); return log;
+    T.s('c', 'একটা Person বানাবো, `new` ছাড়াই।'); o = 1; T.s('1', 'ধাপ ১: খালি object, সাথে **prototype এর দড়ি** বাঁধা।'); o = 2; T.s('2', 'ধাপ ২: constructor চললো, this = এই নতুন object। name বসলো।'); o = 3; T.s('3', 'ধাপ ৩: constructor কিছু return করেনি, তাই আমাদের object ই যাবে।'); o = 4; log.push('Hi Rafi true'); T.s('r', '`hi` নিজের কাছে নেই, দড়ি ধরে prototype এ পেলো। 🎉'); return log;
   } });
 
 F('class-extends', { ch: 8, t: 'class ও extends: পর্দার আড়ালে prototype', run: true,
-  story: '🐕 Animal জানে নাম রাখতে আর খেতে। Dog এর জন্য এসব আবার লিখবে কেন? `extends` মানে “আমি ওর সন্তান, ওর সব আমার”। আর `super` মানে “**আগে মা-বাবার কাজটা হোক**, তারপর আমারটা”। বাড়ির ভিত না বানিয়ে দোতলা তোলা যায় না, তাই সন্তানের constructor এ super() আগে।',
-  tip: 'class দেখতে নতুন, ভেতরে সেই পুরনো prototype chain। সন্তানের constructor এ `this` ছোঁয়ার আগে `super()` না ডাকলে ReferenceError, কারণ object টা বানায় একদম গোড়ার বাবা। `#name` হলো সত্যিকারের private, বাইরে থেকে পড়তে গেলে কোডই চলবে না।', say: 'class আসলে prototype inheritance লেখার সুন্দর উপায়, method গুলো prototype এই থাকে। extends chain জোড়ে, super বাবার constructor বা method ডাকে, আর # দিয়ে সত্যিকারের private field হয়।',
+  story: '🐕 Animal জানে নাম রাখতে আর খেতে। Dog এর জন্য এসব আবার লিখবে কেন? `extends` মানে “ওর যা যা আছে, সব আমারও”। আর `super` মানে “**আগে parent এর কাজটা হোক**, তারপর আমারটা”। একতলা না বানিয়ে দোতলা তোলা যায় না, তাই child এর constructor এ super() আগে।',
+  tip: 'class দেখতে নতুন, ভেতরে সেই পুরনো prototype chain। Child class এর constructor এ `this` ব্যবহার করার আগে `super()` না call করলে ReferenceError, কারণ object টা বানায় একদম উপরের parent class। `#name` হলো সত্যিকারের private, বাইরে থেকে পড়তে গেলে কোডই চলবে না।', say: 'class আসলে prototype inheritance লেখার সুন্দর উপায়, method গুলো prototype এই থাকে। extends chain জোড়ে, super দিয়ে parent এর constructor বা method call করা যায়, আর # দিয়ে সত্যিকারের private field হয়।',
   code: `class Animal {
   constructor(name) { this.name = name; } //@ac
   speak() { return this.name + " makes a sound"; } //@as
@@ -272,8 +272,8 @@ console.log(typeof Dog); //@t`,
   } });
 
 F('composition', { ch: 8, t: 'Composition: লেগো দিয়ে বানানো', run: true,
-  story: '🧩 হাঁস ওড়ে, সাঁতারও কাটে। তাকে “উড়ন্ত প্রাণী”র সন্তান বানাবে, নাকি “সাঁতারু”র? পেঙ্গুইন পাখি, কিন্তু ওড়ে না! বংশগাছ দিয়ে সাজাতে গেলে এমন প্যাঁচ লাগবেই। তার চেয়ে **ক্ষমতাগুলো লেগোর টুকরা** বানাও: ওড়া, সাঁতার, ডাকা। যার যেটা লাগে জুড়ে দাও।',
-  tip: '“সে **কী**?” না ভেবে “সে **কী কী পারে**?” ভাবো। বংশগাছে উপরের একজন বদলালে নিচের সবাই কাঁপে, লেগোতে একটা টুকরা বদলালে বাকিরা টেরও পায় না। React এর custom hook এই বুদ্ধিরই ফল: component এর বংশ নেই, আছে জোড়া দেওয়া ক্ষমতা।', say: 'গভীর inheritance এ উপরের একটা বদল নিচের সবাইকে নাড়িয়ে দেয়। তার বদলে ছোট ছোট আচরণ বানিয়ে জোড়া দিই, এটাই composition। React এর hook আর children এই ধারণার উপর দাঁড়িয়ে।',
+  story: '🧩 হাঁস ওড়ে, সাঁতারও কাটে। তাকে `FlyingAnimal` থেকে extend করবে, নাকি `Swimmer` থেকে? আবার পেঙ্গুইন পাখি, কিন্তু ওড়ে না! Inheritance দিয়ে সাজাতে গেলে এমন প্যাঁচ লাগবেই। তার চেয়ে **ক্ষমতাগুলো লেগোর টুকরা** বানাও: ওড়া, সাঁতার, ডাকা। যার যেটা লাগে জুড়ে দাও।',
+  tip: '“সে **কী**?” না ভেবে “সে **কী কী পারে**?” ভাবো। Inheritance এ উপরের একটা class বদলালে নিচের সবগুলোতে ধাক্কা লাগে, লেগোতে একটা টুকরা বদলালে বাকিরা টেরও পায় না। React এর custom hook এই বুদ্ধিরই ফল: component কেউ কাউকে extend করে না, দরকারি hook গুলো জুড়ে নেয়।', say: 'গভীর inheritance এ উপরের একটা বদল নিচের সবাইকে নাড়িয়ে দেয়। তার বদলে ছোট ছোট আচরণ বানিয়ে জোড়া দিই, এটাই composition। React এর hook আর children এই idea থেকেই এসেছে।',
   code: `const canFly = (o) => ({ ...o, fly: () => o.name + " flies" }); //@f
 const canSwim = (o) => ({ ...o, swim: () => o.name + " swims" }); //@s
 const duck = canSwim(canFly({ name: "Duck" })); //@d

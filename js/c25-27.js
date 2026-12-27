@@ -35,7 +35,7 @@ D('single-number', { ch: 25, t: 'XOR: জোড়ারা কাটাকা�
 
 D('hamming', { ch: 25, t: 'কয়টা বাতি জ্বলছে?', fn: 'hammingWeight', big: ['O(জ্বলা বাতি)', 'O(1)'], lc: 'number-of-1-bits',
   story: '🕯️ এক সারি মোমবাতির মধ্যে কয়টা জ্বলছে গুনবে। প্রতিটা জায়গা দেখলে নেভানোগুলোতেও সময় যায়। `n & (n−1)` এক জাদুর ফুঁ: ঠিক **সবচেয়ে ডানের জ্বলা বাতিটা** নেভায়, বাকিদের ছোঁয় না। যতবার ফুঁ দিয়ে সব নিভলো, ততগুলোই জ্বলছিল।',
-  tip: 'কেন কাজ করে? n থেকে ১ বিয়োগ করলে সবচেয়ে ডানের জ্বলা বাতিটা নেভে আর তার ডানের সবগুলো জ্বলে ওঠে; & করলে ওই পুরো অংশ মুছে যায়। তাই ৩২টা জায়গা না দেখে শুধু জ্বলাগুলোর সমান বার ঘোরে। এক ফুঁতেই শূন্য হলে n হলো ২ এর ঘাত।',
+  tip: 'কেন কাজ করে? n থেকে ১ বিয়োগ করলে সবচেয়ে ডানের জ্বলা বাতিটা নেভে আর তার ডানের সবগুলো জ্বলে ওঠে; & করলে ওই পুরো অংশ মুছে যায়। তাই ৩২টা জায়গা না দেখে শুধু জ্বলাগুলোর সমান বার ঘোরে। এক ফুঁতেই শূন্য হলে n হলো ২ এর power।',
   code: `function hammingWeight(n) {
   let c = 0; //@a
   while (n) {
@@ -85,7 +85,7 @@ D('modulo', { ch: 26, t: 'Modulo: ঘড়ির অঙ্ক', fn: 'clockAdd',
   tip: 'ছবির স্লাইডার শেষ থেকে আবার প্রথমে যাওয়া, সপ্তাহের বার বের করা, গোল লাইন, সবখানে `%`। একটা ফাঁদ: JavaScript এ −7 % 3 = −1, মাইনাস! স্লাইডারে পেছনে যেতে গিয়ে এখানেই বাগ হয়। ঠিক রূপ: `((x % m) + m) % m`।',
   code: `function clockAdd(start, step, m) {
   const x = start + step; //@a
-  return ((x % m) + m) % m; // ঋণাত্মক হলেও ঠিক //@r
+  return ((x % m) + m) % m; // negative হলেও ঠিক //@r
 }`, in: { start: 10, step: 5, m: 12 }, fix: (i) => (i.m < 2 || i.m > 16 || i.start < 0 || i.start >= i.m || Math.abs(i.step) > 30) && 'm ২–১৬, start 0 থেকে m−1, step −৩০ থেকে ৩০।',
   go(T, { start, step, m }) {
     let p = start, k = 0; T.show(() => ({ 'এখন': p, 'পা': k }), () => [{ id: 'c', w: 300, h: 260, p: [...Array.from({ length: m }, (_, i) => box('n' + i, ...ringPt(i, m, 100, 125), 36, 36, i, i === p ? 'on' : i === start ? 'a' : '', { r: 18, fs: 15 })), line('h', 0, 125, ...ringPt(p, m, 78, 125), 'next', { ar: 4 })] }]); T.s('a', `কাঁটা ${start} এ। ${Math.abs(step)} ঘর ${step < 0 ? 'পেছনে' : 'সামনে'} যাবে।`);
@@ -109,8 +109,8 @@ D('gcd', { ch: 26, t: 'GCD: টাইলস দিয়ে মেঝে ঢা�
     T.s('b', `b = 0, থামলাম। সবচেয়ে বড় টাইলস **${a}**।`); return a;
   } });
 
-D('sieve', { ch: 26, t: 'Sieve: মৌলিক সংখ্যা ছাঁকা', fn: 'countPrimes', big: ['O(n log log n)', 'O(n)'], lc: 'count-primes',
-  story: '🥢 ১ থেকে ১০০ এর মধ্যে সব মৌলিক সংখ্যা চাই। প্রতিটাকে আলাদা করে পরীক্ষা করার চেয়ে উল্টো ভাবো: কারা **নিশ্চিত মৌলিক না**, তাদের কেটে ফেলো। ২ পেলে, তাহলে ৪, ৬, ৮ সব কাটা। ৩ পেলে ৯, ১৫, ২১ কাটা। যাদের গায়ে **কোনো দাগ পড়েনি**, তারাই মৌলিক।',
+D('sieve', { ch: 26, t: 'Sieve: prime সংখ্যা ছাঁকা', fn: 'countPrimes', big: ['O(n log log n)', 'O(n)'], lc: 'count-primes',
+  story: '🥢 ১ থেকে ১০০ এর মধ্যে সব prime সংখ্যা চাই। প্রতিটাকে আলাদা করে পরীক্ষা করার চেয়ে উল্টো ভাবো: কারা **নিশ্চিত prime না**, তাদের কেটে ফেলো। ২ পেলে, তাহলে ৪, ৬, ৮ সব কাটা। ৩ পেলে ৯, ১৫, ২১ কাটা। যাদের গায়ে **কোনো দাগ পড়েনি**, তারাই prime।',
   tip: 'i এর গুণিতক কাটা শুরু করো i×i থেকে: তার ছোটগুলো, যেমন ২×i বা ৩×i, আগের ছোট সংখ্যারাই কেটে রেখেছে। একই কারণে i কে √n পর্যন্ত নিলেই চলে। একটা একটা যাচাই না করে একসাথে অনেককে বাদ দেওয়াই এখানের গতি।',
   code: `function countPrimes(n) { // n এর চেয়ে ছোট
   if (n < 3) return 0;
@@ -124,14 +124,14 @@ D('sieve', { ch: 26, t: 'Sieve: মৌলিক সংখ্যা ছাঁক�
 }`, in: { n: 30 }, fix: (i) => (i.n < 3 || i.n > 80) && 'n ৩ থেকে ৮০।',
   go(T, { n }) {
     const p = Array(n).fill(1), W = 10; p[0] = p[1] = 0; let i, j, e;
-    T.show(() => ({ i, j }), () => [Grid('g', Array.from({ length: Math.ceil(n / W) }, (_, r) => Array.from({ length: Math.min(W, n - r * W) }, (_, c) => r * W + c)), { cell: 44, c: (r, c, v) => v === j ? 'no' : v === i ? 'on' : !p[v] ? 'dim' : e ? 'ok' : '' })]); T.s('a', '০ আর ১ মৌলিক না, শুরুতেই বাদ।');
-    for (i = 2; i * i < n; i++) if (p[i]) { T.s('i', `**${i}** কে কেউ কাটেনি, তাই মৌলিক! এবার এর গুণিতক কাটি।`); for (j = i * i; j < n; j += i) { const w = p[j]; p[j] = 0; T.s('x', `${i} × ${j / i} = ${j} ${w ? 'কাটলাম ✂️' : 'আগেই কাটা'}`); } j = undefined; }
-    i = undefined; e = true; const r = p.reduce((a, b) => a + b, 0); T.s('r', `সবুজগুলো মৌলিক, মোট **${bn(r)}**টা।`); return r;
+    T.show(() => ({ i, j }), () => [Grid('g', Array.from({ length: Math.ceil(n / W) }, (_, r) => Array.from({ length: Math.min(W, n - r * W) }, (_, c) => r * W + c)), { cell: 44, c: (r, c, v) => v === j ? 'no' : v === i ? 'on' : !p[v] ? 'dim' : e ? 'ok' : '' })]); T.s('a', '০ আর ১ prime না, শুরুতেই বাদ।');
+    for (i = 2; i * i < n; i++) if (p[i]) { T.s('i', `**${i}** কে কেউ কাটেনি, তাই prime! এবার এর গুণিতক কাটি।`); for (j = i * i; j < n; j += i) { const w = p[j]; p[j] = 0; T.s('x', `${i} × ${j / i} = ${j} ${w ? 'কাটলাম ✂️' : 'আগেই কাটা'}`); } j = undefined; }
+    i = undefined; e = true; const r = p.reduce((a, b) => a + b, 0); T.s('r', `সবুজগুলো prime, মোট **${bn(r)}**টা।`); return r;
   } });
 
 D('pow-mod', { ch: 26, t: 'Fast Power: বাতি দেখে গুণ', fn: 'powMod', big: ['O(log exp)', 'O(1)'],
   story: '⚡ ৩¹³ বের করতে ১২ বার গুণ? ১৩ কে বাতিতে লেখো: ৮ + ৪ + ১। তাহলে ৩¹³ = ৩⁸ × ৩⁴ × ৩¹। আর ৩¹, ৩², ৩⁴, ৩⁸ পাওয়া খুব সহজ, প্রতিটা আগেরটাকে **নিজের সাথে গুণ**। বাতি জ্বললে সেটা উত্তরে লাগাও, না জ্বললে টপকে যাও।',
-  tip: 'ঘাত যত বড়ই হোক, গুণ লাগে তার বাইনারির দৈর্ঘ্যের সমান বার, তাই ১০০ কোটির ঘাতেও প্রায় ৩০ ধাপ। প্রতি গুণের পর % দাও, নইলে সংখ্যা বিশাল হয়ে যায়; JS এর সাধারণ number সেখানে নিখুঁত থাকে না বলে BigInt। RSA এর মতো গোপন লেখা এই হিসাবেই চলে।',
+  tip: 'power যত বড়ই হোক, গুণ লাগে তার বাইনারির length এর সমান বার, তাই ১০০ কোটির ঘাতেও প্রায় ৩০ ধাপ। প্রতি গুণের পর % দাও, নইলে সংখ্যা বিশাল হয়ে যায়; JS এর সাধারণ number সেখানে নিখুঁত থাকে না বলে BigInt। RSA এর মতো গোপন লেখা এই হিসাবেই চলে।',
   code: `function powMod(base, exp, mod) {
   let b = BigInt(base) % BigInt(mod);
   let e = BigInt(exp), r = 1n; //@a
@@ -145,7 +145,7 @@ D('pow-mod', { ch: 26, t: 'Fast Power: বাতি দেখে গুণ', fn:
 }`, in: { base: 3, exp: 13, mod: 1000 }, fix: (i) => (i.base < 1 || i.base > 999 || i.exp < 1 || i.exp > 255 || i.mod < 2 || i.mod > 1e6) && 'base ১–৯৯৯, exp ১–২৫৫, mod ২–১০ লাখ।',
   go(T, { base, exp, mod }) {
     let b = base % mod, e = exp, r = 1, k = 0; const w = wOf(exp);
-    T.show(() => ({ r, b, e }), () => [Bits('e', exp, w, { label: `ঘাত ${exp} এর বাতি`, c: (p, v) => p === k ? 'a' : p < k ? 'dim' : '' }), Row(Txt('b', `b = ${b}`, 'say', 18), Txt('r', `r = ${r}`, 'good', 20))]); T.s('a', 'উত্তর r শুরু ১ দিয়ে।');
+    T.show(() => ({ r, b, e }), () => [Bits('e', exp, w, { label: `power ${exp} এর বাতি`, c: (p, v) => p === k ? 'a' : p < k ? 'dim' : '' }), Row(Txt('b', `b = ${b}`, 'say', 18), Txt('r', `r = ${r}`, 'good', 20))]); T.s('a', 'উত্তর r শুরু ১ দিয়ে।');
     while (e > 0) { if (e & 1) { const o = r; r = (r * b) % mod; T.s('m', `বাতি **জ্বলছে**: ${o} × ${b} % ${mod} = **${r}**`); } else T.s('m', 'বাতি নেভা: r যেমন আছে থাক।'); const o = b; b = (b * b) % mod; e >>= 1; k++; T.s('s', `b কে নিজের সাথে গুণ: ${o} × ${o} % ${mod} = ${b}`); } T.s('r', `${base}^${exp} mod ${mod} = **${r}**, মাত্র ${bn(k)} ধাপে!`); return r;
   } });
 
@@ -250,9 +250,9 @@ function runFenwick(a, q) {
     T.s('r', `উত্তর **${s}**, মাত্র ${bn(Object.keys(hi).length)}টা খাতা দেখে!`); return s;
   } });
 
-D('segment-tree', { ch: 27, t: 'Segment Tree: বস জানে দলের হিসাব', fn: 'runSeg', big: ['O(log n)', 'O(n)'], lc: 'range-sum-query-mutable',
+D('segment-tree', { ch: 27, t: 'Segment Tree: parent জানে দলের হিসাব', fn: 'runSeg', big: ['O(log n)', 'O(n)'], lc: 'range-sum-query-mutable',
   story: '🏢 বড় কোম্পানিতে CEO জানতে চান “১ থেকে ৬ নম্বর কর্মীর মোট বিক্রি কত?” ছয়জনকেই ফোন করা যায়, কিন্তু প্রতি দুজনের উপর একজন বস আছে, যে তার **দলের যোগফল জানে**, তার উপরের বস জানে চারজনেরটা। তাই মাত্র দুইজন বসকে জিজ্ঞেস করলেই হয়। কারো বিক্রি বদলালে শুধু তার উপরের বসদের খাতা ঠিক করো।',
-  tip: 'প্রশ্ন আর বদল দুটোই O(log n)। Fenwick এর চেয়ে কোড বড়, কিন্তু যোগফল ছাড়াও সবচেয়ে ছোট, সবচেয়ে বড় এমন প্রশ্নও পারে। আসল সংখ্যা থাকে n থেকে 2n−1 ঘরে, i এর বস i/2 তে। (গাছটা সুন্দর দেখাতে এখানে দৈর্ঘ্য ২, ৪ বা ৮ রাখো।)',
+  tip: 'প্রশ্ন আর বদল দুটোই O(log n)। Fenwick এর চেয়ে কোড বড়, কিন্তু যোগফল ছাড়াও সবচেয়ে ছোট, সবচেয়ে বড় এমন প্রশ্নও পারে। আসল সংখ্যা থাকে n থেকে 2n−1 ঘরে, i এর parent i/2 তে। (tree টা সুন্দর দেখাতে এখানে length ২, ৪ বা ৮ রাখো।)',
   code: `class SegTree {
   constructor(a) {
     this.n = a.length;
@@ -280,12 +280,12 @@ function runSeg(a, l, r, at, v) {
   const s = new SegTree(a), first = s.query(l, r);
   s.update(at, v);
   return [first, s.query(l, r)]; //@r
-}`, in: { a: [2, 1, 5, 3, 4, 6, 1, 7], l: 1, r: 6, at: 3, v: 10 }, fix: (i) => (![2, 4, 8].includes(i.a.length) || !(i.l >= 0 && i.l <= i.r && i.r < i.a.length) || i.at < 0 || i.at >= i.a.length) && 'a এর দৈর্ঘ্য ২, ৪ বা ৮; l ≤ r; at সঠিক index।',
+}`, in: { a: [2, 1, 5, 3, 4, 6, 1, 7], l: 1, r: 6, at: 3, v: 10 }, fix: (i) => (![2, 4, 8].includes(i.a.length) || !(i.l >= 0 && i.l <= i.r && i.r < i.a.length) || i.at < 0 || i.at >= i.a.length) && 'a এর length ২, ৪ বা ৮; l ≤ r; at সঠিক index।',
   go(T, { a, l, r, at, v }) {
     const n = a.length, t = Array(2 * n).fill(''); let hi = {}, s; const nd = (i) => i < 2 * n ? { val: t[i], k: 't' + i, i, left: nd(2 * i), right: nd(2 * i + 1) } : null;
-    T.show(() => ({ s }), () => [Tree('t', nd(1), { c: (k, x) => hi[x.i] || (x.i >= n && x.i - n >= l && x.i - n <= r ? 'b' : ''), note: (x) => x.i >= n ? '#' + (x.i - n) : '' })]); a.forEach((x, i) => t[n + i] = x); T.s('l', 'পাতায় আসল সংখ্যাগুলো। বেগুনি = যাদের যোগফল চাই।');
-    for (let i = n - 1; i > 0; i--) { t[i] = t[2 * i] + t[2 * i + 1]; hi = { [i]: 'on', [2 * i]: 'ok', [2 * i + 1]: 'ok' }; T.s('b', `${t[2 * i]} + ${t[2 * i + 1]} = **${t[i]}**, বস লিখে রাখলো।`); }
+    T.show(() => ({ s }), () => [Tree('t', nd(1), { c: (k, x) => hi[x.i] || (x.i >= n && x.i - n >= l && x.i - n <= r ? 'b' : ''), note: (x) => x.i >= n ? '#' + (x.i - n) : '' })]); a.forEach((x, i) => t[n + i] = x); T.s('l', 'leaf এ আসল সংখ্যাগুলো। বেগুনি = যাদের যোগফল চাই।');
+    for (let i = n - 1; i > 0; i--) { t[i] = t[2 * i] + t[2 * i + 1]; hi = { [i]: 'on', [2 * i]: 'ok', [2 * i + 1]: 'ok' }; T.s('b', `${t[2 * i]} + ${t[2 * i + 1]} = **${t[i]}**, parent লিখে রাখলো।`); }
     const q = () => { let L = l + n, R = r + n + 1; s = 0; hi = {}; T.s('ql', `প্রশ্ন: #${l} থেকে #${r} এর যোগফল?`); for (; L < R; L >>= 1, R >>= 1) { if (L & 1) { s += t[L]; hi[L] = 'ok'; T.s('ql', `বাম মাথার **${t[L]}** নিলাম, মোট ${s}।`); L++; } if (R & 1) { R--; s += t[R]; hi[R] = 'ok'; T.s('qr', `ডান মাথার **${t[R]}** নিলাম, মোট ${s}।`); } } return s; };
-    const f = q(); T.s('qr', `উত্তর **${f}**, মাত্র ${bn(Object.keys(hi).length)}জনকে জিজ্ঞেস করে!`); s = undefined; let i = at + n; t[i] = v; hi = { [i]: 'no' }; T.s('u', `এবার #${at} বদলে **${v}** করলাম। শুধু ওর বসদের জানাতে হবে।`);
-    for (i >>= 1; i >= 1; i >>= 1) { t[i] = t[2 * i] + t[2 * i + 1]; hi[i] = 'on'; T.s('w', `বস আপডেট: **${t[i]}**`); } const g = q(); T.s('r', `নতুন উত্তর **${g}**।`); return [f, g];
+    const f = q(); T.s('qr', `উত্তর **${f}**, মাত্র ${bn(Object.keys(hi).length)}জনকে জিজ্ঞেস করে!`); s = undefined; let i = at + n; t[i] = v; hi = { [i]: 'no' }; T.s('u', `এবার #${at} বদলে **${v}** করলাম। শুধু ওর উপরের parent গুলোকে জানাতে হবে।`);
+    for (i >>= 1; i >= 1; i >>= 1) { t[i] = t[2 * i] + t[2 * i + 1]; hi[i] = 'on'; T.s('w', `parent আপডেট: **${t[i]}**`); } const g = q(); T.s('r', `নতুন উত্তর **${g}**।`); return [f, g];
   } });

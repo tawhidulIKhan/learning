@@ -145,7 +145,7 @@ const Extras = (() => {
   function chart(series) {
     const W = 640, H = 300, L = 54, B = 40, R = 16, T = 14, all = series.flatMap((s) => s.pts), nx = Math.max(...all.map((p) => p[0])), ny = Math.max(...all.map((p) => p[1])) * 1.12;
     const X = (n) => L + (n / nx) * (W - L - R), Y = (y) => H - B - (Math.min(y, ny) / ny) * (H - B - T);
-    let g = `<svg viewBox="0 0 ${W} ${H}" class="bigo" role="img" aria-label="ধাপ বনাম ইনপুটের সাইজ">`;
+    let g = `<svg viewBox="0 0 ${W} ${H}" class="bigo" role="img" aria-label="ইনপুট বাড়লে ধাপ কত বাড়ে">`;
     for (let k = 0; k <= 4; k++) { const y = (ny * k) / 4; g += `<line x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}" class="gl2"/><text x="${L - 8}" y="${Y(y)}" class="ax" text-anchor="end" dy=".35em">${bn(Math.round(y))}</text>`; }
     SIZES.filter((n) => n <= nx).forEach((n) => { g += `<text x="${X(n)}" y="${H - B + 18}" class="ax" text-anchor="middle">${bn(n)}</text>`; });
     g += `<text x="${(W + L) / 2}" y="${H - 4}" class="ax" text-anchor="middle">ইনপুটে কয়টা জিনিস (n)</text><text x="14" y="${H / 2}" class="ax" text-anchor="middle" transform="rotate(-90 14 ${H / 2})">কত ধাপ লাগলো</text>`;

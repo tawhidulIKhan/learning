@@ -1,5 +1,5 @@
 /* বাস্তবে: চ্যাপ্টার ১৬–২৩ */
-/* অ্যারে-heap কে গাছ হিসেবে আঁকা */
+/* অ্যারে-heap কে tree হিসেবে আঁকা */
 const zH = (label, a, f, c) => { const t = (i) => i < (a || []).length ? { v: f(a[i]), id: f(a[i]), i, l: t(2 * i + 1), r: t(2 * i + 2) } : null; return zB(label, t(0), { bw: 78, c: (n) => (c && c(n.i)) || '' }); };
 R('heap-push', { t: 'ইমার্জেন্সিতে নতুন রোগী', s: '🚑 হাসপাতালে আগে এলে আগে না, **যার অবস্থা বেশি খারাপ সে আগে**। নতুন রোগী নিচে ঢুকে উপরের জনের সাথে তুলনা করতে করতে ওঠে। (১ = সবচেয়ে জরুরি)', u: 'কাজের priority queue, ফোনের নোটিফিকেশনের গুরুত্ব, গেমের event।',
   d: `const queue = [
@@ -85,7 +85,7 @@ const limit = 5;`,
 }
 buildFeed(friends, limit); //@ তোমার ফিড তৈরি! 📱`,
   v: (v) => [Row(...Object.entries(v.friends).map(([w, a]) => zA(w, a, { cw: 44, c: (i, x) => v.feed?.includes(w + ' ' + x) ? 'dim' : v.heap?.a.some((h) => h.who === w && h.time === x) ? 'a' : '' }))), zR('📱 ফিড', (v.feed || []).map((x, i) => ({ k: x, s: x + 'টা', c: i === v.feed.length - 1 && !v.R ? 'on' : 'ok' })), { w: 200, min: v.limit })] });
-R('median', { t: 'ডেলিভারিতে সাধারণত কত মিনিট?', s: '🛵 অ্যাপে লেখা “সাধারণত ৩০ মিনিট”। **গড়** নিলে একটা ৯০ মিনিটের ডেলিভারি সব নষ্ট করে। তাই নেয় **মাঝের মান**, আর প্রতিটা ডেলিভারির পর সাথে সাথে বদলায়।', u: 'রাইডের সময়, বাড়ি ভাড়ার মাঝামাঝি দাম, সার্ভারের response time।',
+R('median', { t: 'ডেলিভারিতে সাধারণত কত মিনিট?', s: '🛵 অ্যাপে লেখা “সাধারণত ৩০ মিনিট”। **গড়** নিলে একটা ৯০ মিনিটের ডেলিভারি সব নষ্ট করে। তাই অ্যাপ নেয় **মাঝের সংখ্যাটা** (median), আর প্রতিটা ডেলিভারির পর সাথে সাথে বদলায়।', u: 'রাইডের সময়, বাড়ি ভাড়ার মাঝামাঝি দাম, সার্ভারের response time।',
   d: `const deliveries = [30, 25, 90, 28, 35]; // মিনিট`,
   c: `function typicalTime(deliveries) {
   const fast = new Heap((a, b) => b - a); // দ্রুত অর্ধেক, বড়টা উপরে
@@ -94,14 +94,14 @@ R('median', { t: 'ডেলিভারিতে সাধারণত কত �
   for (const min of deliveries) {
     fast.push(min);
     slow.push(fast.pop()); //@ {min} মিনিট এলো। **দ্রুত** দলের সবচেয়ে ধীর জন গেলো ধীর দলে।
-    if (slow.size > fast.size) fast.push(slow.pop()); //@ ধীর দল বড় হয়ে গেছে, একজন ফেরত। দুই দল **সমান সমান**।
-    typical = fast.size > slow.size ? fast.peek() : (fast.peek() + slow.peek()) / 2; //@ মাঝের মান এখন **{typical}** মিনিট
+    if (slow.size > fast.size) fast.push(slow.pop()); //@ ধীর দল বড় হয়ে গেছে, তাই একজন ওদিকে ফিরে গেলো। দুই দল **সমান সমান**।
+    typical = fast.size > slow.size ? fast.peek() : (fast.peek() + slow.peek()) / 2; //@ মাঝের সংখ্যা এখন **{typical}** মিনিট
   }
   return typical;
 }
 typicalTime(deliveries); //@ দেখাও: “সাধারণত **{R}** মিনিট”। গড় হতো {deliveries.reduce((a, b) => a + b, 0) / deliveries.length}!`,
-  v: (v) => [zA('ডেলিভারি', v.deliveries, { c: (i, x) => x === v.min && !v.R ? 'on' : '' }), Row(zA('⚡ দ্রুত অর্ধেক', [...(v.fast?.a || [])].reverse(), { c: (i) => i === v.fast.size - 1 ? 'ok' : 'a' }), zA('🐢 ধীর অর্ধেক', v.slow?.a, { c: (i) => i === 0 ? 'ok' : 'b' })), zT(`মাঝের মান: ${v.typical ?? '–'}`, 'good')] });
-R('trie', { t: 'নম্বর দেখে কোন অপারেটর', s: '📞 “০১৯…” লিখতেই অ্যাপ দেখায় কোন অপারেটরের নম্বর। শুরুর অঙ্কগুলো (**prefix**) গাছে রাখা, একটা একটা অঙ্ক ধরে নিচে নামো।', u: 'রিচার্জ অ্যাপ, নেটওয়ার্কের রাউটিং, খারাপ শব্দ ফিল্টার।',
+  v: (v) => [zA('ডেলিভারি', v.deliveries, { c: (i, x) => x === v.min && !v.R ? 'on' : '' }), Row(zA('⚡ দ্রুত অর্ধেক', [...(v.fast?.a || [])].reverse(), { c: (i) => i === v.fast.size - 1 ? 'ok' : 'a' }), zA('🐢 ধীর অর্ধেক', v.slow?.a, { c: (i) => i === 0 ? 'ok' : 'b' })), zT(`median:  ${v.typical ?? '–'}`, 'good')] });
+R('trie', { t: 'নম্বর দেখে কোন অপারেটর', s: '📞 “০১৯…” লিখতেই অ্যাপ দেখায় কোন অপারেটরের নম্বর। শুরুর অঙ্কগুলো (**prefix**) একটা tree তে রাখা, একটা একটা অঙ্ক ধরে নিচে নামো।', u: 'রিচার্জ অ্যাপ, নেটওয়ার্কের রাউটিং, খারাপ শব্দ ফিল্টার।',
   d: `const prefixes = { "017": "GP", "019": "Banglalink", "014": "Banglalink", "018": "Robi" };
 const phone = "01912";`,
   c: `function findOperator(prefixes, phone) {
@@ -120,8 +120,8 @@ const phone = "01912";`,
   return "আরও অঙ্ক লেখো";
 }
 findOperator(prefixes, phone); //@ {phone}… → **{R}**`,
-  v: (v) => [zA('লিখছো', [...v.phone], { c: () => '' }), v.root ? zN('prefix গাছ', v.root, { name: (n) => n.ch, kids: (n) => Object.values(n.next), bw: 44, gap: 34, c: (n) => n === v.at ? (n.name ? 'ok' : 'on') : n.name ? 'a' : '', note: (n) => n.name || '' }) : null] });
-R('autocomplete', { t: 'সার্চ বক্সের সাজেশন', s: '🔎 “মো” লিখতেই আসে মোবাইল, মোজা। আগে লেখা অক্ষর ধরে গাছে **নামো**, তারপর সেখান থেকে **নিচের সব শব্দ** তুলে আনো।', u: 'Google সার্চ, VS Code এর IntelliSense, ফোনের কিবোর্ড।',
+  v: (v) => [zA('লিখছো', [...v.phone], { c: () => '' }), v.root ? zN('prefix tree', v.root, { name: (n) => n.ch, kids: (n) => Object.values(n.next), bw: 44, gap: 34, c: (n) => n === v.at ? (n.name ? 'ok' : 'on') : n.name ? 'a' : '', note: (n) => n.name || '' }) : null] });
+R('autocomplete', { t: 'সার্চ বক্সের সাজেশন', s: '🔎 “মো” লিখতেই আসে মোবাইল, মোজা। যতটুকু লেখা হয়েছে সেই অক্ষর ধরে tree তে **নামো**, তারপর সেখান থেকে **নিচের সব শব্দ** তুলে আনো।', u: 'Google সার্চ, VS Code এর IntelliSense, ফোনের কিবোর্ড।',
   d: `const products = ["shoe", "shirt", "ship", "sofa", "cap"];
 const typed = "sh";`,
   c: `function suggest(products, typed) {
@@ -133,7 +133,7 @@ const typed = "sh";`,
   }
   let at = root;
   for (const ch of typed) {
-    at = at.next[ch]; //@ “{ch}” লিখলে, গাছে এক ধাপ নামলাম।
+    at = at.next[ch]; //@ “{ch}” লিখলে, tree তে এক ধাপ নামলাম।
     if (!at) return [];
   }
   const found = [];
@@ -145,7 +145,7 @@ const typed = "sh";`,
   return found;
 }
 suggest(products, typed); //@ ড্রপডাউনে দেখাও: **{R}**`,
-  v: (v) => [v.root ? zN('পণ্যের গাছ', v.root, { name: (n) => n.ch, kids: (n) => Object.values(n.next), bw: 38, gap: 16, rowH: 52, c: (n) => n === v.at ? 'on' : v.found?.includes(n.word) ? 'ok' : '', note: (n) => n.word && v.found?.includes(n.word) ? '★' : '' }) : null, zM(`🔎 ${v.typed}`, (v.found || []).map((x) => [x]), { ok: () => true })] });
+  v: (v) => [v.root ? zN('পণ্যের tree', v.root, { name: (n) => n.ch, kids: (n) => Object.values(n.next), bw: 38, gap: 16, rowH: 52, c: (n) => n === v.at ? 'on' : v.found?.includes(n.word) ? 'ok' : '', note: (n) => n.word && v.found?.includes(n.word) ? '★' : '' }) : null, zM(`🔎 ${v.typed}`, (v.found || []).map((x) => [x]), { ok: () => true })] });
 R('wildcard', { t: 'শব্দছক মেলাতে সাহায্য', s: '🧩 পত্রিকার শব্দছকে পেয়েছ `c ? t`, মাঝের অক্ষর জানা নেই। কোন শব্দগুলো **বসতে পারে**? জানা অক্ষরে এক রাস্তা, অজানায় **সব রাস্তা**।', u: 'ফাইল খোঁজা `*.js`, Wordle এর সাহায্যকারী, ঝাপসা নম্বর প্লেট খোঁজা।',
   d: `const words = ["cat", "cut", "car", "bat"];
 const puzzle = "c?t";`,
@@ -170,7 +170,7 @@ const puzzle = "c?t";`,
   return fits;
 }
 solve(words, puzzle); //@ বসতে পারে: **{R}**`,
-  v: (v) => [zA('ধাঁধা', [...v.puzzle], { c: (i, x) => i === v.i ? 'on' : x === '?' ? 'b' : '' }), v.root ? zN('শব্দের গাছ', v.root, { name: (n) => n.ch, kids: (n) => Object.values(n.next), bw: 42, gap: 22, c: (n) => n === v.node ? 'on' : v.fits?.includes(n.word) ? 'ok' : '' }) : null] });
+  v: (v) => [zA('ধাঁধা', [...v.puzzle], { c: (i, x) => i === v.i ? 'on' : x === '?' ? 'b' : '' }), v.root ? zN('শব্দের tree', v.root, { name: (n) => n.ch, kids: (n) => Object.values(n.next), bw: 42, gap: 22, c: (n) => n === v.node ? 'on' : v.fits?.includes(n.word) ? 'ok' : '' }) : null] });
 R('build-graph', { t: '“হয়তো তুমি চেনো”', s: '👥 ফেসবুক বন্ধুর **বন্ধুদের** দেখে পরামর্শ দেয়। আগে বন্ধুত্বের তালিকা থেকে “কে কার বন্ধু” খাতা বানাতে হবে।', u: 'LinkedIn connection, “এটা যারা কিনেছে তারা এটাও”, গেমের বন্ধু।',
   d: `const friendships = [["আমি", "রিমি"], ["আমি", "সাদ"], ["রিমি", "নীলা"], ["সাদ", "নীলা"], ["সাদ", "তপু"]];
 const me = "আমি";`,
@@ -265,7 +265,7 @@ R('islands', { t: 'ছবিতে কয়টা মুদ্রা আছে?
 }
 countCoins(photo); //@ ছবিতে মোট **{R}**টা মুদ্রা। 🪙`,
   v: (v) => [Grid('ছবি', v.photo, { label: '📸 ছবি', c: (r, c, x) => !x ? 'dim' : v.label?.[r][c] ? ['ok', 'a', 'b', 'on'][(v.label[r][c] - 1) % 4] : r === v.r && c === v.c ? 'no' : '' }), zT(`🪙 ${v.coins ?? 0}`, 'good', 26)] });
-R('cycle-directed', { t: 'Circular import ধরা', s: '🔁 `a.js` লাগে `b.js` এর, তার লাগে `c.js` এর, আর তার আবার `a.js`! কে আগে লোড হবে? ESLint এই **গোল চক্র** ধরে সতর্ক করে।', u: 'Excel এর circular reference, কোর্সের prerequisite ভুল, ডাটাবেস deadlock।',
+R('cycle-directed', { t: 'Circular import ধরা', s: '🔁 `a.js` লাগে `b.js` এর, তার লাগে `c.js` এর, আর তার আবার `a.js`! কে আগে লোড হবে? ESLint এই **cycle** ধরে warning দেয়।', u: 'Excel এর circular reference, কোর্সের prerequisite ভুল, ডাটাবেস deadlock।',
   d: `const imports = {
   "app": ["cart", "user"],
   "cart": ["price"],
@@ -278,7 +278,7 @@ R('cycle-directed', { t: 'Circular import ধরা', s: '🔁 `a.js` লাগ�
   const path = [];
   const visit = (file) => {
     if (state[file] === "শেষ") return null;
-    if (state[file] === "খোলা") return [...path.slice(path.indexOf(file)), file]; //@ **{file}** তো এই পথেই খোলা আছে! চক্র ধরা পড়লো 🔁
+    if (state[file] === "খোলা") return [...path.slice(path.indexOf(file)), file]; //@ **{file}** তো এই পথেই খোলা আছে! Cycle ধরা পড়লো 🔁
     state[file] = "খোলা";
     path.push(file); //@ {file} খুললাম। পথ: **{path}**
     for (const dep of imports[file]) {
@@ -286,7 +286,7 @@ R('cycle-directed', { t: 'Circular import ধরা', s: '🔁 `a.js` লাগ�
       if (loop) return loop;
     }
     path.pop();
-    state[file] = "শেষ"; //@ {file} এর নিচে কোনো চক্র নেই। ✅
+    state[file] = "শেষ"; //@ {file} এর নিচে কোনো cycle নেই। ✅
     return null;
   };
   for (const file in imports) {
@@ -364,8 +364,8 @@ R('union-find', { t: 'এরা কি একই মানুষ?', s: '🪪 এ
     return x;
   };
   for (const [a, b] of links) {
-    const ra = find(a), rb = find(b); //@ **{a}** আর **{b}** এক মানুষের। এখনকার দলনেতা: {ra}, {rb}
-    if (ra !== rb) boss[rb] = ra; //@ দুই দল **এক হলো**, নেতা {ra}
+    const ra = find(a), rb = find(b); //@ **{a}** আর **{b}** এক মানুষের। এখনকার leader: {ra}, {rb}
+    if (ra !== rb) boss[rb] = ra; //@ দুই দল **এক হলো**, leader {ra}
   }
   return new Set(Object.keys(boss).map(find)).size;
 }
@@ -441,7 +441,7 @@ function payOut(i, left, hand) {
 payOut(0, amount, []);
 ways.length; //@ মোট **{R}** ভাবে ৳{amount} দেওয়া যায়। বড় নোট দিয়ে: {ways[0]}`,
   v: (v) => [zA('নোট', v.notes, { c: (i) => !v.R && i === v.j && v.left > 0 ? 'on' : '' }), zA('হাতে', v.R ? v.ways[0] : v.hand, { c: () => v.left === 0 ? 'ok' : 'a' }), zM('উপায়', (v.ways || []).map((w) => [w.join('+')]), { ok: () => true })], w: 'left' });
-R('word-search', { t: 'শব্দ খোঁজার গেম', s: '🔤 মোবাইল গেমে অক্ষরের ছকে আঙুল টেনে শব্দ বানাও। গেমকে যাচাই করতে হয় শব্দটা **পাশাপাশি ঘর ধরে** সত্যিই আছে কি না, একই ঘর দুইবার না।', u: 'Boggle গেম, pattern lock যাচাই, গোলকধাঁধার পথ।',
+R('word-search', { t: 'শব্দ খোঁজার গেম', s: '🔤 মোবাইল গেমে অক্ষরের ছকে আঙুল টেনে শব্দ বানাও। গেমকে দেখতে হয় শব্দটা **পাশাপাশি ঘর ধরে** সত্যিই আছে কি না, একই ঘর দুইবার না।', u: 'Boggle গেম, pattern lock মেলানো, গোলকধাঁধার পথ।',
   d: `const board = [
   ["M", "A", "N"],
   ["O", "N", "T"],
@@ -455,7 +455,7 @@ function trace(r, c, i) {
   if (board[r]?.[c] !== word[i] || path.includes(key)) return false;
   path.push(key); //@ **{word[i]}** মিলেছে! এ পর্যন্ত {word.slice(0, i + 1)}
   const found = trace(r, c + 1, i + 1) || trace(r + 1, c, i + 1) || trace(r, c - 1, i + 1) || trace(r - 1, c, i + 1);
-  if (!found) path.pop(); //@ এদিকে রাস্তা বন্ধ, আঙুল **এক ঘর ফেরত**। ↩️
+  if (!found) path.pop(); //@ এদিকে রাস্তা বন্ধ, আঙুল **এক ঘর পিছিয়ে আনি**। ↩️
   return found;
 }
 function findWord() {

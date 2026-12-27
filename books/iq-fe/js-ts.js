@@ -2,21 +2,21 @@
 QA.add('iq-fe', 'js', [
   { lv: 1, link: 'fe-closure', q: 'Closure কী? একটা বাস্তব উদাহরণ দাও।',
     eg: 'একটা ফাংশন বাড়ি ছাড়ার সময় দরকারি জিনিস **ব্যাগে** ভরে নেয়। বাড়ি (বাইরের function) ভেঙে গেলেও ব্যাগ তার কাঁধেই থাকে, আর যখনই ডাকো সে ব্যাগ খুলে দেখে।',
-    a: ['Closure মানে একটা function তার জন্মের জায়গার variable গুলো মনে রাখে, এমনকি বাইরের function শেষ হয়ে গেলেও।',
-      'বাস্তবে এটা দিয়ে private state বানানো হয়, যেমন counter, debounce, memoize, বা React এর hook গুলো।'],
+    a: ['ধরো একটা function এর ভেতরে আরেকটা function লিখলে। ভেতরেরটা বাইরেরটার variable ব্যবহার করতে পারে। মজার ব্যাপার হলো, বাইরের function শেষ হয়ে গেলেও ভেতরেরটা ওই variable গুলো ভোলে না। এটাই closure।',
+      'কাজের সময় এটা দিয়ে private state বানাই, যেমন counter, debounce বা memoize। React এর hook গুলোও এভাবেই কাজ করে।'],
     code: `function counter() {
   let n = 0;              // বাইরে থেকে ধরা যায় না
   return () => ++n;       // কিন্তু এই function মনে রাখে
 }
 const next = counter();
 next(); next();           // 2`,
-    pts: ['Closure = function + তার lexical scope', 'Stale closure: পুরনো মান ধরে রাখা, React এ খুব সাধারণ বাগ'], follow: 'Loop এর ভেতরে var দিয়ে setTimeout দিলে কী হয়?' },
+    pts: ['Closure = function + তার lexical scope', 'Stale closure: পুরনো value ধরে বসে থাকা, React এ এই বাগ খুব হয়'], follow: 'Loop এর ভেতরে var দিয়ে setTimeout দিলে কী হয়?' },
   { lv: 1, link: 'fe-hoisting', q: 'var, let আর const এর পার্থক্য কী? TDZ কী?',
     eg: '`var` হলো পুরো বাড়ির বারান্দায় টাঙানো নোটিশ, সবাই দেখে। `let` আর `const` নিজের ঘরের দেয়ালে লেখা। `const` মানে কাগজটা বদলানো যাবে না, কিন্তু কাগজে আঁকা বাক্সের **ভেতরের জিনিস** নাড়ানো যায়।',
     a: ['- `var`: function scope, hoist হয়ে `undefined` থাকে, আবার declare করা যায়।',
-      '- `let`: block scope, মান বদলানো যায়।',
+      '- `let`: block scope, value বদলানো যায়।',
       '- `const`: block scope, নতুন করে assign করা যায় না। তবে object হলে ভেতরের জিনিস বদলানো যায়।',
-      '`let`/`const` ও hoist হয়, কিন্তু declare লাইনের আগে ছুঁলে ReferenceError হয়। ওই অংশটাকেই Temporal Dead Zone (TDZ) বলে।'],
+      '`let`/`const` ও hoist হয়, কিন্তু declare করার লাইনের আগে ব্যবহার করলে ReferenceError হয়। ওই অংশটাকেই Temporal Dead Zone (TDZ) বলে।'],
     pts: ['ডিফল্ট `const`, বদলাতে হলে `let`, `var` আর না'],
     code: `console.log(a); // undefined
 var a = 1;
@@ -29,12 +29,12 @@ user.name = 'Mim';        // চলে: ভেতরটা বদলালাম
 console.log(user.name); // Mim
 // user = {};             // চলে না: TypeError` },
   { lv: 1, link: 'fe-this-rules', q: '`this` এর মান কীভাবে ঠিক হয়?',
-    eg: '“আমি” শব্দটা কাকে বোঝায় তা নির্ভর করে **কে বলছে** তার উপর। `this` ও তাই: কোথায় লেখা তা না দেখে, এই মুহূর্তে কে ডাকছে সেটা দেখো।',
-    a: ['`this` ঠিক হয় function কীভাবে ডাকা হলো তা দিয়ে, কোথায় লেখা হলো তা দিয়ে নয়। চারটা নিয়ম, শক্তির ক্রমে:',
-      '- `new` দিয়ে ডাকলে নতুন object',
+    eg: '“আমি” শব্দটা কাকে বোঝায় তা নির্ভর করে **কে বলছে** তার উপর। `this` ও তাই: কোথায় লেখা তা না দেখে, এই মুহূর্তে কে call করছে সেটা দেখো।',
+    a: ['Function টা কোথায় লেখা, সেটা দেখার দরকার নেই। কীভাবে call হলো, সেটা দেখলেই `this` বোঝা যায়। চারটা নিয়ম, যেটা আগে সেটার জোর বেশি:',
+      '- `new` দিয়ে call করলে নতুন object',
       '- `call`/`apply`/`bind` দিলে যেটা দেওয়া হয়েছে',
       '- `obj.fn()` হলে `obj`',
-      '- সাধারণ ডাকে strict mode এ `undefined`',
+      '- এমনি `fn()` লিখে call করলে strict mode এ `undefined`',
       'Arrow function এর নিজের `this` নেই, বাইরের scope এর `this` নেয়।'],
     follow: 'Event handler এ method পাঠালে `this` হারায় কেন?',
     code: `'use strict';
@@ -58,7 +58,7 @@ console.log(4);
     pts: ['Microtask অনেক বেশি হলে রেন্ডার আটকে যায়'], follow: 'requestAnimationFrame কোথায় বসে?' },
   { lv: 1, link: 'fe-coercion', q: '`==` আর `===` এর পার্থক্য কী?',
     eg: '`==` এমন দারোয়ান যে দুজনকে একই পোশাক পরিয়ে তারপর চেহারা মেলায়। `===` পোশাক আলাদা দেখলেই “না” বলে দেয়। দ্বিতীয়জনের উপরেই ভরসা করা যায়।',
-    a: ['`===` type আর মান দুটোই মেলায়। `==` আগে type বদলায় (coercion), তারপর মেলায়, তাই `0 == \'\'` বা `null == undefined` true হয়।',
+    a: ['`===` type আর value দুটোই মেলায়। `==` আগে type বদলায় (coercion), তারপর মেলায়, তাই `0 == \'\'` বা `null == undefined` true হয়।',
       'নিয়ম: সবসময় `===`। শুধু `x == null` দিয়ে একসাথে null আর undefined ধরা চলে, যদিও এখন `??` আছে।'],
     code: `console.log(0 == ''); // true
 console.log(0 == '0'); // true
@@ -66,9 +66,9 @@ console.log('' == '0'); // false
 console.log(0 === ''); // false
 console.log(null == undefined); // true` },
   { lv: 2, link: 'fe-proto-chain', q: 'Prototype chain কী? class কি আসলে আলাদা কিছু?',
-    eg: 'ছেলের কাছে সাইকেল না থাকলে সে বাবার কাছে চায়, বাবার না থাকলে দাদার কাছে। তোমার array তে `map` তুমি রাখোনি, তবু চলে, কারণ সে **বাবার (`Array.prototype`) কাছ থেকে** চেয়ে নেয়।',
-    a: ['প্রতিটা object এর একটা লুকানো লিংক থাকে আরেকটা object এ (`[[Prototype]]`)। কোনো property না পেলে JavaScript ওই চেইন ধরে উপরে খোঁজে, `null` পর্যন্ত।',
-      '`class` হলো এই prototype এর উপর সুন্দর লেখার ধরন (syntactic sugar)। Method গুলো `Class.prototype` তে বসে, সব instance সেটা ভাগ করে। তবে private field (`#x`) আর `static` block এর মতো কিছু জিনিস class এই প্রথম এনেছে।'],
+    eg: 'তোমার কাছে কলম নেই, তাই পাশের বন্ধুর কাছে চাইলে। তার কাছেও নেই, সে চাইলো ক্লাস ক্যাপ্টেনের কাছে। তোমার array তে `map` তুমি রাখোনি, তবু চলে, কারণ সে **`Array.prototype` এর কাছ থেকে** চেয়ে নেয়।',
+    a: ['প্রতিটা object এর একটা লুকানো লিংক থাকে আরেকটা object এ (`[[Prototype]]`)। কোনো property না পেলে JavaScript ওই chain ধরে উপরে খোঁজে, `null` পর্যন্ত।',
+      '`class` ভেতরে ভেতরে এই prototype ই, শুধু লিখতে আর পড়তে সুন্দর (syntactic sugar)। Method গুলো থাকে `Class.prototype` এ, সব instance মিলে ওই এক কপিই ব্যবহার করে। তবে private field (`#x`) আর `static` block এর মতো কিছু জিনিস class এর সাথেই নতুন এসেছে।'],
     code: `class Animal { speak() { return this.name + ' ডাকছে'; } }
 class Dog extends Animal { constructor(name) { super(); this.name = name; } }
 
@@ -91,9 +91,9 @@ console.log(shallow.address.city); // Sylhet
 console.log(deep.address.city); // Dhaka` },
   { lv: 1, link: 'fe-promise-chain', q: 'Promise আর async/await এর সম্পর্ক কী? error কীভাবে ধরবে?',
     eg: 'Promise হলো দোকানের **টোকেন**: জিনিসটা এখনো হাতে নেই, কিন্তু আসবে, নয়তো জানাবে কেন এলো না। `await` মানে টোকেন হাতে বেঞ্চে বসা। তুমি বসে আছ, দোকান কিন্তু বন্ধ হয়নি।',
-    a: ['`async/await` হলো Promise এর উপর সহজ লেখা। `async` function সবসময় Promise ফেরত দেয়, `await` ওই Promise শেষ হওয়া পর্যন্ত function টা থামিয়ে রাখে (thread না)।',
+    a: ['`async/await` আসলে Promise ই, শুধু লেখাটা সহজ। `async` function সবসময় Promise return করে, `await` ওই Promise শেষ হওয়া পর্যন্ত function টা থামিয়ে রাখে (thread না)।',
       'Error ধরতে `try/catch`, অথবা `.catch()`। কোনো Promise এর reject কেউ না ধরলে `unhandledrejection` হয়, Node এ প্রসেস বন্ধও হতে পারে।'],
-    pts: ['একটার পর একটা `await` দিলে কাজ ধারাবাহিক হয়। স্বাধীন কাজ হলে একসাথে চালাও'],
+    pts: ['একটার পর একটা `await` দিলে কাজগুলো একটার পর একটা হয়। একটার জন্য আরেকটার বসে থাকা না লাগলে একসাথে চালাও'],
     code: `const getUser = async (id) => {
   if (id < 0) throw new Error('এমন ইউজার নেই');
   return { id, name: 'Rafi' };
@@ -121,9 +121,9 @@ console.log(await Promise.race([fail(5), ok('B', 10)]).catch((e) => e.message));
 const all = await Promise.allSettled([fail(5), ok('B', 10)]);
 console.log(all.map((r) => r.status)); // [ 'rejected', 'fulfilled' ]` },
   { lv: 1, link: 'fe-delegation', q: 'Event bubbling, capturing আর event delegation কী?',
-    eg: 'পানির নিচ থেকে ওঠা বুদবুদের মতো click উপরে ভাসতে থাকে, পথে বাবা-দাদা সবাই টের পায়। Delegation এটাকেই কাজে লাগায়: হাজার দরজায় হাজার দারোয়ান না রেখে **মূল গেটে একজন**।',
+    eg: 'পানির নিচ থেকে ওঠা বুদবুদের মতো click উপরে ভাসতে থাকে, পথে উপরের সব parent টের পায়। Delegation এটাকেই কাজে লাগায়: হাজার দরজায় হাজার দারোয়ান না রেখে **মূল গেটে একজন**।',
     a: ['Click হলে event তিন ধাপে যায়: উপর থেকে নিচে capturing, target, তারপর নিচ থেকে উপরে bubbling। ডিফল্ট listener bubbling এ চলে।',
-      'Delegation মানে প্রতিটা সন্তানে listener না দিয়ে মা element এ একটা দেওয়া, তারপর `e.target.closest(\'li\')` দিয়ে কোনটা চাপা হলো বের করা। কম memory লাগে, পরে যোগ হওয়া element ও কাজ করে।'],
+      'Delegation মানে প্রতিটা child এ listener না দিয়ে parent element এ একটাই দেওয়া, তারপর `e.target.closest(\'li\')` দিয়ে কোনটা চাপা হলো বের করা। কম memory লাগে, পরে যোগ হওয়া element ও কাজ করে।'],
     code: `document.querySelector('#list').addEventListener('click', (e) => {
   const li = e.target.closest('li');   // ভেতরের ছবিতে চাপলেও li পাবে
   if (!li) return;
@@ -133,9 +133,9 @@ console.log(all.map((r) => r.status)); // [ 'rejected', 'fulfilled' ]` },
   { lv: 2, link: 'fe-gc', q: 'Garbage collection কীভাবে কাজ করে? Memory leak কীভাবে হয়?',
     eg: 'সব জিনিস দড়ি দিয়ে একটা খুঁটির সাথে বাঁধা। ঝাড়ুদার শুধু **দড়ি ছেঁড়া** জিনিস ফেলে। তোমার আর দরকার নেই, কিন্তু দড়ি খোলোনি? সে জানবে কীভাবে? সেটাই leak।',
     a: ['JavaScript mark-and-sweep করে: root (global, stack) থেকে যা পৌঁছানো যায় সেগুলো রাখে, বাকিগুলো মুছে দেয়।',
-      'Leak মানে অদরকারি জিনিস এখনও কোথাও থেকে পৌঁছানো যায়। সাধারণ কারণ:',
+      'Leak মানে জিনিসটা আর দরকার নেই, তবু কোথাও না কোথাও তার reference রয়ে গেছে, তাই মোছা যাচ্ছে না। যেসব কারণে বেশি হয়:',
       '- মুছে না ফেলা event listener বা `setInterval`',
-      '- সরানো DOM node এর রেফারেন্স কোনো variable এ রয়ে গেছে',
+      '- DOM node পেজ থেকে সরিয়েছ, কিন্তু কোনো variable এখনো সেটা ধরে আছে',
       '- কখনো খালি না হওয়া cache বা global array',
       'খুঁজতে DevTools এর Memory ট্যাবে দুইটা heap snapshot নিয়ে তুলনা করো।'],
     code: `function openChat(room) {
@@ -149,8 +149,8 @@ const close = openChat('dev');
 close();` },
   { lv: 2, q: 'WeakMap আর WeakRef কখন ব্যবহার করবে?',
     eg: '`Map` হলো আলমারি: জিনিস রাখলে তুমি না ফেলা পর্যন্ত থাকে। `WeakMap` হলো মানুষের গায়ে লাগানো **স্টিকার**: মানুষটা চলে গেলে স্টিকারও সাথে যায়, আলাদা করে মুছতে হয় না।',
-    a: ['`WeakMap` এর key একটা object, আর সেটা দুর্বলভাবে ধরা থাকে। Object আর কোথাও না থাকলে entry নিজে থেকেই মুছে যায়। DOM node বা object এর সাথে বাড়তি তথ্য রাখতে এটা আদর্শ, leak হয় না।',
-      '`WeakRef` আর `FinalizationRegistry` খুব কম দরকার হয়, যেমন বড় cache। GC কখন চলবে নিশ্চিত না, তাই এর উপর লজিক দাঁড় করানো ঠিক না।'],
+    a: ['`WeakMap` এর key একটা object, কিন্তু সে object টাকে শক্ত করে ধরে রাখে না (weak reference)। Object টা আর কোথাও ব্যবহার না হলে entry নিজে থেকেই মুছে যায়। DOM node বা object এর সাথে বাড়তি কিছু ডেটা রাখতে চাইলে এটা দারুণ, leak হয় না।',
+      '`WeakRef` আর `FinalizationRegistry` খুব কম দরকার হয়, যেমন বড় cache। GC কখন চলবে কেউ জানে না, তাই এর উপর ভরসা করে logic লেখা ঠিক না।'],
     code: `const clicks = new WeakMap();
 const track = (el) => clicks.set(el, (clicks.get(el) ?? 0) + 1);
 
@@ -175,8 +175,8 @@ import { add } from './math.js';
 // const { add } = require('./math');  চলার সময় ঠিক হয়, আগে না` },
   { lv: 2, link: 'fe-nullish', q: '`??` আর `||` এর পার্থক্য কী? `?.` কী করে?',
     eg: '“কয়টা বিস্কুট নেবে?” বললে **শূন্যটা**। `||` ভাবে উত্তরই দাওনি, ১০টা ধরিয়ে দেয়। `??` বোঝে শূন্যও একটা উত্তর। আর `?.` হলো ঘরে ঢোকার আগে দেখে নেওয়া দরজাটা আদৌ আছে কি না।',
-    a: ['`||` যেকোনো falsy মানে (0, \'\', false) ডিফল্ট নেয়। `??` শুধু `null` বা `undefined` হলে নেয়। তাই `count ?? 10` এ 0 থাকলে 0-ই থাকে।',
-      '`a?.b?.c` মাঝের কিছু null হলে error না দিয়ে `undefined` দেয়। `??=` দিয়ে শুধু খালি হলে মান বসানো যায়।'],
+    a: ['`||` যেকোনো falsy value (0, \'\', false) ডিফল্ট নেয়। `??` শুধু `null` বা `undefined` হলে নেয়। তাই `count ?? 10` এ 0 থাকলে 0-ই থাকে।',
+      '`a?.b?.c` মাঝের কিছু null হলে error না দিয়ে `undefined` দেয়। `??=` দিয়ে শুধু খালি থাকলে তবেই value বসানো যায়।'],
     code: `const settings = { volume: 0 };
 
 console.log(settings.volume || 50); // 50
@@ -187,7 +187,7 @@ settings.lang ??= 'bn';
 console.log(settings.lang); // bn` },
   { lv: 2, link: 'fe-generator', q: 'Generator আর async iterator কী কাজে লাগে?',
     eg: 'সাধারণ function পুরো বই একবারে ছাপিয়ে দেয়। Generator হলো গল্প বলা দাদু: এক পাতা বলে থামে, “তারপর?” বললে **যেখানে থেমেছিল** সেখান থেকেই বলে।',
-    a: ['Generator (`function*`) থেমে থেমে মান দেয়, `yield` এ থামে। Lazy তালিকা, অসীম sequence, বা ধাপে ধাপে কাজের জন্য ভালো।',
+    a: ['Generator (`function*`) একবারে সব না দিয়ে একটা একটা করে value দেয়, `yield` এ এসে থামে। যে list এর শেষ নেই, বা যে কাজ ধাপে ধাপে করতে হয়, সেখানে এটা ভালো।',
       'Async iterator (`for await...of`) দিয়ে stream পড়া যায়, যেমন page by page API, বা LLM এর উত্তর টুকরো টুকরো করে পড়া।'],
     code: `async function* pages() {
   let page = 1;
@@ -219,7 +219,7 @@ for await (const items of pages()) console.log(items[0]);   // p1, তারপ�
 
 QA.add('iq-fe', 'modern-js', [
   { lv: 1, q: 'Array এর নতুন non-mutating method গুলো কী কী? কেন দরকার?',
-    eg: 'আগে `sort()` মানে ছিল বন্ধুর খাতা ধার নিয়ে **তার খাতাতেই** কাটাকাটি। `toSorted()` আগে একটা কপি নেয়, তারপর সাজায়। React এ “state বদলালাম, পর্দা বদলালো না” বাগের একটা বড় কারণ ওই পুরনো `sort()`।',
+    eg: 'আগে `sort()` মানে ছিল বন্ধুর খাতা ধার নিয়ে **তার খাতাতেই** কাটাকাটি। `toSorted()` আগে একটা কপি নেয়, তারপর সাজায়। React এ “state বদলালাম, স্ক্রিন বদলালো না” বাগের একটা বড় কারণ ওই পুরনো `sort()`।',
     a: ['`toSorted()`, `toReversed()`, `toSpliced()`, `with(i, v)`। এগুলো মূল array না বদলে নতুন array দেয়।',
       'React আর Redux এ state সরাসরি বদলানো যায় না, তাই আগে `[...arr].sort()` লিখতে হতো। এখন `arr.toSorted()` পরিষ্কার। সাথে `at(-1)` দিয়ে শেষেরটা আর `findLast()` আছে।'],
     code: `const marks = [70, 95, 60];
@@ -230,7 +230,7 @@ console.log(marks.at(-1)); // 60
 console.log(marks); // [ 70, 95, 60 ]` },
   { lv: 1, q: '`Object.groupBy` কী করে?',
     eg: 'কাপড় ধোয়ার আগে গাদা করা: সাদা এক দিকে, রঙিন আরেক দিকে। তুমি শুধু বলো **কী দেখে ভাগ হবে**, ভাগ করার কাজটা সে নিজেই করে।',
-    a: ['একটা তালিকাকে কোনো নিয়মে দলে ভাগ করে। আগে এর জন্য `reduce` বা lodash লাগতো।'],
+    a: ['একটা list কে তোমার বলা নিয়মে আলাদা আলাদা group এ ভাগ করে দেয়। আগে এর জন্য `reduce` বা lodash লাগতো।'],
     code: `const byStatus = Object.groupBy(orders, (o) => o.status);
 // { paid: [...], pending: [...] }
 // key যদি object হয়, তাহলে Map.groupBy` },
@@ -247,7 +247,7 @@ console.log(rafi.isDisjointFrom(new Set(['Joy']))); // true` },
   { lv: 2, q: 'Iterator helpers কী? Array method থেকে কোথায় আলাদা?',
     eg: 'Array method হলো পুরো বস্তা আলু ছিলে, পুরোটা কেটে, তারপর ৩টা ভাজা। Iterator helper একটা একটা করে ছিলে, কাটে, ভাজে, আর **৩টা হলেই থামে**।',
     a: ['ES2025 এ iterator এর উপরেই `map`, `filter`, `take`, `drop`, `flatMap`, `toArray` এসেছে।',
-      'পার্থক্য হলো এরা lazy: পুরো তালিকা বানায় না, যতটুকু লাগে ততটুকু হিসাব করে। বিশাল বা অসীম ডেটায় memory বাঁচায়।'],
+      'পার্থক্য হলো এরা lazy: পুরো তালিকা বানায় না, যতটুকু লাগে ততটুকু হিসাব করে। ডেটা অনেক বড় হলে, বা শেষ না থাকলে, এতে memory বাঁচে।'],
     code: `function* ids() { let i = 0; while (true) yield i++; }
 ids().filter((x) => x % 2).map((x) => x * 10).take(3).toArray();
 // [10, 30, 50]` },
@@ -272,7 +272,7 @@ call.withTimeZone('Europe/London').hour;   // 11` },
   { lv: 3, q: '`using` keyword (Explicit Resource Management) কী?',
     eg: 'ফ্রিজ খুললে বন্ধ করতে হয়, তবু সবাই ভোলে। `using` হলো **নিজে থেকে বন্ধ হওয়া দরজা**: তুমি ঘর থেকে যেভাবেই বেরোও, হেঁটে বা দৌড়ে (error), দরজা লেগে যাবে।',
     a: ['C# এর `using` বা Python এর `with` এর মতো। Scope শেষ হলে resource নিজে থেকে বন্ধ হয়, error হলেও।',
-      'Object এ `[Symbol.dispose]()` (async হলে `Symbol.asyncDispose`) থাকলে `using x = ...` লিখলেই block শেষে সেটা ডাকা হয়। File handle, DB connection, lock ছেড়ে দেওয়া, টেস্টের cleanup এ কাজে লাগে।'],
+      'Object এ `[Symbol.dispose]()` (async হলে `Symbol.asyncDispose`) থাকলে `using x = ...` লিখলেই block শেষে সেটা নিজে থেকে call হয়। File handle, DB connection, lock ছেড়ে দেওয়া, টেস্টের cleanup এ কাজে লাগে।'],
     code: `function openFile(name) {
   console.log('খুললাম', name);
   return { name, [Symbol.dispose]() { console.log('বন্ধ করলাম', name); } };
@@ -284,7 +284,7 @@ call.withTimeZone('Europe/London').hour;   // 11` },
   { lv: 2, q: 'structuredClone, AbortController আর `fetch` এর timeout নিয়ে কী জানো?',
     eg: 'রেস্টুরেন্টে অর্ডার দিয়ে মন বদলালে রান্নাঘরে গিয়ে বলো “বাতিল”। `AbortController` সেই কথাটা, আর `timeout` মানে “৫ মিনিটে না এলে আমি **উঠে গেলাম**”।',
     a: ['- `structuredClone`: built-in deep copy।',
-      '- `AbortController`: চলমান fetch বা কাজ বাতিল করতে। React effect এর cleanup এ খুব দরকার, পুরনো request এর উত্তর নতুনটার উপর বসে না।',
+      '- `AbortController`: চলতে থাকা fetch বা অন্য কাজ মাঝপথে বাতিল করতে। React effect এর cleanup এ খুব দরকার, পুরনো request এর উত্তর নতুনটার উপর বসে না।',
       '- `AbortSignal.timeout(5000)`: সরাসরি timeout। `AbortSignal.any([a, b])` দিয়ে কয়েকটা signal মেলানো যায়।'],
     code: 'const r = await fetch(url, { signal: AbortSignal.timeout(5000) });', link: 'fe-abort-race' },
 ]);
@@ -292,10 +292,10 @@ call.withTimeZone('Europe/London').hour;   // 11` },
 QA.add('iq-fe', 'ts', [
   { lv: 1, q: '`type` আর `interface` এর পার্থক্য কী? কোনটা কখন?',
     eg: '`interface` হলো দেয়ালে টাঙানো ফর্ম, পরে এসে আরও ঘর যোগ করা যায়। `type` হলো **নামের লেবেল**, যেকোনো জিনিসে লাগানো যায়: “এটা অথবা ওটা” তেও।',
-    a: ['দুটোই object এর আকার বলে। পার্থক্য:',
+    a: ['দুটো দিয়েই বলা যায় object টা দেখতে কেমন হবে। পার্থক্য:',
       '- `interface` আবার declare করলে মিশে যায় (declaration merging), `extends` দিয়ে বাড়ানো যায়।',
       '- `type` দিয়ে union, tuple, mapped আর conditional type বানানো যায়।',
-      'সাধারণ নিয়ম: object এর আকার আর public API তে `interface`, বাকি সবে `type`। টিমে একটা নিয়ম ঠিক করে মেনে চলাই আসল।'],
+      'আমি যেভাবে চলি: object এর shape আর public API তে `interface`, বাকি সবে `type`। টিমে একটা নিয়ম ঠিক করে মেনে চলাই আসল।'],
     code: `interface User { id: number; name: string }
 interface User { email?: string }          // মিশে গেলো, এখন email ও আছে
 
@@ -306,10 +306,10 @@ interface Admin extends User { level: 1 | 2 }` },
   { lv: 1, q: '`any`, `unknown` আর `never` এর পার্থক্য কী?',
     eg: 'একটা পার্সেল এলো। `any`: না দেখেই মুখে পুরে দিলে। `unknown`: **আগে খুলে দেখো**, তারপর খাও। `never`: এমন পার্সেল যেটা আসার কথাই না, এলে বুঝবে কোথাও ভুল হয়েছে।',
     a: ['- `any`: type check বন্ধ। এটা ছড়িয়ে পড়ে, তাই এড়িয়ে চলো।',
-      '- `unknown`: যেকোনো মান হতে পারে, কিন্তু ব্যবহারের আগে check করতে হবে। API বা `JSON.parse` এর ফলের জন্য সঠিক।',
-      '- `never`: এমন মান যা কখনো হয় না। Switch এর সব case ধরা হয়েছে কিনা নিশ্চিত করতে (exhaustive check) ব্যবহার হয়।'],
+      '- `unknown`: ভেতরে যেকোনো কিছু থাকতে পারে, কিন্তু ব্যবহারের আগে check করতে হবে। API বা `JSON.parse` থেকে যা আসে, তার জন্য এটাই ঠিক।',
+      '- `never`: এমন কিছু যা কখনো হওয়ার কথা না। Switch এর কোনো case বাদ পড়লো কি না ধরতে (exhaustive check) এটা কাজে লাগে।'],
     code: `const data: unknown = JSON.parse('{"age": 20}');
-// data.age                       error: আগে যাচাই করো
+// data.age                       error: আগে check করো
 if (typeof data === 'object' && data && 'age' in data) data.age;   // এখন চলে
 
 type Shape = 'circle' | 'square';
@@ -322,7 +322,7 @@ function area(s: Shape) {
 }` },
   { lv: 2, link: 'fe-ts-generic', q: 'Generic কী? একটা উদাহরণ দাও।',
     eg: 'একই মেশিন সব জিনিসের বাক্স বানায়, আর যা ঢোকে **লেবেলেও তাই** লেখে। `any` হলো লেবেল ছাড়া বাক্স, খুলে কী পাবে কেউ জানে না।',
-    a: ['Generic হলো type এর parameter। একই function অনেক type এ কাজ করে, কিন্তু type এর তথ্য হারায় না।',
+    a: ['Generic হলো type এর parameter। একই function অনেক type এ কাজ করে, কিন্তু কোন type ছিল সেটা হারায় না।',
       '`extends` দিয়ে সীমা দেওয়া যায়, যেমন `K extends keyof T`।'],
     code: `function pick<T, K extends keyof T>(obj: T, key: K): T[K] {
   return obj[key];
@@ -330,7 +330,7 @@ function area(s: Shape) {
 pick({ id: 1, name: 'Rafi' }, 'name'); // string` },
   { lv: 2, link: 'fe-ts-narrow', q: 'Type narrowing কী? কী কী উপায়ে করা যায়?',
     eg: 'গোয়েন্দার সামনে তিন সন্দেহভাজন। প্রতিটা প্রশ্নে **একজন বাদ** পড়ে, শেষে একজনই থাকে। তখন নিশ্চিন্তে তার নাম ধরে ডাকা যায়।',
-    a: ['একটা বড় type থেকে check করে ছোট, নির্দিষ্ট type এ আসা। উপায়:',
+    a: ['প্রথমে TypeScript জানে জিনিসটা কয়েক রকম হতে পারে। তুমি check করে করে বুঝিয়ে দাও আসলে কোনটা, এটাই narrowing। যেভাবে করা যায়:',
       '- `typeof x === \'string\'`, `instanceof`, `\'key\' in obj`',
       '- discriminated union এর tag দেখে (`if (s.kind === \'circle\')`)',
       '- নিজের type guard: `function isUser(x): x is User`',
@@ -346,7 +346,7 @@ function show(x: string | number | User) {
 }` },
   { lv: 2, link: 'fe-ts-union', q: 'Discriminated union কেন এত জনপ্রিয়?',
     eg: 'ট্রাফিক লাইটে লাল আর সবুজের আলাদা সুইচ থাকলে একদিন দুটোই জ্বলবে। একটা **ঘোরানো নব** থাকলে সেটা সম্ভবই না। Union হলো সেই নব।',
-    a: ['প্রতিটা অবস্থার একটা নির্দিষ্ট tag থাকে, তাই অসম্ভব অবস্থা type লেভেলেই আটকে যায়। যেমন loading অবস্থায় `data` থাকতেই পারে না।'],
+    a: ['প্রতিটা state এর একটা নিজের tag থাকে, তাই যেটা হওয়ার কথা না সেটা TypeScript লিখতেই দেয় না। যেমন loading চলার সময় `data` থাকতেই পারে না।'],
     code: `type State =
   | { status: 'loading' }
   | { status: 'error'; error: string }
@@ -355,7 +355,7 @@ function show(x: string | number | User) {
   { lv: 2, q: 'দরকারি utility type গুলো কী কী?',
     eg: 'একটা জামার নকশা থেকে দর্জি বানায় হাতাকাটা (`Omit`), ছোট মাপের (`Pick`), বা ইচ্ছামতো বোতামের (`Partial`) জামা। **নকশা একটাই**, সেটা বদলালে সব জামাও বদলায়।',
     a: ['`Partial<T>`, `Required<T>`, `Readonly<T>`, `Pick<T, K>`, `Omit<T, K>`, `Record<K, V>`, `ReturnType<F>`, `Parameters<F>`, `Awaited<T>`, `NonNullable<T>`।',
-      'যেমন update ফর্মের জন্য `Partial<User>`, আর API ফেরত ধরতে `Awaited<ReturnType<typeof getUser>>`।'],
+      'যেমন update ফর্মের জন্য `Partial<User>`, আর API যা return করে তার type ধরতে `Awaited<ReturnType<typeof getUser>>`।'],
     code: `type User = { id: number; name: string; email: string; password: string };
 
 type PublicUser = Omit<User, 'password'>;        // API তে পাঠাতে
@@ -365,7 +365,7 @@ type Stock = Record<'S' | 'M' | 'L', number>;    // { S, M, L } সবগুল�
 const change: UserUpdate = { name: 'Mim' };` },
   { lv: 2, q: '`satisfies` আর `as const` কী করে?',
     eg: '`as` মানে দারোয়ানকে বলা “আমাকে চেনো, ছেড়ে দাও”। `satisfies` মানে “**পরীক্ষা করো**, কিন্তু আমার পরিচয় কমিয়ে দিও না”। ভুল থাকলে ধরা পড়ে, আবার খুঁটিনাটি তথ্যও থাকে।',
-    a: ['`satisfies` check করে মানটা একটা type মেনে চলে কিনা, কিন্তু type টা চওড়া করে না, নির্দিষ্ট তথ্য রেখে দেয়।',
+    a: ['`satisfies` দেখে value টা একটা type মেনে চলছে কি না। কিন্তু type টাকে ঢিলা করে দেয় না, তোমার লেখা খুঁটিনাটি ঠিকই মনে রাখে।',
       '`as const` সব কিছু readonly আর literal বানায়, যেমন `[\'a\', \'b\']` হয় `readonly [\'a\', \'b\']`।'],
     code: `const routes = {
   home: '/',
@@ -380,7 +380,7 @@ routes.user; // type: '/user/:id', শুধু string না` },
   { lv: 1, link: 'fe-ts-erase', q: 'TypeScript এর type কি runtime এ থাকে? API এর ডেটা কীভাবে যাচাই করবে?',
     eg: 'বিমানবন্দরে ব্যাগ পরীক্ষা হয় **ওড়ার আগে**, আকাশে পরীক্ষক নেই। TypeScript ও তাই। বাইরে থেকে ব্যাগ এলে (API) দরজায় নতুন পরীক্ষক লাগে, সেটাই Zod।',
     a: ['না। Compile এর সময় type মুছে যায় (type erasure)। তাই API থেকে ভুল ডেটা এলে TypeScript আটকাতে পারে না।',
-      'Runtime যাচাইয়ের জন্য Zod, Valibot বা ArkType এর মতো schema library ব্যবহার করো, আর ওই schema থেকেই type বের করো (`z.infer`)। এক জায়গায় সত্য থাকে।'],
+      'Runtime এ check করতে Zod, Valibot বা ArkType এর মতো schema library ব্যবহার করো, আর ওই schema থেকেই type বের করো (`z.infer`)। তাহলে নিয়মটা এক জায়গাতেই লেখা থাকে।'],
     code: `import { z } from 'zod';
 
 const User = z.object({ id: z.number(), name: z.string() });
@@ -402,7 +402,7 @@ u?.toUpperCase();              // ঠিক আছে` },
   { lv: 3, q: 'TypeScript এ ২০২৫–২০২৭ এ বড় কী পরিবর্তন এসেছে?',
     eg: 'আগে TypeScript কে ব্রাউজার বা Node এ নিতে **অনুবাদক** লাগতো। এখন Node নিজেই type গুলোতে চোখ বুজে বাকিটা পড়ে। তাই যেসব জিনিস শুধু type না, আসল কোড বানায় (`enum`), সেগুলো পথে বাধা।',
     a: ['- **TypeScript 7 (native)**: compiler টা Go তে নতুন করে লেখা হচ্ছে, বড় প্রজেক্টে প্রায় ১০ গুণ দ্রুত type check আর editor।',
-      '- **Node সরাসরি `.ts` চালায়**: type গুলো মুছে দিয়ে (type stripping)। তাই `enum` বা `namespace` এর মতো যেসব জিনিসে আসল JS কোড বানাতে হয়, সেগুলো এড়ানোর প্রবণতা বেড়েছে (`erasableSyntaxOnly` flag)।',
+      '- **Node সরাসরি `.ts` চালায়**: type গুলো মুছে দিয়ে (type stripping)। তাই `enum` বা `namespace` এর মতো যেসব জিনিসে আসল JS কোড বানাতে হয়, সেগুলো এখন অনেকে এড়িয়ে চলে (`erasableSyntaxOnly` flag)।',
       '- `isolatedDeclarations`: প্রতিটা ফাইলের type আলাদাভাবে বের করা যায়, monorepo তে build দ্রুত হয়।'],
     code: `// user.ts: এখন সরাসরি চলে → node user.ts
 type User = { name: string };

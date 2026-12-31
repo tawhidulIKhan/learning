@@ -1,0 +1,23 @@
+/* notes.css — 📝 নোট খাতা */
+#note{position:relative}
+#note[aria-expanded=true]{background:var(--pen2);color:var(--pen)}
+#note:not([data-n=""])::after{content:attr(data-n);position:absolute;top:-3px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--pen);color:var(--penink);font:700 11.5px/18px Hind,sans-serif;text-align:center}
+#notes{position:fixed;top:60px;right:0;bottom:0;z-index:18;width:380px;display:flex;flex-direction:column;gap:10px;padding:14px 16px;background:var(--bg);border-left:1px solid var(--line2);box-shadow:-12px 0 32px rgb(16 24 40 / .08)}
+#notes header,#notes footer,.nbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#notes h2{font-size:20px}
+.nbar .seg2 button{padding:5px 12px}.nbar .btn{min-height:38px;padding:4px 14px}
+#notes input[type=search]{min-height:40px;padding:6px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);font-size:15.5px}
+.nlist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:0 -6px;padding:4px 6px}
+.ncard{flex:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
+.ncard:focus-within{border-color:var(--pen)}
+.ncard textarea{display:block;width:100%;min-height:92px;max-height:46vh;field-sizing:content;resize:vertical;border:0;outline:0;background:none;padding:12px 14px 6px;font-size:16.5px;line-height:1.65}
+.nmeta{display:flex;align-items:center;gap:8px;padding:4px 6px 6px 14px;font-size:13px;color:var(--soft)}
+.nmeta a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;text-decoration:none}.nmeta a:hover{text-decoration:underline}
+.nst{margin-left:auto;flex:none}.nst.bad{flex:1;color:var(--nob);font-weight:600}
+.nmeta .btn,#notes footer .btn{flex:none;min-height:32px;padding:2px 10px;font-size:13px}
+.nempty{color:var(--soft);padding:18px 6px}
+.ngone{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 8px 14px;border:1px dashed var(--line2);border-radius:12px;color:var(--soft);font-size:15px}.ngone .btn{min-height:34px;font-size:14px}
+#notes footer{border-top:1px solid var(--line);padding-top:8px;font-size:13px;color:var(--soft)}
+/* বড় পর্দায় খাতা পাতাকে ঢাকে না, পাশে সরিয়ে দেয় */
+@media(min-width:1280px){body.notes-on .shell{margin-right:380px}body.notes-on .player{grid-template-columns:minmax(0,1fr)}body.notes-on .left{border-right:0;border-bottom:1px solid var(--line)}body.notes-on .hero2,body.notes-on .subjects,body.notes-on .feats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.notes-on .steps{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:860px){#notes{width:100%;border:0}}

@@ -21,6 +21,9 @@ const LIBRARY = [
   { id: 'fde', kind: 'qa', name: 'Forward Deployed Engineer', icon: '🚀',
     desc: 'FDE কী, কীভাবে কাজ করে, আর ইন্টারভিউতে কী দেখে: সমস্যা ভাঙা, কাস্টমারের সাথে কথা, দ্রুত প্রোটোটাইপ, LLM অ্যাপ।',
     files: ['books/fde/book.js', 'books/fde/topics.js'] },
+  { id: 'projects', kind: 'qa', name: 'Interview Projects 2027', icon: '🧱',
+    desc: 'সিনিয়র ইঞ্জিনিয়ারকে বানাতে দিতে পারে এমন ৬টা প্রজেক্ট: টিকিট বুকিং, live task board, AI assistant, webhook service, analytics dashboard, আর পুরনো repo বাঁচানো।',
+    files: ['books/projects/book.js', 'books/projects/start.js', 'books/projects/web.js', 'books/projects/service.js'] },
 ];
 const libOf = (id) => LIBRARY.find((b) => b.id === id);
 

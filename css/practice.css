@@ -1,0 +1,39 @@
+/* practice.css — আজকের ঝালাই, mock interview আর ব্যাকআপ */
+.rv-cta{margin-top:18px}
+.rv-next{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.rv-next li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 14px;font-size:15px;color:var(--soft)}.rv-next b{color:var(--ink);margin-right:4px}
+.qdrill .opts small{font-weight:400;color:var(--soft);font-size:13.5px}
+
+.mk{max-width:860px}
+.mk h1{font-size:clamp(28px,3.6vw,38px);margin-bottom:8px}
+.mk h2{font-size:21px;margin:32px 0 6px}.mk .card h2{margin:0 0 6px}
+.mk .card+.card{margin-top:16px}
+.mk ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mk-sub{color:var(--soft);font-size:15px}
+.mk-cur{border-color:var(--pen);margin-bottom:16px}.mk-cur .cta{margin-top:12px}
+.mk-seg{border:0;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px}.mk-seg legend{padding:0;margin-bottom:8px;font-weight:600}
+.mk-seg label{position:relative;cursor:pointer}.mk-seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.mk-seg span{display:block;padding:8px 16px;border:1px solid var(--line2);border-radius:10px;font-weight:600;background:var(--card)}
+.mk-seg label:hover span{border-color:var(--pen)}.mk-seg input:checked+span{background:var(--pen);border-color:var(--pen);color:var(--penink)}.mk-seg input:focus-visible+span{outline:3px solid var(--pen);outline-offset:2px}
+.mk-go{min-height:48px;padding:8px 28px;font-size:16.5px}
+.mk li a{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;line-height:1.45}.mk li a:hover{border-color:var(--pen)}
+.mk li small{color:var(--soft);font-size:14px}.mk-old small,.mk-qs small{margin-left:auto;flex:none}
+.mk .hi{color:var(--okb)}.mk .mid{color:var(--num)}.mk .lo{color:var(--nob)}
+.mk-pct{min-width:52px;font:700 19px Baloo,Hind}
+.mk-top{display:flex;align-items:center;gap:22px}.mk-top h1{font-size:25px;margin:0 0 4px}.mk-big{font:700 54px/1 Baloo,Hind}
+.mk-weak span:first-child{flex:1 1 45%;font-weight:600}.mk-weak small{display:block;font-weight:400}
+.mk-weak .bar{flex:1 1 30%;margin:0}.mk-weak .bar i.lo{background:var(--nob)}.mk-weak .bar i.mid{background:var(--num)}.mk-weak b{min-width:46px;text-align:right}
+.mk-qs b{flex:none;width:22px;text-align:center;font-size:18px}.mk-qs .over{color:var(--nob)}
+
+.mk-bar{display:flex;align-items:center;gap:14px}
+.mk-clock{font:700 28px/1 Baloo,Hind;font-variant-numeric:tabular-nums;min-width:78px}.mk-clock.low{color:var(--nob)}
+.mk-line{flex:1;height:8px;border-radius:99px;background:var(--dim);overflow:hidden}.mk-line i{display:block;height:100%;background:var(--pen);border-radius:99px}
+.mk-n{color:var(--soft);font-size:15px;white-space:nowrap}.mk-bar .btn{font-size:15px}
+.mk-hint{color:var(--soft);font-size:15.5px;margin-bottom:14px}.mk-hint b{color:var(--ink);font-variant-numeric:tabular-nums}
+.mk-run .qb{margin-bottom:14px}
+
+.bk-tb{border-collapse:collapse;margin:10px 0 16px;font-size:15.5px}.bk-tb th,.bk-tb td{padding:6px 22px 6px 0;text-align:right;border-bottom:1px solid var(--line)}
+.bk-tb th:first-child{text-align:left;font-weight:400}.bk-tb thead th{color:var(--soft);font-size:14px;font-weight:600}.bk-tb td{font-weight:600;font-variant-numeric:tabular-nums}
+.mk .card .cta+.mk-sub{margin-top:12px}.mk .card>p+.cta{margin-top:14px}
+.bk-file{position:relative;overflow:hidden}.bk-file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.bk-file:focus-within{outline:3px solid var(--pen);outline-offset:2px}
+.bk-in{margin-top:16px}.bk-pick{display:grid;grid-template-columns:1fr 1fr;gap:20px}.bk-pick p{color:var(--soft);font-size:15px;margin-top:8px}
+@media(max-width:600px){.bk-pick{grid-template-columns:minmax(0,1fr)}.bk-tb th,.bk-tb td{padding-right:12px}.mk-top{gap:14px}.mk-big{font-size:40px}.mk li a{gap:10px;padding:12px}.mk-old li a,.mk-qs li a{flex-wrap:wrap}.mk-qs span{flex:1 1 75%}.mk-weak .bar{display:none}.mk-bar{gap:10px}}

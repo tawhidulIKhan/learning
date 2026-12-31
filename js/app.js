@@ -1,9 +1,10 @@
 /* app.js — পেজ, প্লেয়ার, ইনপুট, অগ্রগতি */
 const $ = (s, r = document) => r.querySelector(s), main = $('#main');
-const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('dsa-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('dsa-' + k, JSON.stringify(v)); } catch { /* প্রাইভেট মোড */ } } };
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('dsa-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('dsa-' + k, JSON.stringify(v)); } catch { /* প্রাইভেট মোড */ } }, del(k) { try { localStorage.removeItem('dsa-' + k); } catch { /* প্রাইভেট মোড */ } } };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const md = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const done = new Set(store.get('done', []));
+addEventListener('storage', (e) => { if (e.key === 'dsa-done') { done.clear(); store.get('done', []).forEach((x) => done.add(x)); } }); // অন্য ট্যাবের সাথে মিল রাখা
 const byId = Object.fromEntries(DS.demos.map((d) => [d.id, d]));
 /* দুইটা বই: উপরের ড্রপডাউন দিয়ে বদলায়। একটা খোলা থাকলে অন্যটার কিছুই দেখা যায় না। */
 const BOOKS = {
@@ -119,6 +120,9 @@ const FEATS = [
   ['🎬', 'ভিডিও বানাও', 'যেকোনো অ্যানিমেশনকে Shorts বা Reels এর মতো খাড়া ভিডিও বানিয়ে নামাও।', 'টপিকের নিচে, “নিজে করে দেখো” তে'],
   ['⚙︎', 'শব্দ আর লাইন গোনা', 'প্রতি ধাপে ছোট্ট সুর, আর কোন লাইন কতবার চললো তার রঙ।', 'প্লেয়ারের ⚙︎ বোতামে'],
   ['🔥', 'স্ট্রিক আর পয়েন্ট', 'প্রতিদিন একটু করে শিখলে স্ট্রিক বাড়ে, খেলায় জিতলে ⭐ পয়েন্ট।', 'এই পাতার উপরে'],
+  ['🔁', 'আজকের ঝালাই', 'যে প্রশ্ন পারোনি, সেটা ১, ৩, ৭ আর ২১ দিন পর নিজে থেকে ফিরে আসে। ভুলে যাওয়ার ঠিক আগে আগে।', 'এই পাতার উপরে'],
+  ['🎤', 'Mock interview', 'পদ আর সময় বাছো, ঘড়ি ধরে প্রশ্ন আসবে। শেষে দেখবে কোন অধ্যায়ে তুমি দুর্বল।', 'এই পাতার উপরে'],
+  ['📝', 'নোট খাতা', 'পড়তে পড়তে যা মনে হলো, নিজের ভাষায় লিখে রাখো। যে পাতায় লিখলে, নোটটা সেই পাতার সাথেই থাকে।', 'উপরের বারের 📝 বোতামে, আর প্রতিটা প্রশ্নের নিচে'],
 ];
 const ring = (f, label) => { const C = 2 * Math.PI * 15; return `<svg class="ring" viewBox="0 0 38 38" aria-hidden="true"><circle class="bg" cx="19" cy="19" r="15"/><circle class="fg" cx="19" cy="19" r="15" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}"/><text x="19" y="19">${label}</text></svg>`; };
 function landing(scrollAll) {
@@ -131,6 +135,7 @@ function landing(scrollAll) {
     <div class="cta"><a class="btn pri" href="#/${go.id}">${last ? 'যেখানে ছিলে, সেখান থেকে শুরু' : 'প্রথম টপিক দিয়ে শুরু করো'}</a>${daily && !daily.done ? `<a class="btn" href="#/${daily.pick.id}/drive">🎯 আজকের চ্যালেঞ্জ</a>` : '<button class="btn" data-to="how">কীভাবে পড়বে?</button>'}</div>
     ${total || xp ? `<p class="stats"><span><b>${bn(streak)}</b>দিনের স্ট্রিক 🔥</span><span><b>${bn(xp)}</b>পয়েন্ট ⭐</span><span><b>${bn(total)}</b>টা টপিক বুঝেছি ✓</span></p>` : ''}</div>
     <div class="stage"><svg role="img" aria-label="Quick Sort এর অ্যানিমেশন"></svg></div></section>
+  ${Practice.homeCards()}
   <section class="blk"><h2>কী শিখবে</h2><p class="sub">তিনটা বিষয়। যেকোনোটা দিয়ে শুরু করা যায়, তবে নতুন হলে DS & Algo এর প্রথম চ্যাপ্টারগুলো দিয়ে শুরু করাই সবচেয়ে সহজ।</p>
     <div class="subjects">${Object.entries(BOOKS).map(([k, o]) => { const dn = o.demos.filter((d) => done.has(d.id)).length; return `<a class="subj" href="#/${k}"><span class="ic">${SUBJ[k][0]}</span><h3>${o.name}</h3><p>${SUBJ[k][1]}</p><small>${bn(o.chapters.length - 1)}টা চ্যাপ্টার, ${bn(o.demos.length)}টা টপিক${dn ? `, ${bn(dn)}টা শেষ` : ''}</small><span class="bar"><i style="width:${(100 * dn / o.demos.length).toFixed(1)}%"></i></span><span class="go">টপিকগুলো দেখো</span></a>`; }).join('')}</div></section>
   <section class="blk"><h2>ইন্টারভিউ প্রস্তুতি</h2><p class="sub">প্রশ্ন আর উত্তর, লেভেল ধরে সাজানো। পড়ো, মুখে উত্তর দাও, তারপর “জানি” বা “আবার দেখবো” দাগ দাও।</p>
@@ -262,6 +267,10 @@ function quiz() {
 /* ---------- রাউটার ---------- */
 function route() {
   cleanup(); cleanup = () => {}; QA.tok++; const [id, sub, sub2] = decodeURIComponent(location.hash.slice(2)).split('/'), d = byId[id], real = d && sub === 'real' && REAL[id];
+  if (Object.hasOwn(Practice.pages, id)) { // ঝালাই, mock interview, ব্যাকআপ: কোনো বইয়ের না, তাই পাশের সূচি থাকে না
+    $('.shell').classList.add('wide'); $('#side').classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false'); $('#book').value = bk; $('#prog').textContent = ''; window.scrollTo(0, 0);
+    return Practice.pages[id](sub);
+  }
   if (QA.has(id)) { // প্রশ্ন-উত্তরের বই: দরকার হলে লোড করে তারপর দেখায়
     bk = id; store.set('book', bk); $('#book').value = bk; $('.shell').classList.remove('wide'); $('#side').classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false'); window.scrollTo(0, 0);
     return QA.open(id, sub, sub2);
